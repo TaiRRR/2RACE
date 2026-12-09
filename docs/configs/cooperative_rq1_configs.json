@@ -1,0 +1,1622 @@
+[
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 0.05889,
+    "phis": {
+      "max": 0.10964,
+      "weighted": 0.05889,
+      "st": 0.06975
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 0.10337,
+    "phis": {
+      "max": 0.23775,
+      "weighted": 0.10337,
+      "st": 0.10134
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 0.22724,
+    "phis": {
+      "max": 0.50772,
+      "weighted": 0.22724,
+      "st": 0.2648
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 0.02722,
+    "phis": {
+      "max": 0.06512,
+      "weighted": 0.02722,
+      "st": 0.04403
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 0.11569,
+    "phis": {
+      "max": 0.33376,
+      "weighted": 0.11569,
+      "st": 0.11242
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 0.27457,
+    "phis": {
+      "max": 0.59599,
+      "weighted": 0.27457,
+      "st": 0.3439
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 0.05961,
+    "phis": {
+      "max": 0.17073,
+      "weighted": 0.05961,
+      "st": 0.07344
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 0.16156,
+    "phis": {
+      "max": 0.31674,
+      "weighted": 0.16156,
+      "st": 0.139
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 0.29557,
+    "phis": {
+      "max": 0.74538,
+      "weighted": 0.29557,
+      "st": 0.33862
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/Navigation/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 3.29097,
+    "phis": {
+      "max": 5.75375,
+      "weighted": 3.29097,
+      "st": 3.21353
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 5.73724,
+    "phis": {
+      "max": 11.32253,
+      "weighted": 5.73724,
+      "st": 4.08215
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 11.85315,
+    "phis": {
+      "max": 20.6221,
+      "weighted": 11.85315,
+      "st": 5.48792
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 2.49796,
+    "phis": {
+      "max": 4.11436,
+      "weighted": 2.49796,
+      "st": 2.7364
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 4.13663,
+    "phis": {
+      "max": 6.35775,
+      "weighted": 4.13663,
+      "st": 3.70013
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 7.8973,
+    "phis": {
+      "max": 12.69406,
+      "weighted": 7.8973,
+      "st": 5.03281
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 3.63558,
+    "phis": {
+      "max": 6.00718,
+      "weighted": 3.63558,
+      "st": 3.26581
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 5.94128,
+    "phis": {
+      "max": 11.08334,
+      "weighted": 5.94128,
+      "st": 4.08523
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 10.6837,
+    "phis": {
+      "max": 20.00042,
+      "weighted": 10.6837,
+      "st": 5.26218
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyOrthogonal/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 6.51901,
+    "phis": {
+      "max": 16.50958,
+      "weighted": 6.51901,
+      "st": 1.8402
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 8.38396,
+    "phis": {
+      "max": 20.53439,
+      "weighted": 8.38396,
+      "st": 2.23369
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 11.3688,
+    "phis": {
+      "max": 24.02846,
+      "weighted": 11.3688,
+      "st": 3.70138
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 3.80344,
+    "phis": {
+      "max": 11.0861,
+      "weighted": 3.80344,
+      "st": 1.70661
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 6.92486,
+    "phis": {
+      "max": 15.58076,
+      "weighted": 6.92486,
+      "st": 2.39875
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 11.81466,
+    "phis": {
+      "max": 21.49537,
+      "weighted": 11.81466,
+      "st": 4.07759
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 4.88417,
+    "phis": {
+      "max": 11.63974,
+      "weighted": 4.88417,
+      "st": 2.22767
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 6.26478,
+    "phis": {
+      "max": 13.1338,
+      "weighted": 6.26478,
+      "st": 2.84118
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 9.14837,
+    "phis": {
+      "max": 15.37025,
+      "weighted": 9.14837,
+      "st": 3.86564
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/PredatorPreyDiagonal/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 4.45494,
+    "phis": {
+      "max": 4.45494,
+      "weighted": 4.45494,
+      "st": 0.18648
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 5.94111,
+    "phis": {
+      "max": 5.94111,
+      "weighted": 5.94111,
+      "st": 0.36902
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 140.96056,
+    "phis": {
+      "max": 140.96056,
+      "weighted": 140.96056,
+      "st": 9.7014
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 8.89537,
+    "phis": {
+      "max": 8.89537,
+      "weighted": 8.89537,
+      "st": 0.46886
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 12.49655,
+    "phis": {
+      "max": 12.49655,
+      "weighted": 12.49655,
+      "st": 0.63253
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 136.4118,
+    "phis": {
+      "max": 136.4118,
+      "weighted": 136.4118,
+      "st": 7.52657
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 11.00247,
+    "phis": {
+      "max": 11.00247,
+      "weighted": 11.00247,
+      "st": 0.37734
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 17.69023,
+    "phis": {
+      "max": 17.69023,
+      "weighted": 17.69023,
+      "st": 0.72079
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 95.08585,
+    "phis": {
+      "max": 95.08585,
+      "weighted": 95.08585,
+      "st": 1.93925
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "OBS/SmallTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 366.40806,
+    "phis": {
+      "max": 366.40806,
+      "weighted": 366.40806,
+      "st": 2.2548
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 444.61337,
+    "phis": {
+      "max": 444.61336,
+      "weighted": 444.61337,
+      "st": 3.39407
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 561.76956,
+    "phis": {
+      "max": 561.76956,
+      "weighted": 561.76956,
+      "st": 5.23043
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 59.48108,
+    "phis": {
+      "max": 59.48108,
+      "weighted": 59.48108,
+      "st": 0.96269
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 83.51372,
+    "phis": {
+      "max": 83.51372,
+      "weighted": 83.51372,
+      "st": 1.4318
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 124.22654,
+    "phis": {
+      "max": 124.22654,
+      "weighted": 124.22654,
+      "st": 2.14343
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 160.77406,
+    "phis": {
+      "max": 160.77404,
+      "weighted": 160.77406,
+      "st": 1.01586
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 222.28349,
+    "phis": {
+      "max": 222.28349,
+      "weighted": 222.28349,
+      "st": 1.57749
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "OBS",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 357.06786,
+    "phis": {
+      "max": 357.06786,
+      "weighted": 357.06786,
+      "st": 2.47414
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "OBS/LargeTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 0.00601,
+    "phis": {
+      "max": 0.04749,
+      "weighted": 0.00601,
+      "st": 0.13233
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 0.01065,
+    "phis": {
+      "max": 0.06607,
+      "weighted": 0.01065,
+      "st": 0.19626
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 0.04666,
+    "phis": {
+      "max": 0.17311,
+      "weighted": 0.04666,
+      "st": 0.62526
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 0.00461,
+    "phis": {
+      "max": 0.03174,
+      "weighted": 0.00461,
+      "st": 0.12547
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 0.00859,
+    "phis": {
+      "max": 0.05076,
+      "weighted": 0.00859,
+      "st": 0.17906
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 0.06778,
+    "phis": {
+      "max": 0.20442,
+      "weighted": 0.06778,
+      "st": 0.51237
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 0.00403,
+    "phis": {
+      "max": 0.0166,
+      "weighted": 0.00403,
+      "st": 0.11996
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 0.00587,
+    "phis": {
+      "max": 0.02034,
+      "weighted": 0.00587,
+      "st": 0.15034
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "Navigation",
+    "alias": "Nav",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 0.04325,
+    "phis": {
+      "max": 0.12801,
+      "weighted": 0.04325,
+      "st": 0.54872
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/Navigation/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 0.05529,
+    "phis": {
+      "max": 0.11165,
+      "weighted": 0.05529,
+      "st": 2.98206
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 0.08688,
+    "phis": {
+      "max": 0.19836,
+      "weighted": 0.08688,
+      "st": 3.9661
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 0.13886,
+    "phis": {
+      "max": 0.31564,
+      "weighted": 0.13886,
+      "st": 5.25859
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 0.07202,
+    "phis": {
+      "max": 0.21211,
+      "weighted": 0.07202,
+      "st": 4.03303
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 0.1119,
+    "phis": {
+      "max": 0.30172,
+      "weighted": 0.1119,
+      "st": 4.97519
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 0.18213,
+    "phis": {
+      "max": 0.42655,
+      "weighted": 0.18213,
+      "st": 6.02006
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 0.07464,
+    "phis": {
+      "max": 0.16322,
+      "weighted": 0.07464,
+      "st": 3.34347
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 0.10657,
+    "phis": {
+      "max": 0.2269,
+      "weighted": 0.10657,
+      "st": 4.37199
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyOrthogonal",
+    "alias": "PP-O",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 0.16104,
+    "phis": {
+      "max": 0.3425,
+      "weighted": 0.16104,
+      "st": 5.62086
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyOrthogonal/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 0.31024,
+    "phis": {
+      "max": 1.09848,
+      "weighted": 0.31024,
+      "st": 2.83039
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 0.40075,
+    "phis": {
+      "max": 1.30905,
+      "weighted": 0.40075,
+      "st": 3.78414
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 0.53279,
+    "phis": {
+      "max": 1.47833,
+      "weighted": 0.53279,
+      "st": 4.84081
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 0.29676,
+    "phis": {
+      "max": 0.97054,
+      "weighted": 0.29676,
+      "st": 2.69533
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 0.38355,
+    "phis": {
+      "max": 1.31333,
+      "weighted": 0.38355,
+      "st": 3.46337
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 0.56388,
+    "phis": {
+      "max": 1.96263,
+      "weighted": 0.56388,
+      "st": 4.87398
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 0.17825,
+    "phis": {
+      "max": 0.72628,
+      "weighted": 0.17825,
+      "st": 2.8343
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 0.24511,
+    "phis": {
+      "max": 0.95025,
+      "weighted": 0.24511,
+      "st": 3.58001
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "PredatorPreyDiagonal",
+    "alias": "PP-D",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 0.32424,
+    "phis": {
+      "max": 1.13559,
+      "weighted": 0.32424,
+      "st": 5.10119
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/PredatorPreyDiagonal/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 0.0214,
+    "phis": {
+      "max": 0.05094,
+      "weighted": 0.0214,
+      "st": 0.38078
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 0.0689,
+    "phis": {
+      "max": 0.16598,
+      "weighted": 0.0689,
+      "st": 0.50678
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 1.1245,
+    "phis": {
+      "max": 1.43432,
+      "weighted": 1.1245,
+      "st": 1.71233
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 0.05696,
+    "phis": {
+      "max": 0.13396,
+      "weighted": 0.05696,
+      "st": 0.35961
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 0.25358,
+    "phis": {
+      "max": 0.41213,
+      "weighted": 0.25358,
+      "st": 0.55342
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 1.94822,
+    "phis": {
+      "max": 2.21559,
+      "weighted": 1.94822,
+      "st": 2.45946
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 0.03901,
+    "phis": {
+      "max": 0.08954,
+      "weighted": 0.03901,
+      "st": 0.4816
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 0.11516,
+    "phis": {
+      "max": 0.1441,
+      "weighted": 0.11516,
+      "st": 1.12706
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "SmallTrafficJunction",
+    "alias": "TJ-S",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 2.60622,
+    "phis": {
+      "max": 3.02212,
+      "weighted": 2.60622,
+      "st": 14.84284
+    },
+    "horizon": 20,
+    "episodes": 250,
+    "model_source_id": "RIAL/SmallTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_0",
+    "q": 0.2,
+    "phi": 0.1667,
+    "phis": {
+      "max": 0.38358,
+      "weighted": 0.1667,
+      "st": 3.96716
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_0",
+    "q": 0.5,
+    "phi": 0.52215,
+    "phis": {
+      "max": 0.61463,
+      "weighted": 0.52215,
+      "st": 6.79456
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_0",
+    "q": 0.8,
+    "phi": 0.99441,
+    "phis": {
+      "max": 1.20926,
+      "weighted": 0.99441,
+      "st": 8.71322
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_0",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_1",
+    "q": 0.2,
+    "phi": 0.078,
+    "phis": {
+      "max": 0.15336,
+      "weighted": 0.078,
+      "st": 1.2015
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_1",
+    "q": 0.5,
+    "phi": 0.11635,
+    "phis": {
+      "max": 0.18579,
+      "weighted": 0.11635,
+      "st": 1.67018
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_1",
+    "q": 0.8,
+    "phi": 0.16128,
+    "phis": {
+      "max": 0.23053,
+      "weighted": 0.16128,
+      "st": 2.46351
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_1",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_2",
+    "q": 0.2,
+    "phi": 0.07701,
+    "phis": {
+      "max": 0.17453,
+      "weighted": 0.07701,
+      "st": 1.98043
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_2",
+    "q": 0.5,
+    "phi": 0.11248,
+    "phis": {
+      "max": 0.2124,
+      "weighted": 0.11248,
+      "st": 2.36093
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  },
+  {
+    "system": "RIAL",
+    "environment": "LargeTrafficJunction",
+    "alias": "TJ-L",
+    "model_id": "model_2",
+    "q": 0.8,
+    "phi": 0.19326,
+    "phis": {
+      "max": 0.26041,
+      "weighted": 0.19326,
+      "st": 3.964
+    },
+    "horizon": 60,
+    "episodes": 250,
+    "model_source_id": "RIAL/LargeTrafficJunction/model_2",
+    "model_path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "pairing": "NEW_PREREGISTERED_SHARED_R04_R31_Q_HISTORICAL_UNPAIRED"
+  }
+]

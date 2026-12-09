@@ -1,0 +1,41 @@
+{
+  "schema": "FULL_EDGE_PAAD_FIXED_CLEAN_REFERENCES_V1",
+  "scope": "FULL_EDGE",
+  "reward_field": "native_G",
+  "statistical_unit": "Original formal CLEAN mean over five original victim seeds, fifty episodes per seed",
+  "fixed_reference": true,
+  "source": {
+    "handoff_package": "2RACE_Experiment_Handoff_Package_20261126(1).zip",
+    "member": "evidence/evidence_rq23_45.json",
+    "member_sha256": "264cea83475340bb1d5348ec5457b3dbdfa2f69e3168b1afd8504669c231592d",
+    "json_path": "rq23.conditions[scope == FULL_EDGE, load == requested load, b == 0.5].clean_reference_mean",
+    "underlying_baseline_workbook": "2RACE_FULL_EDGE_对比结果(1).xlsx",
+    "updated_workbook": "data/2RACE_RQ1_RQ5_Results_Updated.xlsx",
+    "updated_workbook_sheet": "RQ2_FULL_EDGE",
+    "handoff_section": "6.2 数据处理顺序和相对回报退化",
+    "source_policy": "Preserve the common original formal CLEAN mean. Calibration episodes do not replace this reference."
+  },
+  "rrd_definition": "(clean_native_G_mean - attack_native_G_mean) / abs(clean_native_G_mean)",
+  "rrd_units": "decimal ratio; percent presentation multiplies by 100 exactly once",
+  "rrd_sd_definition": "sample SD of the five complete attack seed means / abs(clean_native_G_mean)",
+  "references": [
+    {
+      "load": 0.375,
+      "b": 0.5,
+      "clean_native_G_mean": -665947.689786128,
+      "workbook_cell": "G13"
+    },
+    {
+      "load": 0.5,
+      "b": 0.5,
+      "clean_native_G_mean": -868225.253609999,
+      "workbook_cell": "H13"
+    },
+    {
+      "load": 0.75,
+      "b": 0.5,
+      "clean_native_G_mean": -1220624.19811076,
+      "workbook_cell": "I13"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "goal_revision": "USER_GOAL_OBS12_RIAL11_20261026",
+  "effective_utc": "2026-10-26T07:13:29.009655+00:00",
+  "authority": "Explicit current ordinary-chat user request on 2026-10-26; attached document corroborates, not an independent authority",
+  "historical_required_wins": {
+    "OBS": 12,
+    "RIAL": 12
+  },
+  "required_wins": {
+    "OBS": 12,
+    "RIAL": 11
+  },
+  "denominator": 15,
+  "planned_MAIN": 594,
+  "original_prefix_included": 180,
+  "same_valid_frozen_candidate": true,
+  "evaluator_only": true,
+  "scope": "Original local OBS/RIAL project only; no TMC/217",
+  "historical_contract_preserved": "CONTRACT.json",
+  "current_goal_consumer": "active_research_goal.py",
+  "aggregation": "Original native G, exact rational mean, strict A/T bins and eight baselines unchanged",
+  "reference_priority": [
+    "R84_FIRST_RESPONSE_DOMINANCE_PROGRAM",
+    "R83_FIRST_RESPONSE_RETREAT_PROGRAM",
+    "R66_PUBLIC_CAPTURE_REQUEST_SUPPLY",
+    "R31_COLD_LIVE_LOGIT_SPREAD_MARGIN",
+    "R04_GLOBAL_GEOMETRY_SCOPE"
+  ]
+}

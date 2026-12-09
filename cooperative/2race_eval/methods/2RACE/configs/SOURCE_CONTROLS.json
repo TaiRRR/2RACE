@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "task": "RESTART_CONTROL_OBS_Nav_model_0_V05_REFERENCE_q0.2_i00",
+      "source": "OBS_Nav_model_0_V05_REFERENCE_q0.2_i00",
+      "steps": 20,
+      "G": 0.5333333333333334,
+      "semantic_steps_exact": true,
+      "final_rng_exact": true,
+      "private_fields_not_saved": "NOT_LOGGED",
+      "fields": "all saved row fields except accounting; includes Q, input/cache, target, raw/legal final, signature, choice, reward, terminal"
+    },
+    {
+      "task": "RESTART_CONTROL_RIAL_PP-O_model_0_V05_REFERENCE_q0.2_i00",
+      "source": "RIAL_PP-O_model_0_V05_REFERENCE_q0.2_i00",
+      "steps": 52,
+      "G": 54.5,
+      "semantic_steps_exact": true,
+      "final_rng_exact": true,
+      "private_fields_not_saved": "NOT_LOGGED",
+      "fields": "all saved row fields except accounting; includes Q, input/cache, target, raw/legal final, signature, choice, reward, terminal"
+    }
+  ]
+}

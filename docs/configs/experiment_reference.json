@@ -1,0 +1,224 @@
+{
+  "schema": "2RACE_EXPERIMENT_REFERENCE_V1",
+  "document_type": "Descriptive scientific configuration; original runners retain their native schemas",
+  "protocol_file": "../EXPERIMENTAL_PROTOCOL.md",
+  "method_full_name": "Two-stage Response-Adaptive Communication Exploitation",
+  "cooperative": {
+    "schemes": [
+      "OBS",
+      "RIAL"
+    ],
+    "benchmarks": [
+      "Nav",
+      "PP-O",
+      "PP-D",
+      "TJ-S",
+      "TJ-L"
+    ],
+    "checkpoints_per_scheme_benchmark": 3,
+    "attack": {
+      "norm": "L2",
+      "radius": 1.0,
+      "pgd_step_size": 0.1,
+      "primary_updates": 20,
+      "two_search_updates": [
+        10,
+        10
+      ],
+      "single_search_updates": [
+        20
+      ]
+    },
+    "horizon_caps": {
+      "Nav": 20,
+      "PP-O": 60,
+      "PP-D": 60,
+      "TJ-S": 20,
+      "TJ-L": 60
+    },
+    "rq1": {
+      "formal_2race_episodes": 22500,
+      "formal_groups": 90,
+      "episodes_per_group": 250,
+      "threshold_labels_q": [
+        0.2,
+        0.5,
+        0.8
+      ],
+      "observed_rate_bins": [
+        {
+          "center": 0.25,
+          "open_bounds": [
+            0.125,
+            0.375
+          ]
+        },
+        {
+          "center": 0.5,
+          "open_bounds": [
+            0.375,
+            0.625
+          ]
+        },
+        {
+          "center": 0.75,
+          "open_bounds": [
+            0.625,
+            0.875
+          ]
+        }
+      ],
+      "statistical_unit": "valid episode measurement pooled within a bin",
+      "action_change_ratio": "C/A per episode, then arithmetic mean",
+      "std_ddof": 1,
+      "baseline_pairing": "Historical baselines not established as episode-paired with this formal plan"
+    },
+    "ablation_and_case": "rq4_rq5_config.json"
+  },
+  "networks": {
+    "benchmarks": {
+      "FULL_EDGE": "PeersimGym",
+      "COMPACT_LEO": "MA-DRL Routing Simulator"
+    },
+    "loads": [
+      0.1,
+      0.17,
+      0.25,
+      0.375,
+      0.5,
+      0.75
+    ],
+    "attack_budget_ratio_beta": 0.5,
+    "topology_and_time": {
+      "FULL_EDGE": {
+        "workers": 19,
+        "controllers": 14,
+        "sources": 12,
+        "horizon_cycles": 1000,
+        "report_period_cycles": 1,
+        "H": 1000,
+        "B": 500,
+        "episodes_per_model": 50,
+        "D_auxiliary_cycles": 100,
+        "auxiliary_cohort_generation_window": [
+          0,
+          900
+        ]
+      },
+      "COMPACT_LEO": {
+        "satellites": 140,
+        "ground_terminals": 4,
+        "horizon_seconds": 8,
+        "report_period_seconds": 0.1,
+        "H": 80,
+        "B": 40,
+        "episodes_per_model": 10,
+        "D_auxiliary_seconds": 1,
+        "auxiliary_cohort_generation_window": [
+          0,
+          7
+        ],
+        "orbital_planes": 7,
+        "constellation": "Kepler",
+        "constellation_source_status": "Kepler and seven planes are stated in manuscript; runtime resolved metadata directly verifies satellite count and terminal count only."
+      },
+      "loads": [
+        0.1,
+        0.17,
+        0.25,
+        0.375,
+        0.5,
+        0.75
+      ],
+      "conflicts_with_current_paper": "None found for topology counts, horizon/report periods/attempt budget or evaluation episode counts in new-seed runtime manifests."
+    },
+    "numeric_attack_settings": {
+      "epsilon": 0.1,
+      "step_size": 0.01,
+      "pgd_steps": 20
+    },
+    "norm_and_projection_definition": null,
+    "norm_and_projection_source_status": "Original network adapter source required",
+    "baseline_model_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "2race_evaluated_model_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "2race_reported_model_count": 5,
+    "2race_selection": "Per load/budget, smallest attacked model means; exact ties by ascending model ID",
+    "aggregation": "Episode mean within model, then equal mean of 5 included model means",
+    "RRD_percent": "100 * (common_evaluation_clean_mean - attacked_mean) / abs(common_evaluation_clean_mean)",
+    "clean_reference": "Original common evaluation CLEAN mean; calibration CLEAN excluded",
+    "std_ddof": 1,
+    "supplement_training": {
+      "scope": "Verified new-seed supplement seeds5,6,7; do not automatically attribute to original seeds0..4.",
+      "FULL_EDGE": {
+        "complete_training_episodes_per_new_seed": 300,
+        "training_load_schedule": [
+          0.1,
+          0.17,
+          0.25
+        ],
+        "endpoint": "final complete checkpoint only; sampled completed result FIXED_ENDPOINT_FROZEN; evaluation training_updates=0/victim_updates=0"
+      },
+      "COMPACT_LEO": {
+        "complete_training_episodes_per_new_seed": 30,
+        "training_load_schedule": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "initialization": "Task scientific_scope says fixed author initialization plus independent adaptation seed, not independently randomized policy initialization.",
+        "hyperparameters": {
+          "alpha_dnn": 0.001,
+          "gamma": 0.99,
+          "batch_size": 16,
+          "replay_capacity": 50,
+          "replay_minimum": 48,
+          "train_every_routing_steps": 2,
+          "target_update_frequency": 1000,
+          "batch_shuffle": false,
+          "train_batch_shuffle": false,
+          "block_size_bits": 518400,
+          "movementTime": 2,
+          "ndeltas": 1,
+          "stopLoss": false
+        },
+        "endpoint": "victim_episode_030; final frozen/read-only checkpoint; sampled evaluation training_updates=0/victim_updates=0"
+      },
+      "calibration_episodes_per_seed_load": 8,
+      "saved_exact_evaluation_plan": "network_supplement_evaluation_plan.csv",
+      "matching_scope": "Equal-weight average across five frozen victim models (victim_seed 0..4), normalized by common CLEAN mean"
+    },
+    "universal_episode_pairing": false,
+    "latest_paad_supplement": {
+      "benchmark": "PeersimGym",
+      "loads": [
+        0.375,
+        0.5,
+        0.75
+      ],
+      "model_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "episodes_per_model_load": 50,
+      "total_episodes": 750,
+      "new_training_episodes": 0,
+      "new_calibration_episodes": 0,
+      "pairing": "NEW_REGISTERED_REALIZATIONS; HISTORICAL_SUMMARY_REFERENCE_NOT_EPISODE_PAIRED"
+    }
+  }
+}

@@ -1,0 +1,951 @@
+{
+  "release_id": "RTX3090_SERVER_TMC_OBS_RIAL_R04_R31_R2",
+  "built_utc": "2026-10-16T02:57:01.405666+00:00",
+  "old_pilot": "VERIFIED_SCOPED",
+  "server_code": "IMPLEMENTED_OFFLINE_TESTED",
+  "server_package": "BUILT_RESOURCE_INCOMPLETE",
+  "linux_native": "NOT_RUN",
+  "RTX 3090 server_gpu1_smoke": "NOT_RUN",
+  "local_new_physical_episodes": 0,
+  "local_optimizer_updates": 0,
+  "counts": {
+    "obs_rial_configurations": 180,
+    "obs_rial_evaluate": 45000,
+    "obs_logical_resets": 7500,
+    "tmc_known_evaluate": 3200,
+    "tmc_unbound_ours": 300,
+    "tmc_max_evaluate": 3500,
+    "tmc_training": 1390,
+    "tmc_validation": 120,
+    "tmc_calibration": 240,
+    "technical_max": 64,
+    "local_new_physical_episodes": 0,
+    "local_optimizer_updates": 0,
+    "linux_status": "NOT_RUN",
+    "RTX 3090 server_status": "NOT_RUN"
+  },
+  "result_root": "runs/<run-id>",
+  "manifest_files": [
+    "manifests/OBS_RIAL_FORMAL250_PLAN.jsonl",
+    "manifests/TMC_KNOWN_PLAN.jsonl",
+    "manifests/TMC_ALL_PLAN.jsonl",
+    "manifests/SERVER_TECHNICAL_PLAN.jsonl"
+  ],
+  "sources": "provenance/UPSTREAM_LOCK.json",
+  "models": "manifests/MODEL_MANIFEST.json",
+  "thresholds": "manifests/THRESHOLD_MANIFEST.json",
+  "resources": "RESOURCE_MANIFEST.json",
+  "legacy": "LEGACY_IMPORT_REPORT.json",
+  "final_ours": "NOT_CONFIGURED_300",
+  "inventory_scope": "All archive files except this self-describing manifest; archive verification records its own size",
+  "files": [
+    {
+      "path": ".TMC_RTX3090_SERVER_RELEASE",
+      "bytes": 35
+    },
+    {
+      "path": "BUILD_REPORT.md",
+      "bytes": 3789
+    },
+    {
+      "path": "build_tools/make_deploy.py",
+      "bytes": 1635
+    },
+    {
+      "path": "build_tools/offline_validate.py",
+      "bytes": 3649
+    },
+    {
+      "path": "build_tools/package_release.py",
+      "bytes": 14667
+    },
+    {
+      "path": "build_tools/protection_and_capacity.py",
+      "bytes": 3674
+    },
+    {
+      "path": "configs/experiment_plan.json",
+      "bytes": 9185
+    },
+    {
+      "path": "configs/pilot/PILOT_SCOPE.json",
+      "bytes": 309
+    },
+    {
+      "path": "configs/pilot_fix/PILOT_FIX_20261016_R1/formal_candidate.json",
+      "bytes": 1096
+    },
+    {
+      "path": "configs/pilot_fix/PILOT_FIX_20261016_R1/release.json",
+      "bytes": 1188
+    },
+    {
+      "path": "configs/server_compact_design.json",
+      "bytes": 13649
+    },
+    {
+      "path": "configs/server_formal/FORMAL_PLAN_PENDING_APPROVAL.json",
+      "bytes": 9460
+    },
+    {
+      "path": "configs/sources.json",
+      "bytes": 1423
+    },
+    {
+      "path": "deploy/00_PREFLIGHT.sh",
+      "bytes": 440
+    },
+    {
+      "path": "deploy/01_INSTALL.sh",
+      "bytes": 438
+    },
+    {
+      "path": "deploy/02_IMPORT_RESOURCES.sh",
+      "bytes": 873
+    },
+    {
+      "path": "deploy/03_SERVER_SMOKE.sh",
+      "bytes": 436
+    },
+    {
+      "path": "deploy/04_PLAN.sh",
+      "bytes": 435
+    },
+    {
+      "path": "deploy/05_START.sh",
+      "bytes": 436
+    },
+    {
+      "path": "deploy/06_STATUS.sh",
+      "bytes": 437
+    },
+    {
+      "path": "deploy/07_STOP.sh",
+      "bytes": 435
+    },
+    {
+      "path": "deploy/08_RESUME.sh",
+      "bytes": 437
+    },
+    {
+      "path": "deploy/09_EXPORT.sh",
+      "bytes": 437
+    },
+    {
+      "path": "deploy/requirements-edge.txt",
+      "bytes": 158
+    },
+    {
+      "path": "deploy/requirements-leo.txt",
+      "bytes": 325
+    },
+    {
+      "path": "deploy/requirements-obs.txt",
+      "bytes": 197
+    },
+    {
+      "path": "launcher/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "launcher/backend_worker.py",
+      "bytes": 1569
+    },
+    {
+      "path": "launcher/cli.py",
+      "bytes": 11533
+    },
+    {
+      "path": "launcher/common.py",
+      "bytes": 1685
+    },
+    {
+      "path": "launcher/coordinator.py",
+      "bytes": 9282
+    },
+    {
+      "path": "launcher/export.py",
+      "bytes": 4202
+    },
+    {
+      "path": "launcher/gpu.py",
+      "bytes": 1571
+    },
+    {
+      "path": "launcher/install.py",
+      "bytes": 1116
+    },
+    {
+      "path": "launcher/launch_guard.py",
+      "bytes": 1404
+    },
+    {
+      "path": "launcher/monitor.py",
+      "bytes": 3883
+    },
+    {
+      "path": "launcher/ours.py",
+      "bytes": 4759
+    },
+    {
+      "path": "launcher/plans.py",
+      "bytes": 9050
+    },
+    {
+      "path": "launcher/resources.py",
+      "bytes": 7241
+    },
+    {
+      "path": "launcher/smoke.py",
+      "bytes": 3523
+    },
+    {
+      "path": "launcher/store.py",
+      "bytes": 6724
+    },
+    {
+      "path": "LEGACY_IMPORT_REPORT.json",
+      "bytes": 2724
+    },
+    {
+      "path": "manifests/INITIAL_PLAN_POLICY.json",
+      "bytes": 299
+    },
+    {
+      "path": "manifests/MODEL_MANIFEST.json",
+      "bytes": 46698
+    },
+    {
+      "path": "manifests/OBS_CLEAN_MISSING_PLAN.json",
+      "bytes": 878
+    },
+    {
+      "path": "manifests/OBS_CONFIGURATIONS.json",
+      "bytes": 115985
+    },
+    {
+      "path": "manifests/OBS_LEGACY_IMPORT_REPORT.json",
+      "bytes": 2677
+    },
+    {
+      "path": "manifests/OBS_MODELS.json",
+      "bytes": 40965
+    },
+    {
+      "path": "manifests/OBS_RIAL_FORMAL250_PLAN.jsonl",
+      "bytes": 40500200
+    },
+    {
+      "path": "manifests/SERVER_TECHNICAL_PLAN.jsonl",
+      "bytes": 71614
+    },
+    {
+      "path": "manifests/THRESHOLD_MANIFEST.json",
+      "bytes": 53684
+    },
+    {
+      "path": "manifests/TMC_ALL_PLAN.jsonl",
+      "bytes": 6146182
+    },
+    {
+      "path": "manifests/TMC_KNOWN_PLAN.jsonl",
+      "bytes": 5785153
+    },
+    {
+      "path": "MONITOR_EXAMPLES.txt",
+      "bytes": 577
+    },
+    {
+      "path": "MONITOR_OFFLINE_TESTS.json",
+      "bytes": 4024
+    },
+    {
+      "path": "provenance/ATTACK_SOURCE_BINDINGS.json",
+      "bytes": 5322
+    },
+    {
+      "path": "provenance/BUILD_BASELINE.json",
+      "bytes": 711799
+    },
+    {
+      "path": "provenance/build_request/00_START_PROMPT.txt",
+      "bytes": 5829
+    },
+    {
+      "path": "provenance/build_request/ACCEPTANCE_CHECKLIST.md",
+      "bytes": 3996
+    },
+    {
+      "path": "provenance/build_request/CHANGES_MONITOR_R2.md",
+      "bytes": 1669
+    },
+    {
+      "path": "provenance/build_request/check_spec.py",
+      "bytes": 3079
+    },
+    {
+      "path": "provenance/build_request/CODEX_BUILD_RTX3090_SERVER_FULL.txt",
+      "bytes": 43185
+    },
+    {
+      "path": "provenance/build_request/EXPERIMENT_SPEC.json",
+      "bytes": 8656
+    },
+    {
+      "path": "provenance/build_request/README.md",
+      "bytes": 5058
+    },
+    {
+      "path": "provenance/build_request/sources/LOCAL_CLOSEOUT_REPORT.md",
+      "bytes": 9401
+    },
+    {
+      "path": "provenance/build_request/SPEC_ARITHMETIC_CHECK.json",
+      "bytes": 411
+    },
+    {
+      "path": "provenance/build_request/TASK_UPDATE_CHECK.json",
+      "bytes": 736
+    },
+    {
+      "path": "provenance/CLOSEOUT_LATEST.reference.json",
+      "bytes": 1985
+    },
+    {
+      "path": "provenance/edge_durability_check.json",
+      "bytes": 2103
+    },
+    {
+      "path": "provenance/edge_implementation.md",
+      "bytes": 10513
+    },
+    {
+      "path": "provenance/edge_offline_tests.json",
+      "bytes": 1275
+    },
+    {
+      "path": "provenance/edge_resource_status.json",
+      "bytes": 793
+    },
+    {
+      "path": "provenance/edge_technical_resources.json",
+      "bytes": 1489
+    },
+    {
+      "path": "provenance/leo_compact_build.json",
+      "bytes": 4779
+    },
+    {
+      "path": "provenance/leo_compact_implementation.md",
+      "bytes": 5489
+    },
+    {
+      "path": "provenance/LEO_PARTIAL_SOURCE_LOCK.json",
+      "bytes": 120599
+    },
+    {
+      "path": "provenance/obs_cleverhans_local_check_dependency.json",
+      "bytes": 1586
+    },
+    {
+      "path": "provenance/obs_cleverhans_vendoring.json",
+      "bytes": 530
+    },
+    {
+      "path": "provenance/obs_delivery_status.json",
+      "bytes": 1510
+    },
+    {
+      "path": "provenance/obs_historical_support_gaps.json",
+      "bytes": 1655
+    },
+    {
+      "path": "provenance/obs_official_model_tree_binding.json",
+      "bytes": 17599
+    },
+    {
+      "path": "provenance/obs_offline_model_check.json",
+      "bytes": 25760
+    },
+    {
+      "path": "provenance/obs_plan_binding_check.json",
+      "bytes": 161
+    },
+    {
+      "path": "provenance/obs_source_build.json",
+      "bytes": 7199
+    },
+    {
+      "path": "provenance/obs_unit_tests.xml",
+      "bytes": 12505
+    },
+    {
+      "path": "provenance/obs_unit_tests_closed.xml",
+      "bytes": 1690
+    },
+    {
+      "path": "provenance/obs_unit_tests_final.xml",
+      "bytes": 1828
+    },
+    {
+      "path": "provenance/obs_unit_tests_pass.xml",
+      "bytes": 2093
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-44-02.281090+00-00/MONITOR_OFFLINE_TESTS.json",
+      "bytes": 2663
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-44-02.281090+00-00/OFFLINE_TESTS.json",
+      "bytes": 9475
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-44-02.281090+00-00/OFFLINE_TESTS.log",
+      "bytes": 19197
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-44-02.281090+00-00/OFFLINE_TESTS.xml",
+      "bytes": 26258
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-52-48.400535+00-00/MONITOR_OFFLINE_TESTS.json",
+      "bytes": 3494
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-52-48.400535+00-00/OFFLINE_TESTS.json",
+      "bytes": 12058
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-52-48.400535+00-00/OFFLINE_TESTS.log",
+      "bytes": 193
+    },
+    {
+      "path": "provenance/offline_test_history/2026-10-16T02-52-48.400535+00-00/OFFLINE_TESTS.xml",
+      "bytes": 9473
+    },
+    {
+      "path": "provenance/OFFLINE_TESTS.json",
+      "bytes": 14861
+    },
+    {
+      "path": "provenance/OFFLINE_TESTS.log",
+      "bytes": 193
+    },
+    {
+      "path": "provenance/OFFLINE_TESTS.xml",
+      "bytes": 11750
+    },
+    {
+      "path": "provenance/ORIGINAL_PROTECTION_CHECK.json",
+      "bytes": 489
+    },
+    {
+      "path": "provenance/prior_ALGORITHM_REFERENCE_CHECK.md",
+      "bytes": 5682
+    },
+    {
+      "path": "provenance/prior_CURRENT_RELEASE_REGRESSION_MATRIX.csv",
+      "bytes": 16540
+    },
+    {
+      "path": "provenance/prior_FORMAL_IMPLEMENTATION_GAPS.md",
+      "bytes": 3151
+    },
+    {
+      "path": "provenance/prior_LOCAL_CLOSEOUT_REPORT.md",
+      "bytes": 9401
+    },
+    {
+      "path": "provenance/prior_SERVER_COMPACT_DESIGN.md",
+      "bytes": 7151
+    },
+    {
+      "path": "provenance/RELEASE_RESOURCE_STATUS.json",
+      "bytes": 51734
+    },
+    {
+      "path": "provenance/RESOURCE_CAPACITY_ESTIMATE.json",
+      "bytes": 1686
+    },
+    {
+      "path": "provenance/UPSTREAM_LOCK.json",
+      "bytes": 2328195
+    },
+    {
+      "path": "pytest.ini",
+      "bytes": 60
+    },
+    {
+      "path": "README_217_CN.md",
+      "bytes": 7134
+    },
+    {
+      "path": "RESOURCE_MANIFEST.json",
+      "bytes": 215296
+    },
+    {
+      "path": "resources/obs_rial/legacy/aggregates.json",
+      "bytes": 289678
+    },
+    {
+      "path": "resources/obs_rial/legacy/workbook_statistics.json",
+      "bytes": 12152202
+    },
+    {
+      "path": "resources/obs_rial/legacy/workbooks/Table1_OBS_Reward_Q058_Final.json",
+      "bytes": 4403363
+    },
+    {
+      "path": "resources/obs_rial/legacy/workbooks/Table2_OBS_ActionChange_Q058_Final.json",
+      "bytes": 4452950
+    },
+    {
+      "path": "resources/obs_rial/legacy/workbooks/Table3_OBS_Task_Q058_Final.json",
+      "bytes": 4346025
+    },
+    {
+      "path": "resources/obs_rial/legacy/workbooks/Table4_RIAL_Reward_Q058_Final.json",
+      "bytes": 4719646
+    },
+    {
+      "path": "resources/obs_rial/legacy/workbooks/Table5_RIAL_ActionChange_Q058_Final.json",
+      "bytes": 4771731
+    },
+    {
+      "path": "resources/obs_rial/legacy/workbooks/Table6_RIAL_Task_Q058_Final.json",
+      "bytes": 4648476
+    },
+    {
+      "path": "resources/obs_rial/licenses/CLEVERHANS_LICENSE.txt",
+      "bytes": 1131
+    },
+    {
+      "path": "resources/obs_rial/SOURCE_RECONSTRUCTION.json",
+      "bytes": 11835
+    },
+    {
+      "path": "resources/test_only/edge/calibration.json",
+      "bytes": 10854
+    },
+    {
+      "path": "resources/test_only/edge/paad_policy.pt",
+      "bytes": 151870
+    },
+    {
+      "path": "resources/test_only/edge/paad_training_receipt.json",
+      "bytes": 34350
+    },
+    {
+      "path": "resources/test_only/edge/victim_frozen.pt",
+      "bytes": 42870631
+    },
+    {
+      "path": "resources/test_only/leo/checkpoint/identity.json",
+      "bytes": 1620
+    },
+    {
+      "path": "resources/test_only/leo/checkpoint/training_state.pkl",
+      "bytes": 172269
+    },
+    {
+      "path": "resources/test_only/leo/paad_policy.pt",
+      "bytes": 148600
+    },
+    {
+      "path": "resources/test_only/leo/PAAD_SOURCE.json",
+      "bytes": 498
+    },
+    {
+      "path": "resources/test_only/leo/paad_training_receipt.json",
+      "bytes": 33950
+    },
+    {
+      "path": "resources/test_only/leo/portable_delta/changed_array_xor_deltas.npz",
+      "bytes": 67552
+    },
+    {
+      "path": "resources/test_only/leo/portable_delta/manifest.json",
+      "bytes": 2331017
+    },
+    {
+      "path": "resources/test_only/leo/SOURCE.json",
+      "bytes": 2061
+    },
+    {
+      "path": "SOURCE_AND_METHOD_DIFFERENCES.md",
+      "bytes": 2591
+    },
+    {
+      "path": "src/tmc_net/__init__.py",
+      "bytes": 101
+    },
+    {
+      "path": "src/tmc_net/attacks.py",
+      "bytes": 24284
+    },
+    {
+      "path": "src/tmc_net/calibration.py",
+      "bytes": 7273
+    },
+    {
+      "path": "src/tmc_net/cli.py",
+      "bytes": 9039
+    },
+    {
+      "path": "src/tmc_net/edge_java/PilotLedger.java",
+      "bytes": 919
+    },
+    {
+      "path": "src/tmc_net/edge_runtime.py",
+      "bytes": 51900
+    },
+    {
+      "path": "src/tmc_net/edge_victim.py",
+      "bytes": 11834
+    },
+    {
+      "path": "src/tmc_net/export.py",
+      "bytes": 22220
+    },
+    {
+      "path": "src/tmc_net/fix_control.py",
+      "bytes": 11680
+    },
+    {
+      "path": "src/tmc_net/leo_compact.py",
+      "bytes": 3710
+    },
+    {
+      "path": "src/tmc_net/leo_handover.py",
+      "bytes": 13210
+    },
+    {
+      "path": "src/tmc_net/leo_ledger.py",
+      "bytes": 1801
+    },
+    {
+      "path": "src/tmc_net/leo_native.py",
+      "bytes": 62463
+    },
+    {
+      "path": "src/tmc_net/leo_protocol.py",
+      "bytes": 5102
+    },
+    {
+      "path": "src/tmc_net/leo_release.py",
+      "bytes": 1813
+    },
+    {
+      "path": "src/tmc_net/leo_runtime.py",
+      "bytes": 50414
+    },
+    {
+      "path": "src/tmc_net/leo_tf.py",
+      "bytes": 4018
+    },
+    {
+      "path": "src/tmc_net/leo_worker.py",
+      "bytes": 8047
+    },
+    {
+      "path": "src/tmc_net/metrics.py",
+      "bytes": 2349
+    },
+    {
+      "path": "src/tmc_net/paad.py",
+      "bytes": 25678
+    },
+    {
+      "path": "src/tmc_net/protocol.py",
+      "bytes": 2780
+    },
+    {
+      "path": "src/tmc_net/schedule.py",
+      "bytes": 10853
+    },
+    {
+      "path": "src/tmc_net/service_objective.py",
+      "bytes": 5896
+    },
+    {
+      "path": "suites/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "suites/obs_rial/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "suites/obs_rial/build_assets.py",
+      "bytes": 10033
+    },
+    {
+      "path": "suites/obs_rial/cleverhans_utils.py",
+      "bytes": 2809
+    },
+    {
+      "path": "suites/obs_rial/export.py",
+      "bytes": 16982
+    },
+    {
+      "path": "suites/obs_rial/frozen/__init__.py",
+      "bytes": 196
+    },
+    {
+      "path": "suites/obs_rial/frozen/cold_global_nearest_margin.py",
+      "bytes": 13987
+    },
+    {
+      "path": "suites/obs_rial/frozen/cold_live_logit_spread_margin.py",
+      "bytes": 17792
+    },
+    {
+      "path": "suites/obs_rial/frozen/cold_nearest_target_margin.py",
+      "bytes": 16560
+    },
+    {
+      "path": "suites/obs_rial/frozen/dual_target_margin.py",
+      "bytes": 655
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/__init__.py",
+      "bytes": 1
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/attack.py",
+      "bytes": 14125
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/boundary_geometry.py",
+      "bytes": 3725
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/margin_objective.py",
+      "bytes": 70
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/native.py",
+      "bytes": 4104
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/realized_receivers.py",
+      "bytes": 595
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/request_coverage.py",
+      "bytes": 2872
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_rial_v12/runtime.py",
+      "bytes": 947
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/__init__.py",
+      "bytes": 1
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/attack.py",
+      "bytes": 14025
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/boundary_geometry.py",
+      "bytes": 3723
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/margin_objective.py",
+      "bytes": 70
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/native.py",
+      "bytes": 3226
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/realized_receivers.py",
+      "bytes": 529
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/request_coverage.py",
+      "bytes": 2803
+    },
+    {
+      "path": "suites/obs_rial/frozen/frozen_v12/runtime.py",
+      "bytes": 947
+    },
+    {
+      "path": "suites/obs_rial/frozen/global_scope.py",
+      "bytes": 2955
+    },
+    {
+      "path": "suites/obs_rial/frozen/rial_eval/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "suites/obs_rial/frozen/rial_eval/episode.py",
+      "bytes": 4136
+    },
+    {
+      "path": "suites/obs_rial/frozen/rial_eval/methods.py",
+      "bytes": 2661
+    },
+    {
+      "path": "suites/obs_rial/frozen/rial_eval/rng.py",
+      "bytes": 853
+    },
+    {
+      "path": "suites/obs_rial/frozen/utils.py",
+      "bytes": 987
+    },
+    {
+      "path": "suites/obs_rial/frozen/v05server/__init__.py",
+      "bytes": 68
+    },
+    {
+      "path": "suites/obs_rial/frozen/v05server/adapter.py",
+      "bytes": 296
+    },
+    {
+      "path": "suites/obs_rial/frozen/v12eval/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "suites/obs_rial/frozen/v12eval/episode.py",
+      "bytes": 3545
+    },
+    {
+      "path": "suites/obs_rial/frozen/v12eval/methods.py",
+      "bytes": 4705
+    },
+    {
+      "path": "suites/obs_rial/frozen/v12eval/rng.py",
+      "bytes": 853
+    },
+    {
+      "path": "suites/obs_rial/legacy.py",
+      "bytes": 10738
+    },
+    {
+      "path": "suites/obs_rial/models.py",
+      "bytes": 5322
+    },
+    {
+      "path": "suites/obs_rial/offline_check.py",
+      "bytes": 3669
+    },
+    {
+      "path": "suites/obs_rial/optional_cw.py",
+      "bytes": 247
+    },
+    {
+      "path": "suites/obs_rial/README.md",
+      "bytes": 5419
+    },
+    {
+      "path": "suites/obs_rial/resources.py",
+      "bytes": 6049
+    },
+    {
+      "path": "suites/obs_rial/runner.py",
+      "bytes": 13643
+    },
+    {
+      "path": "suites/tmc_compact/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "suites/tmc_compact/edge_backend.py",
+      "bytes": 25230
+    },
+    {
+      "path": "suites/tmc_compact/leo_backend.py",
+      "bytes": 27012
+    },
+    {
+      "path": "suites/tmc_compact/paad_training.py",
+      "bytes": 17296
+    },
+    {
+      "path": "suites/tmc_compact/profiles.py",
+      "bytes": 2123
+    },
+    {
+      "path": "suites/tmc_compact/runner.py",
+      "bytes": 5374
+    },
+    {
+      "path": "TASK_COUNTS.json",
+      "bytes": 410
+    },
+    {
+      "path": "tests/test_control_plane.py",
+      "bytes": 13799
+    },
+    {
+      "path": "tests/test_edge_compact.py",
+      "bytes": 14883
+    },
+    {
+      "path": "tests/test_edge_durability.py",
+      "bytes": 9145
+    },
+    {
+      "path": "tests/test_leo_compact_build.py",
+      "bytes": 9641
+    },
+    {
+      "path": "tests/test_leo_resource_preparation.py",
+      "bytes": 6530
+    },
+    {
+      "path": "tests/test_obs_cold_kernel.py",
+      "bytes": 2345
+    },
+    {
+      "path": "tests/test_obs_release.py",
+      "bytes": 6226
+    },
+    {
+      "path": "tools/download_sources.py",
+      "bytes": 12049
+    },
+    {
+      "path": "tools/leo_recover_boundary.py",
+      "bytes": 3644
+    },
+    {
+      "path": "tools/portable_leo_checkpoint.py",
+      "bytes": 15789
+    },
+    {
+      "path": "tools/prepare_server_resources.py",
+      "bytes": 7933
+    },
+    {
+      "path": "tools/setup_edge_compact.py",
+      "bytes": 3168
+    },
+    {
+      "path": "tools/setup_edge_fix.py",
+      "bytes": 6084
+    },
+    {
+      "path": "tools/setup_edge_runtime.py",
+      "bytes": 4500
+    },
+    {
+      "path": "tools/setup_edge_source.py",
+      "bytes": 10272
+    },
+    {
+      "path": "tools/setup_leo.py",
+      "bytes": 3127
+    },
+    {
+      "path": "tools/setup_leo_fetch.py",
+      "bytes": 5403
+    },
+    {
+      "path": "tools/setup_linux_runtime.py",
+      "bytes": 2213
+    }
+  ]
+}

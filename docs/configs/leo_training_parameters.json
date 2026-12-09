@@ -1,0 +1,147 @@
+{
+  "source": "2RACE_NETWORK_SUPPLEMENT_R1_RESULTS.zip!tasks.jsonl",
+  "scope": "COMPACT_LEO, train_victim phase, model IDs5,6,7 only",
+  "training_task_count": 90,
+  "training_tasks_per_seed": {
+    "5": 30,
+    "6": 30,
+    "7": 30
+  },
+  "method": [
+    "CLEAN"
+  ],
+  "resolved_unique_values": {
+    "B": [
+      40
+    ],
+    "D": [
+      1
+    ],
+    "H": [
+      80
+    ],
+    "alpha_dnn": [
+      0.001
+    ],
+    "attacker_gamma": [
+      1.0
+    ],
+    "attacker_objective": [
+      "COHORT_CLIPPED_COST_TRACE"
+    ],
+    "b": [
+      0.5
+    ],
+    "background_until": [
+      8
+    ],
+    "batch_shuffle": [
+      false
+    ],
+    "batch_size": [
+      16
+    ],
+    "block_size_bits": [
+      518400
+    ],
+    "environment": [
+      "leo"
+    ],
+    "epsilon": [
+      0.1
+    ],
+    "final_checkpoint_only": [
+      true
+    ],
+    "full_physical_episode": [
+      true
+    ],
+    "gamma": [
+      0.99
+    ],
+    "ground_terminals": [
+      4
+    ],
+    "horizon": [
+      8
+    ],
+    "load": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "load_schedule": [
+      [
+        0.25,
+        0.5,
+        0.75
+      ]
+    ],
+    "measurement_end": [
+      7
+    ],
+    "measurement_start": [
+      0
+    ],
+    "movementTime": [
+      2
+    ],
+    "ndeltas": [
+      1
+    ],
+    "paad_episode_limit": [
+      64
+    ],
+    "pgd_steps": [
+      20
+    ],
+    "profile": [
+      "compact_train"
+    ],
+    "replay_capacity": [
+      50
+    ],
+    "replay_minimum": [
+      48
+    ],
+    "report_period": [
+      0.1
+    ],
+    "routing_decision_limit": [
+      null
+    ],
+    "satellites": [
+      140
+    ],
+    "step_size": [
+      0.01
+    ],
+    "stopLoss": [
+      false
+    ],
+    "target_update_frequency": [
+      1000
+    ],
+    "train_batch_shuffle": [
+      false
+    ],
+    "train_every_routing_steps": [
+      2
+    ],
+    "victim_episode_limit": [
+      30
+    ],
+    "victim_max_updates_per_agent": [
+      null
+    ],
+    "victim_seed": [
+      5,
+      6,
+      7
+    ],
+    "victim_updates_per_episode": [
+      null
+    ]
+  },
+  "interpretation": "The complete resolved template includes attack fields and PAAD episode limit, but these90tasks have method CLEAN. Do not call this attacked training or infer64PAADtrainingepisodes were executed."
+}

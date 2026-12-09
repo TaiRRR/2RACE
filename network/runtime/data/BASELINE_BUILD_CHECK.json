@@ -1,0 +1,25 @@
+{
+  "baseline_manifest_tasks": 4500,
+  "baseline_manifest_groups": 18,
+  "baseline_model_ids": [
+    "model_0",
+    "model_1",
+    "model_2"
+  ],
+  "existing_MMR_reused_episodes": 750,
+  "source_syntax_files_checked": 90,
+  "native_execution_performed": false,
+  "engineering_change": "BaseAlg imports SummaryWriter lazily only when real training logging is requested; evaluation does not instantiate a victim optimizer or logger.",
+  "frozen_attack_changed": false,
+  "source_hashes": {
+    "supplement/baseline.py": "f7361e1243c95c8e1a2651615e939577df8bbe736e8ba300b7111b84233bd51c",
+    "native/obs/src/marl_algs/BaseAlg.py": "c8a9870a979108b2dff18f6d5139ffee303b3ab8a7bf06ec7571230675a04d72",
+    "native/obs/src/perturbation_algs/TempoAlgs.py": "8b715badc595d45c17c7f9d8abea5a574fd5a30eb46ff6624ef71d782b9276df",
+    "native/obs/src/frozen_v12/attack.py": "17ad11f0e38229f859a57865bec4ce6c7ba28d009a95e4c5add8f7628e2dabba",
+    "native/obs/src/frozen_rial_v12/attack.py": "755a5538bdc3a502bf9c93b70a94f9d31f328ee41b45f0834d74b163911137db"
+  },
+  "recovery_fixture_checks": [
+    "prior_attempt_native_completion_reused_before_model_load",
+    "mismatched_task_completion_rejected"
+  ]
+}

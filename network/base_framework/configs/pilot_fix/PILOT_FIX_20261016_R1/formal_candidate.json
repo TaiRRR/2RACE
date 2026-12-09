@@ -1,0 +1,38 @@
+{
+  "schema": "FORMAL_MODE_PREPARATION_ONLY_V1",
+  "mode": "formal",
+  "status": "NOT_IMPLEMENTED_AS_EXECUTABLE_RUNNER",
+  "execution_authorized": false,
+  "source_plan": "configs/server_formal/FORMAL_PLAN_PENDING_APPROVAL.json",
+  "separate_train_identity_required": true,
+  "separate_evaluation_budget_required": true,
+  "victim_retraining_required": true,
+  "physical_revision_for_train_and_eval": "PHYSICAL_FLIGHT_V2",
+  "attacker_objective": "COHORT_CLIPPED_COST_TRACE_V1",
+  "attacker_gamma": 1,
+  "victim_gamma": "Existing native victim definitions; separate from attacker gamma",
+  "loads_require_native_config_validation": {
+    "edge_lambda": [
+      0.1,
+      0.17,
+      0.25
+    ],
+    "leo_fraction": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "ours_release": null,
+  "device": "UNVALIDATED_FUTURE_CONFIGURATION",
+  "requested_future_physical_gpu": 1,
+  "linux_smoke": "NOT_RUN",
+  "RTX 3090 server": "NOT_RUN",
+  "blocked_entrypoint": "scripts/start_formal.sh",
+  "pilot_limits_remain_enforced": {
+    "legacy_evaluation_starts": 96,
+    "fix_evaluation_starts": 12,
+    "fix_paad_cycles_per_environment": 1024,
+    "fix_paad_updates_per_environment": 2
+  }
+}

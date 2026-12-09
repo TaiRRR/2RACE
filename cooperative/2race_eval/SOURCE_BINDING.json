@@ -1,0 +1,13 @@
+{
+  "source_zip": "RTX3090_SERVER_FOUR_SELECTED_SOURCE_20261103_153835.zip",
+  "source_zip_sha256": "76b7c32aaf2d12ee43664c9d0f9a83b0f56b7a060a8372f86d124a0f80922aad",
+  "binding_zip": "FOUR_BASELINE_BINDING_20261104T015711Z_3908374_0d1ab2.zip",
+  "template_count": 22500,
+  "new_methods": [
+    "2RACE_NATIVE_ARRIVAL_BACKUP"
+  ],
+  "frozen_files_modified": false,
+  "registered_evaluation_tasks": 45000,
+  "FULL_EDGE_ADAPTER": "NOT_IMPLEMENTED",
+  "compact_LEO_ADAPTER": "NOT_IMPLEMENTED"
+}

@@ -1,0 +1,441 @@
+{
+  "profile": "PREPARE_ONLY",
+  "execution_authorized": false,
+  "server_test": "NOT_RUN",
+  "final_ours": "MISSING_FROZEN_RELEASE",
+  "environments": {
+    "edge": {
+      "horizon": 1000,
+      "H": 1000,
+      "budgets": [
+        250,
+        500,
+        750
+      ],
+      "measure_arrivals_start": 0,
+      "measure_arrivals_end": 900,
+      "D": 100,
+      "victim_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "eval_realizations_per_victim": 50,
+      "victim_training_episodes": 300,
+      "victim_training_epsilon": "1 -> .05 during first60%, then .05"
+    },
+    "leo": {
+      "horizon_seconds": 20,
+      "H": 200,
+      "budgets": [
+        50,
+        100,
+        150
+      ],
+      "measure_arrivals_start": 0,
+      "measure_arrivals_end": 19,
+      "D": 1,
+      "victim_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "eval_realizations_per_victim": 50,
+      "victim_training_routing_decisions": 300000
+    }
+  },
+  "combinations": [
+    "middle/b.25/eps.1",
+    "middle/b.50/eps.1",
+    "middle/b.75/eps.1",
+    "low/b.50/eps.1",
+    "high/b.50/eps.1"
+  ],
+  "algorithms": [
+    "Ours_FROZEN_RELEASE_TBD",
+    "JM",
+    "JW",
+    "CBTS",
+    "MMR",
+    "ML",
+    "NS",
+    "VL",
+    "ST",
+    "PAAD_Report"
+  ],
+  "controls": [
+    "CLEAN"
+  ],
+  "attack_runs_per_environment": 12500,
+  "clean_runs_per_environment": 750,
+  "total_both_environments": 26500,
+  "gpu_physical_proposed": 1,
+  "hardware_actual": null,
+  "wall_time_forecast": null,
+  "resolved_attack_combinations": {
+    "edge": [
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "lambda": 0.17,
+        "b": 0.25,
+        "B": 250,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "lambda": 0.17,
+        "b": 0.5,
+        "B": 500,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "lambda": 0.17,
+        "b": 0.75,
+        "B": 750,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "low",
+        "lambda": 0.1,
+        "b": 0.5,
+        "B": 500,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "high",
+        "lambda": 0.25,
+        "b": 0.5,
+        "B": 500,
+        "epsilon": 0.1
+      }
+    ],
+    "leo": [
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "Fraction": 0.5,
+        "b": 0.25,
+        "B": 50,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "Fraction": 0.5,
+        "b": 0.5,
+        "B": 100,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "Fraction": 0.5,
+        "b": 0.75,
+        "B": 150,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "low",
+        "Fraction": 0.25,
+        "b": 0.5,
+        "B": 100,
+        "epsilon": 0.1
+      },
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "high",
+        "Fraction": 0.75,
+        "b": 0.5,
+        "B": 100,
+        "epsilon": 0.1
+      }
+    ]
+  },
+  "resolved_clean_loads": {
+    "edge": [
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "low",
+        "lambda": 0.1,
+        "method": "CLEAN",
+        "B": 0,
+        "report_period": 1
+      },
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "lambda": 0.17,
+        "method": "CLEAN",
+        "B": 0,
+        "report_period": 1
+      },
+      {
+        "horizon": 1000,
+        "H": 1000,
+        "D": 100,
+        "measure_start": 0,
+        "measure_end": 900,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "high",
+        "lambda": 0.25,
+        "method": "CLEAN",
+        "B": 0,
+        "report_period": 1
+      }
+    ],
+    "leo": [
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "low",
+        "Fraction": 0.25,
+        "method": "CLEAN",
+        "B": 0,
+        "report_period": 0.1
+      },
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "middle",
+        "Fraction": 0.5,
+        "method": "CLEAN",
+        "B": 0,
+        "report_period": 0.1
+      },
+      {
+        "horizon": 20,
+        "H": 200,
+        "D": 1,
+        "measure_start": 0,
+        "measure_end": 19,
+        "victim_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "test_realizations_per_victim": 50,
+        "realizations_per_combination": 250,
+        "load": "high",
+        "Fraction": 0.75,
+        "method": "CLEAN",
+        "B": 0,
+        "report_period": 0.1
+      }
+    ]
+  },
+  "source_plan": "configs/experiment_plan.json",
+  "training_budgets": {
+    "edge_victim": {
+      "episodes_per_seed": 300,
+      "joint_steps_per_episode": 1000
+    },
+    "leo_victim": {
+      "routing_decisions_per_seed": 300000
+    },
+    "learned_attack": {
+      "report_cycles_per_victim": 300000
+    },
+    "execution": "NOT_AUTHORIZED_OR_RUN_IN_LOCAL_PILOT"
+  }
+}

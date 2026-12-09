@@ -1,0 +1,10 @@
+tensorboardX
+pettingzoo
+pygame
+numpy
+cleverhans
+tensorboard
+kaleido
+pytest
+torch
+pandas

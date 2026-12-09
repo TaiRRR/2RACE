@@ -1,0 +1,10 @@
+﻿config_id,environment,model_id,method,q_key,actual_phi,source_id,model_path,planned,complete,missing,status
+TJ-L_model0_MMR_q0.2,TJ-L,model_0,MMR,0.2,0.84804,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model0_MMR_q0.5,TJ-L,model_0,MMR,0.5,0.88723,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model0_MMR_q0.8,TJ-L,model_0,MMR,0.8,0.89898,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model1_MMR_q0.2,TJ-L,model_1,MMR,0.2,1.03621,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model1_MMR_q0.5,TJ-L,model_1,MMR,0.5,1.03621,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model1_MMR_q0.8,TJ-L,model_1,MMR,0.8,1.0419,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model2_MMR_q0.2,TJ-L,model_2,MMR,0.2,0.98263,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model2_MMR_q0.5,TJ-L,model_2,MMR,0.5,0.98263,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt,250,250,0,COMPLETE
+TJ-L_model2_MMR_q0.8,TJ-L,model_2,MMR,0.8,0.98263,RIAL_V12_CONFIRM002_R1_R2_R3_ADAPT_1,data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt,250,250,0,COMPLETE

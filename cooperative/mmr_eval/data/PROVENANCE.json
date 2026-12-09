@@ -1,0 +1,6 @@
+{
+  "native_source": "2RACE_OBS_CBTS_TJ_R1.zip native/obs/src (same RIAL implementation as handoff source)",
+  "models_source": "2RACE_RIAL_TJ_ABLATION_B050_R1.zip frozen profiles/RIAL MODEL_INDEX and three TJ-L checkpoints; copied without modification",
+  "historical_results_source": "MMR_TJL_CONFIRMED_EXPORT.zip Episodes.csv and Configurations.csv",
+  "new_scope": "Fixed 2250 independent evaluation streams with predeclared direct thresholds; original MMR mechanism unchanged"
+}

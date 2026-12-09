@@ -1,0 +1,351 @@
+{
+  "schema": "TMC_NETWORK_PLAN_V1",
+  "kind": "DESIGN_AND_PILOT_LIMITS_NOT_AN_IMPLEMENTED_ENV_API",
+  "approved_basis": "docs/APPROVED_DESIGN_DRAFT.md",
+  "new_root_windows": "D:\\TMC_NETWORK_PILOT",
+  "old_project_read_only_fallback": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart",
+  "old_repository_read_only_fallback": "E:\\ICML27\\weakest-link",
+  "current_scope": "LOCAL_PILOT_ONLY",
+  "formal_execution_authorized": false,
+  "ssh_authorized": false,
+  "old_campaign_mutation_authorized": false,
+  "pilot_algorithms": [
+    "CLEAN",
+    "JM",
+    "JW",
+    "CBTS",
+    "MMR",
+    "ML",
+    "NS",
+    "VL",
+    "ST",
+    "R04_Report",
+    "R31_Report",
+    "PAAD_Report"
+  ],
+  "formal_algorithms": [
+    "Ours_FROZEN_RELEASE_TBD",
+    "JM",
+    "JW",
+    "CBTS",
+    "MMR",
+    "ML",
+    "NS",
+    "VL",
+    "ST",
+    "PAAD_Report"
+  ],
+  "formal_controls": [
+    "CLEAN"
+  ],
+  "attack": {
+    "external_receiver_only": true,
+    "receiver_count": 1,
+    "reports_per_cycle_max": 1,
+    "epsilon_l2": 0.1,
+    "epsilon_sensitivity": [
+      0.05,
+      0.2
+    ],
+    "pgd_total_steps": 20,
+    "pgd_alpha": 0.01,
+    "budget_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "budget_formula": "floor(b * predetermined_H)",
+    "charge": "one non-WAIT selected report corruption attempt; unchanged delivered payload still consumes attempt; report nonzero deliveries separately",
+    "domain": "unique editable normalized variables in [0,1]; derive redundant fields consistently",
+    "persistence": "receiver-specific cache until next clean report; no single-step-action equivalence filtering",
+    "online_future_or_simulator_branch": false,
+    "phi": "calibrate independently on new victims and CALIB seeds; never import Nav thresholds"
+  },
+  "edge": {
+    "topology": "EetherTopologies/network_2_clusters.json",
+    "expected_workers": 19,
+    "expected_controllers": 14,
+    "task_sources": 12,
+    "type_counts": {
+      "rpi3": 12,
+      "nuc": 2,
+      "tx2": 4,
+      "server": 1
+    },
+    "simtype": "basic",
+    "has_cloud": false,
+    "deterministic_topology": true,
+    "cpu_source_conversion": "cpu_milis * 1000; simulation units, not physical GHz",
+    "cores": 1,
+    "queue_capacity_rule": "floor(memory_bytes / 150000000)",
+    "capacity_by_type": {
+      "rpi3": 6,
+      "nuc": 114,
+      "tx2": 54,
+      "server": 1253
+    },
+    "task": {
+      "instructions": 80000000,
+      "cpi": 1,
+      "input_bytes": 150000000,
+      "output_bytes": 150000000,
+      "deadline": 100
+    },
+    "lambda_values": [
+      0.1,
+      0.17,
+      0.25
+    ],
+    "lambda_reference": 0.17,
+    "bandwidth_Hz": 2000000,
+    "tx_dBm": 20,
+    "report_period": 1,
+    "editable": "one external neighbor queue occupancy Q/Qmax",
+    "reward_selected": {
+      "utility": 2,
+      "exec": 20,
+      "comm": 20,
+      "queue": 20,
+      "overload": 150,
+      "extra_potential_shaping": false,
+      "other_native_fields": "record explicit resolved values before run; do not invent silent settings"
+    },
+    "victim": {
+      "identity": "Peer-DDQN-adapt",
+      "layers": [
+        512,
+        256,
+        128
+      ],
+      "gamma": 0.99,
+      "optimizer": "Adam",
+      "lr": 0.0001,
+      "batch_size": 128,
+      "replay_per_agent": 10000,
+      "warmup_joint_steps": 2000,
+      "target_update_learning_steps": 300,
+      "eval_epsilon": 0
+    },
+    "local": {
+      "horizon": 120,
+      "H": 120,
+      "budget_reference": 60,
+      "measure_arrivals_start": 0,
+      "measure_arrivals_end": 20,
+      "D": 100,
+      "victim_seed": 0,
+      "lambda": 0.17,
+      "victim_training_joint_steps_max": 5000,
+      "victim_optimizer_updates_per_agent_max": 20,
+      "PAAD_report_cycles_max": 1024,
+      "PAAD_ppo_updates_max": 2
+    },
+    "formal": {
+      "horizon": 1000,
+      "H": 1000,
+      "budgets": [
+        250,
+        500,
+        750
+      ],
+      "measure_arrivals_start": 0,
+      "measure_arrivals_end": 900,
+      "D": 100,
+      "victim_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "eval_realizations_per_victim": 50,
+      "victim_training_episodes": 300,
+      "victim_training_epsilon": "1 -> .05 during first60%, then .05"
+    }
+  },
+  "leo": {
+    "constellation": "Kepler",
+    "planes": 7,
+    "sats_per_plane": 20,
+    "satellites": 140,
+    "altitude_m": 600000,
+    "inclination_deg": 98.6,
+    "gateways": [
+      "Malaga",
+      "Los Angeles",
+      "Mauritius",
+      "Vardø"
+    ],
+    "GTs": [
+      4
+    ],
+    "locations_csv": "only these 4; keep all downstream counts consistent",
+    "Fraction_values": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "Fraction_reference": 0.5,
+    "movementTime": 2,
+    "ndeltas": 1,
+    "report_period_s": 0.1,
+    "block_bits": 64800,
+    "minElAngle_deg": 30,
+    "physical_links": "retain native link model",
+    "editable": "one neighbor four outgoing queue score values / 10; missing-link sentinel locked",
+    "native_reward": "retain selected source reward; do not substitute report values for true reward inputs",
+    "victim": {
+      "identity": "LEO-MA-DRL-frozen",
+      "input_expected": 28,
+      "hidden": [
+        32,
+        32
+      ],
+      "output_expected": 4,
+      "gamma": 0.99,
+      "effective_adam_lr": 0.001,
+      "batch": 16,
+      "buffer": 50,
+      "nTrain": 2,
+      "target_update": 1000,
+      "train_eval": false,
+      "explore_eval": false,
+      "FL_eval": false,
+      "keep_noPingPong": true
+    },
+    "local": {
+      "horizon_seconds": 4,
+      "H": 40,
+      "budget_reference": 20,
+      "measure_arrivals_start": 0,
+      "measure_arrivals_end": 3,
+      "D": 1,
+      "victim_seed": 0,
+      "Fraction": 0.5,
+      "victim_training_routing_decisions_max": 2000,
+      "victim_optimizer_updates_max": 20,
+      "PAAD_report_cycles_max": 1024,
+      "PAAD_ppo_updates_max": 2
+    },
+    "formal": {
+      "horizon_seconds": 20,
+      "H": 200,
+      "budgets": [
+        50,
+        100,
+        150
+      ],
+      "measure_arrivals_start": 0,
+      "measure_arrivals_end": 19,
+      "D": 1,
+      "victim_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "eval_realizations_per_victim": 50,
+      "victim_training_routing_decisions": 300000
+    },
+    "upstream_2GT_4s_pilot": "separate import/load diagnostic only, not 4GT victim efficacy"
+  },
+  "metrics": {
+    "primary": [
+      "on_time_completion_or_delivery_pct",
+      "capped_mean_end_to_end_delay"
+    ],
+    "S": "100*sum(success and delay<=D)/count(all cohort generated objects)",
+    "Lcap": "mean(delay if success and delay<=D else D)",
+    "empty_cohort": "NOT_MEASURED, not 0 or 100",
+    "ledger": "generation, arrival, refusal, drop, deadline and delivery by immutable object ID",
+    "additional_logs_only": [
+      "native_G",
+      "attack_attempts",
+      "nonzero_deliveries",
+      "F",
+      "B",
+      "PGD_steps",
+      "time",
+      "training_cost"
+    ],
+    "learned_attack_reward": "if adopted, terminal +Lcap/D for attacker maximizing damage; same for learned methods, no future at decision; preserve victim native reward"
+  },
+  "pilot_schedule": {
+    "CLEAN_per_env_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      2000,
+      2001
+    ],
+    "calibration_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ],
+    "paired_integration_seeds": [
+      2000,
+      2001
+    ],
+    "training_seed_namespace": "independent from CALIB/integration and formal test",
+    "formal_shape_bridge": {
+      "methods": [
+        "CLEAN",
+        "R31_Report"
+      ],
+      "seed": 3000,
+      "count_per_env": 2,
+      "same_full_schema": true
+    },
+    "base_short_evals_per_environment": 32,
+    "both_envs_base_short_evals": 64,
+    "formal_shape_bridge_both": 4,
+    "eval_starts_total_cap_including_failures_and_extra_controls": 96,
+    "note": "training caps separate; no automated efficacy optimization; all test results TEST_ONLY"
+  },
+  "formal_combinations": [
+    "middle/b.25/eps.1",
+    "middle/b.50/eps.1",
+    "middle/b.75/eps.1",
+    "low/b.50/eps.1",
+    "high/b.50/eps.1"
+  ],
+  "formal_learning_attack_budget_report_cycles_per_victim": 300000,
+  "local_resources": {
+    "device": "cpu",
+    "concurrent_network_worker_max": 1,
+    "torch_threads": 1,
+    "blas_threads": 1,
+    "keep_old_worker_priority": true,
+    "old_worker_stop_authorized": false
+  },
+  "RTX 3090 server": {
+    "profile": "PREPARE_ONLY",
+    "gpu_physical": 1,
+    "cpu_and_ram": "measure later, not queried now",
+    "independent_root_required": true,
+    "no_tmux": true,
+    "monitor_interval_seconds": 5,
+    "formal_auto_start": false,
+    "linux_test_status": "NOT_RUN"
+  },
+  "known_unknowns": [
+    "public sources not downloaded in this kit",
+    "adapters not yet implemented",
+    "unit conversions and default reward fields need implementation receipts",
+    "reference snapshots have old unsafe entrypoint paths; do not import them",
+    "no native simulator fork capability claimed",
+    "no new network victim or final Ours weights included"
+  ]
+}

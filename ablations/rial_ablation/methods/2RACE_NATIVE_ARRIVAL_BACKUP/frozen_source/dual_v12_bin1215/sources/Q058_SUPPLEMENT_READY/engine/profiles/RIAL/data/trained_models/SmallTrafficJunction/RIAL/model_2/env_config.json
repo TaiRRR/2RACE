@@ -1,0 +1,15 @@
+{
+  "env": {
+    "n_agents": 5,
+    "grid_size": 7,
+    "obs_dist": 1,
+    "n_roads": 1,
+    "one_way": true,
+    "arrive_p": 0.3
+  },
+  "msg": {
+    "enumerate_actions": true,
+    "discrete_msgs": true,
+    "message_space": 2
+  }
+}

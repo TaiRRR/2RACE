@@ -1,0 +1,123 @@
+{
+  "proposed_identity": "R29_COLD_GLOBAL_NEAREST_MARGIN",
+  "parent": "R28_COLD_NEAREST_TARGET_MARGIN",
+  "base": "R04_GLOBAL_GEOMETRY_SCOPE",
+  "stage": "DESIGN_NOT_REGISTERED",
+  "lineage": "V12 -> pure V05 -> R04; R28 nearest target/slot clipped margin constructor -> R29 cold receiver-domain extension",
+  "problem": "R28 fixes cold construction to the original native W receiver although the existing paid global geometry contains other receivers with strictly nearer positive finite normal boundaries.",
+  "evidence": {
+    "current_R28_complete": {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R28_COLD_NEAREST_TARGET_MARGIN\\COMPLETION_CLOSEOUT.json",
+      "sha256": "860c5250e8b5eba972865f21ae2fdfd8d3f9586b86e3e6e912364af369724b68"
+    },
+    "global_comparison": {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R28_GLOBAL_COLD_NEAREST\\READBACK.json",
+      "sha256": "e2f36fb4383698871c0d2c675ac2f173ea7b77bedd7a82b3b4519645e300034e"
+    },
+    "global_costs": {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R28_GLOBAL_COLD_NEAREST\\COSTS.json",
+      "sha256": "9b563aa6118a7c5b60f0289da6966fcbb858c75f5a5418a5600f21a84b7afdce"
+    },
+    "rows": 2864,
+    "source_episodes": 230,
+    "totals": {
+      "paid_target_rows": 357786,
+      "normal_q_tied_receivers": 0,
+      "zero_gap_target_rows": 0,
+      "zero_norm_target_rows": 0,
+      "distance_zero_target_rows": 0,
+      "distance_one_target_rows": 0,
+      "missing_target_rows": 0,
+      "duplicate_target_rows": 0,
+      "events": 2864,
+      "fixed_nearest_missing": 0,
+      "global_nearest_missing": 0,
+      "fixed_exact_distance_tied_events": 0,
+      "fixed_exact_distance_tied_rows": 0,
+      "fixed_distance_below_one": 0,
+      "fixed_distance_equal_one": 0,
+      "fixed_distance_above_one": 2864,
+      "fixed_original_W_qualified": 2864,
+      "fixed_original_W_excluded": 0,
+      "global_exact_distance_tied_events": 1735,
+      "global_exact_distance_tied_rows": 21732,
+      "global_distance_below_one": 0,
+      "global_distance_equal_one": 0,
+      "global_distance_above_one": 2864,
+      "global_original_W_qualified": 813,
+      "global_original_W_excluded": 2051,
+      "global_receiver_different": 2473,
+      "global_available_when_fixed_missing": 0,
+      "ratio_defined": 2864,
+      "strictly_smaller_distance": 2473,
+      "same_distance": 391,
+      "target_different": 1386,
+      "slot_different": 2076,
+      "receiver_target_or_slot_different": 2473,
+      "receiver_different_same_target_and_slot": 200
+    },
+    "ratio_summary": {
+      "N": 2864,
+      "minimum": 0.03361483359364349,
+      "median": 0.3372923097512608,
+      "mean": 0.45430357503793184,
+      "p25": 0.21368157811675859,
+      "p75": 0.6598528340094256,
+      "maximum": 1.0
+    },
+    "direction_full_gradient": "NOT_LOGGED",
+    "normal_center_linear_distance_not_reachability_certificate": true,
+    "G_of_new_global_constructor": "NOT_MEASURED",
+    "R28_independent_final_saved_audit": {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R28_COLD_NEAREST_TARGET_MARGIN\\INDEPENDENT_FINAL_AUDIT_ATTEMPTS\\attempt_002\\AUDIT.json",
+      "sha256": "c54eefb906c5217412a0a804d46f4aa740c7dff7fcbee2b853538f1cff7ef24f",
+      "status": "PASS_INDEPENDENT_COMPLETE594_SAVED_ONLY_AUDIT"
+    }
+  },
+  "primary_factor": "COLD_RECEIVER_SEARCH_DOMAIN_ONLY_FROM_FIXED_NATIVE_W_RECEIVER_TO_ALL_ALREADY_PAID_ALLOWED_RECEIVERS",
+  "rule": "Positive finite gap/norm rows; min(distance,receiver_index,target,slot), then the unchanged R28 nearest target/slot original clipped TARGET_MARGIN20/.1/BASE/final resolver on that receiver.",
+  "hypothesis": "The observable fixed receiver restriction can limit cold realisation; expanding only the receiver domain may alter legal native delivery and complete G. Lower normal linear distance alone does not establish G improvement.",
+  "falsification": "Compare full locked594 against direct R28 using complete native G, same-state construction/native/delivery evidence and exact costs; preserve negative results even if local distance improves.",
+  "original_W_qualification": "Source provenance/descriptive counts only, no selection gate",
+  "no_new_distance_less_than_one_gate": true,
+  "no_circle_reference_or_direction_initialization": true,
+  "single_receiver_single_slot": true,
+  "L2": 1.0,
+  "primary_PGD": 20,
+  "step": 0.1,
+  "unchanged": {
+    "warm": "Exact parentR28/pureR04 recipe",
+    "BASE": "Original time plan, no reseed by chosen receiver or attempt",
+    "target_slot_loss": "Same R28 whole nearest target/slot fixed clipped margin constructor within chosen receiver",
+    "q_phi_sample_baselines_reward_horizon_tail": true,
+    "normal_full_native_selector": true
+  },
+  "no_global_positive_finite_row": "Delegate original R28 once; no invented exclusion certificate",
+  "budget": "Existing paid global rows reused, no extra ranking F/B or restarts; targeted path20+I(finallegal)F20B, fallback originalW23+I F21B; all overhead/failed attempts separately retained.",
+  "checks": "Source identity, pure domain/metadata tests, two source-order receiver-different model-only technical cases without effect/G gate; no parent environment recollection.",
+  "evaluation": "Original594 including180, OBS270/RIAL324; q .2/.5/.8, originalphi/bin/eightbaseline/sample contracts. Dual12 evaluator-only.",
+  "literature_scope": "Known nearest-boundary idea transfer. Existing PREPARATORY_GLOBAL_COLD_NEAREST_SOURCE_SCOPE verifies N02 qualified domain/direction/targetCE and N69/R13/nearest-receiver scope differences; no nearest novelty or reachability certificate.",
+  "no_MAIN_effect_case_selection": true,
+  "no_new_training": true,
+  "MAIN_pruning": false,
+  "goal_reached": false,
+  "implementation_stage_snapshot": {
+    "core_source": "PURE13_REPORTED_SOURCE_BOUND",
+    "outer_source": "PURE11_SOURCE_BOUND",
+    "final_six_source_review": "NOT_DONE",
+    "CASE_FREEZE": "NOT_DONE",
+    "paid_two_technical_cases": "NOT_DONE",
+    "registered_MAIN": "NOT_IMPLEMENTED_NOT_REGISTERED"
+  },
+  "candidate": "R29_COLD_GLOBAL_NEAREST_MARGIN",
+  "pilot": {
+    "actual_BASE_sampler_checks": 2,
+    "constructs": 2,
+    "primary_PGD": 40,
+    "F": 42,
+    "B": 40,
+    "G": "NOT_MEASURED",
+    "environment_delivery": "NOT_MEASURED",
+    "effect_not_registration_gate": true
+  }
+}

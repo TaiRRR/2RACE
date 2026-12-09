@@ -1,0 +1,53 @@
+{
+  "campaign": "2RACE_NETWORK_SUPPLEMENT_R1",
+  "status": "EXECUTABLE",
+  "registered_total": 7158,
+  "phases": [
+    {
+      "scope": "FULL_EDGE",
+      "phase": "train_victim",
+      "episodes": 900
+    },
+    {
+      "scope": "FULL_EDGE",
+      "phase": "calibrate",
+      "episodes": 144
+    },
+    {
+      "scope": "FULL_EDGE",
+      "phase": "evaluate",
+      "episodes": 1200
+    },
+    {
+      "scope": "COMPACT_LEO",
+      "phase": "train_victim",
+      "episodes": 90
+    },
+    {
+      "scope": "COMPACT_LEO",
+      "phase": "calibrate",
+      "episodes": 144
+    },
+    {
+      "scope": "COMPACT_LEO",
+      "phase": "evaluate",
+      "episodes": 180
+    },
+    {
+      "scope": "OBS_TJ_BASELINES",
+      "phase": "evaluate",
+      "episodes": 4500
+    }
+  ],
+  "algorithm": "2RACE_ReportPublicModel_V2",
+  "new_network_seeds": [
+    5,
+    6,
+    7
+  ],
+  "historical_baseline_reuse": "data/BASELINE_REUSED_MMR.csv",
+  "native_training": "FULL EDGE 300 / compact LEO 30 complete episodes per seed",
+  "progress": "Only durable completed task commits count",
+  "checkpoint_retention": "latest 3 complete checkpoints per chain plus pinned/current",
+  "calibration": "8 independent CLEAN episodes per new seed and evaluation load"
+}

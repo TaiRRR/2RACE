@@ -1,0 +1,37 @@
+{
+  "revision": "2RACE_DIRECT_OBS_RIAL_R1",
+  "new_runtime_code": "IMPLEMENTED",
+  "formal_tasks": 45000,
+  "new_model_training": false,
+  "standalone_smoke_or_audit_required_by_launcher": false,
+  "scope": [
+    "OBS/Nav",
+    "RIAL/Nav",
+    "OBS/PP-O",
+    "RIAL/PP-O",
+    "OBS/PP-D",
+    "RIAL/PP-D",
+    "OBS/TJ-S",
+    "RIAL/TJ-S",
+    "OBS/TJ-L",
+    "RIAL/TJ-L"
+  ],
+  "scope_not_implemented": {
+    "FULL_EDGE": 2500,
+    "compact_LEO": 300
+  },
+  "frozen_files_copy_equal": 1260,
+  "logic_tests": 7,
+  "logic_failures": 0,
+  "new_python_files_syntax": "PASS",
+  "shell_syntax": "PASS",
+  "monitor_pseudo_terminal": "PASS_TWO_REDRAWS_AND_CTRL_C_RESTORE",
+  "monitor_test_note": "Initial capture assertion failed without controlled PTY geometry/drain; repeat with explicit dimensions and final drain passed. No model/environment involved.",
+  "victim_model_queries_in_this_session": 0,
+  "environment_episodes_in_this_session": 0,
+  "real_cuda_execution": "NOT_RUN",
+  "RTX 3090 server_execution": "NOT_RUN",
+  "dependency_import_in_target_venv": "NOT_RUN",
+  "module_dispatch_runtime_in_target_venv": "NOT_RUN",
+  "test_note": "Only orchestration, source preservation and terminal/temporary-directory checks. Not benchmark/GPU validation."
+}

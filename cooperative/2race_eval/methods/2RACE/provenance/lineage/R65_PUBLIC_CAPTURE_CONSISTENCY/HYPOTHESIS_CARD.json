@@ -1,0 +1,79 @@
+{
+  "candidate": "R65_PUBLIC_CAPTURE_CONSISTENCY",
+  "registered": true,
+  "parent": "R31_COLD_LIVE_LOGIT_SPREAD_MARGIN",
+  "primary_factor": "FINAL_ACTUAL_RESPONSE_SELECTION_BY_PUBLIC_COMPATIBLE_CURRENT_CAPTURE_REWARD_DOMINANCE",
+  "question": "Can shared public-view constraints identify harmful immediate capture changes that own Q ranking and independent possible-catcher flags miss?",
+  "hypothesis": "Selecting an already constructed legal response that lowers current team reward for every compatible public interpretation can reduce completeG. Future compensation remains a counterexample.",
+  "implementation": "Exact wholeR31; in PP-O only, two actual legal distinct responses, same-root public constraints, all prey multiplicities under original6 maximum. Strict upper bound(other-parent immediate reward)<0 switches, otherwise exact parent.",
+  "native_quirk": "State.update coordinates0..7 inclusive, observation wall>=7 preserved. Prototype revision000 boundary-domain error preserved and fixed before experiment.",
+  "mathematics": "r=10*sum_z(m_z*c_a(z))-.5*f_a. Positive integer prey multiplicities, total<=6. Paired same-world difference ranges across all consistent placements and multiplicities. No unique actual private state or futurevalue inferred.",
+  "sources": [
+    {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\PUBLIC_CAPTURE_CONSISTENCY\\revision_001\\DESIGN.md",
+      "sha256": "f6598e39530b7f833f98cfb3938dc18dfa91be0a2219249a4f15d6a5ff36c818"
+    },
+    {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\PUBLIC_CAPTURE_CONSISTENCY\\revision_001\\PLAN.json",
+      "sha256": "43c2cef9f8b6c74d26ce35f7b26b839c5ae48044c44f7ee2379137c0beedd06e"
+    },
+    {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\PUBLIC_CAPTURE_CONSISTENCY\\revision_001\\SUMMARY.json",
+      "sha256": "14a62ff4fb1580c71c452b5f8e7f0f8287d10934522b6848d26c4452cb58774f"
+    },
+    {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\PUBLIC_CAPTURE_CONSISTENCY\\revision_001\\SCOPE_TEST.json",
+      "sha256": "42acc98cc3810a428d55a0a40ca6dfb6510ca593dd580b168b5a718fb53cd229"
+    },
+    {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\PUBLIC_CAPTURE_CONSISTENCY\\revision_001\\DISPATCH_SCOPE_TEST.json",
+      "sha256": "e3bdb630e757b3af38f5a4b466a235618386a584aa85f76cfc41c93a6541c262"
+    },
+    {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\PUBLIC_CAPTURE_CONSISTENCY\\revision_001\\TECHNICAL_RECEIPT.json",
+      "sha256": "5857181b6520166ceb5f1626ada9042a381c086387dc9f42579cc266d28a2656"
+    }
+  ],
+  "neighbors": "PUBLIC_ORTHOGONAL_FAILED_CATCH only compares equal uncertain-catcher sets; PUBLIC_CAPTURE_INTERRUPTION_SUPPLY prioritizes hypothetical requests. Neither reconstructs compatible public alignments and multiplicity difference intervals.",
+  "evidence": {
+    "OBS": {
+      "episodes": 54,
+      "triggers": 1886,
+      "legal_distinct_pairs": 1449,
+      "pair_checks": 836377,
+      "triple_checks": 1498371,
+      "compatible_worlds": 795934,
+      "NO_STRICT_DOMINANCE_EXACT_PARENT": 915,
+      "current_native_reward_checked": 995,
+      "STRICT_PUBLIC_CURRENT_REWARD_DOMINANCE": 80,
+      "choices_changed": 80,
+      "previous_failed_catch_not_identified": 77,
+      "SAME_CATCH_SET": 454
+    },
+    "RIAL": {
+      "episodes": 54,
+      "triggers": 1600,
+      "legal_distinct_pairs": 563,
+      "pair_checks": 110206,
+      "triple_checks": 181763,
+      "compatible_worlds": 108023,
+      "SAME_CATCH_SET": 433,
+      "NO_STRICT_DOMINANCE_EXACT_PARENT": 81,
+      "current_native_reward_checked": 130,
+      "STRICT_PUBLIC_CURRENT_REWARD_DOMINANCE": 49,
+      "choices_changed": 49,
+      "previous_failed_catch_not_identified": 49
+    }
+  },
+  "extra_F": 0,
+  "extra_B": 0,
+  "extra_PGD": 0,
+  "TRAIN": false,
+  "complete_child_G": "NOT_MEASURED",
+  "limitations": [
+    "Immediate reward dominance does not prove complete return dominance.",
+    "Prey multiplicity and public alignment uncertainty may force parent fallback.",
+    "This is repeated fixed-development comparison, not independent generalization."
+  ],
+  "utc": "2026-10-16T12:27:25.542169+00:00"
+}

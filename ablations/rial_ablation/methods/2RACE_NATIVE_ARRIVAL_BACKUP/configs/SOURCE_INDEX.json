@@ -1,0 +1,119 @@
+{
+  "engine": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine",
+  "python": "E:/ICML27/weakest-link/.venv/Scripts/python.exe",
+  "original_branch": "codex/icml27-budgeted-comm",
+  "pure_v12_check": [
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\request_coverage.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_v12\\request_coverage.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\boundary_geometry.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_v12\\boundary_geometry.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\realized_receivers.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_v12\\realized_receivers.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\native.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_v12\\native.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\attack.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_v12\\attack.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\request_coverage.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_rial_v12\\request_coverage.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\boundary_geometry.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_rial_v12\\boundary_geometry.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\realized_receivers.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_rial_v12\\realized_receivers.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\native.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_rial_v12\\native.py",
+      "exact_bytes": true
+    },
+    {
+      "path": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\attack.py",
+      "source": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\src\\frozen_rial_v12\\attack.py",
+      "exact_bytes": true
+    }
+  ],
+  "pure_v05_objective": {
+    "actual": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\dual_target_margin.py",
+    "original": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_local\\frozen\\V05_TARGET_MARGIN\\variants\\V05_TARGET_MARGIN\\target_margin.py",
+    "exact_bytes": true
+  },
+  "references": [
+    {
+      "parent": "V12_BASELINE",
+      "planned": 594,
+      "complete": 241,
+      "result_root": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\run",
+      "systems": {
+        "OBS": {
+          "win": 0,
+          "unsupported": 0,
+          "partial": 15,
+          "denominator": 15
+        },
+        "RIAL": {
+          "win": 3,
+          "unsupported": 0,
+          "partial": 3,
+          "denominator": 15
+        }
+      },
+      "pass_goal": false
+    },
+    {
+      "parent": "V05_REFERENCE",
+      "planned": 594,
+      "complete": 594,
+      "result_root": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\run",
+      "systems": {
+        "OBS": {
+          "win": 12,
+          "unsupported": 0,
+          "partial": 0,
+          "denominator": 15
+        },
+        "RIAL": {
+          "win": 5,
+          "unsupported": 1,
+          "partial": 0,
+          "denominator": 15
+        }
+      },
+      "pass_goal": false
+    }
+  ],
+  "sample_lock": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\SAMPLE_PLAN_LOCK.json",
+  "random_plan": "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\RANDOM_PLAN.json",
+  "initials_imported": 198,
+  "existing_baselines": "BASELINE_SOURCES.json, historical GPU Q058 three-q POOL + missing OBS/TJ cache",
+  "old_cost_ledgers": [
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\COST_LEDGER.jsonl",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\MODEL_LOAD_COSTS.jsonl",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\run",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\outputs\\FULL_HISTORY_NEXT_20261007\\CUMULATIVE_COSTS.json",
+    "C:\\Users\\Lenovo\\Documents\\ChatGPT\\ICML-27\\dual_v12_bin1215\\outputs\\FULL_HISTORY_NEXT_20261007\\CLOSEOUT_COST_ADDENDUM.json"
+  ],
+  "old_disposable_diagnostics_not_parents": true,
+  "old_unrun_pruned_tasks_not_in_new_plan": true
+}

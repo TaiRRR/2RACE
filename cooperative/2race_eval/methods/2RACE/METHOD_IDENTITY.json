@@ -1,0 +1,50 @@
+{
+  "candidate": "2RACE_NATIVE_ARRIVAL_BACKUP",
+  "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+  "revision": "FREEZE_SHA256:6b659de1cd7717aeb6db9df4f599b2d0a6874723d14d17bfc69817bebc95eba4",
+  "execution": "execution_000",
+  "freeze_sha256": "6b659de1cd7717aeb6db9df4f599b2d0a6874723d14d17bfc69817bebc95eba4",
+  "main": 594,
+  "scores": {
+    "tier": 10,
+    "status": "SELECTION_VERIFIED",
+    "candidate": "2RACE_NATIVE_ARRIVAL_BACKUP",
+    "OBS": 14,
+    "RIAL": 10,
+    "highest_OBS_ties": [
+      "2RACE_NATIVE_ARRIVAL_BACKUP",
+      "R102_PARTIAL_IMAGE_ARRIVAL_BACKUP",
+      "R104_ACTUAL_RESPONSE_MODEL_COMPLETION",
+      "R105_CAUSAL_PAID_QUERY_REUSE",
+      "R106_PAID_PAIR_PREFIX_COMMITMENT",
+      "R107_PUBLIC_RESPONSE_MINIMAX_REGRET",
+      "R109_NAV_NATIVE_PREFIX_COMMITMENT",
+      "R110_STAGED_PUBLIC_PROGRAM_SCREENING",
+      "R111_FEASIBLE_SATISFICING_PROGRAM"
+    ],
+    "number": 101,
+    "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+    "freeze_sha256": "6b659de1cd7717aeb6db9df4f599b2d0a6874723d14d17bfc69817bebc95eba4",
+    "scalar_validation": "PASS594_30CELLS"
+  },
+  "source_manifest": "SOURCE_MANIFEST.csv",
+  "audit": "EXISTING_NATIVE_PASS_REUSED",
+  "audit_sha256": "c7d9c3619d0bfe5bc1d723a821f60383cc8d97292bca4ca4c4c379c95ecbab92",
+  "runtime_ready": false,
+  "new_location_model_loading": "NOT_RUN",
+  "linux217": "NOT_RUN",
+  "GPU1": "NOT_RUN",
+  "current_worktree_drift_not_used": [],
+  "scientific_source_unchanged": true,
+  "goal_revision": "USER_GOAL_OBS12_RIAL11_20261026",
+  "export_engineering": "COPY_AND_LAYOUT_RESTORATION_ONLY_NO_SCIENTIFIC_EDIT",
+  "source_copy": "PASS_ORIGINAL_FREEZE_BYTES",
+  "asset_checkpoint_count": 30,
+  "assets_byte_ready": true,
+  "runtime_limitations": [
+    "Linux and GPU NOT_RUN",
+    "historic MAIN entry remains frozen and cannot be used as new evaluation plan",
+    "original sample initial states excluded",
+    "dynamic import and active portability requirements remain to validate"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "validation_scope": "Local CPU mechanism smoke plus isolated orchestration/export tests",
+  "native_cpu_episodes": 4,
+  "native_cpu_environments": [
+    "TJ-S",
+    "TJ-L"
+  ],
+  "native_cpu_q": [
+    0.2,
+    0.8
+  ],
+  "checks": [
+    "4500 unique tasks in 18 configurations",
+    "native CBTS gate and original thresholds",
+    "20 PGD iterations per triggered step",
+    "full native episodes",
+    "three metrics and perturbation feasibility",
+    "completed episode receipt recovery",
+    "exclusive run lock",
+    "5-second alternate-screen monitor",
+    "Windows XLSX readback and OOXML validation",
+    "open-interval attack-rate bins and sample SD"
+  ],
+  "formal_gpu_episodes_run_locally": 0,
+  "formal_evaluation_destination": "217 / physical GPU0",
+  "test_data_included": false
+}

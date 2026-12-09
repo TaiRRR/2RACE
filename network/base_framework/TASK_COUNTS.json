@@ -1,0 +1,16 @@
+{
+  "obs_rial_configurations": 180,
+  "obs_rial_evaluate": 45000,
+  "obs_logical_resets": 7500,
+  "tmc_known_evaluate": 3200,
+  "tmc_unbound_ours": 300,
+  "tmc_max_evaluate": 3500,
+  "tmc_training": 1390,
+  "tmc_validation": 120,
+  "tmc_calibration": 240,
+  "technical_max": 64,
+  "local_new_physical_episodes": 0,
+  "local_optimizer_updates": 0,
+  "linux_status": "NOT_RUN",
+  "RTX 3090 server_status": "NOT_RUN"
+}

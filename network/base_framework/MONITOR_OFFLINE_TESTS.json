@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_committed_identity_cannot_start_again",
+      "seconds": 0.441,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_ctrl_c_does_not_signal_separate_fake_worker",
+      "seconds": 0.084,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_default_two_lines_no_diagnostics_and_no_model_import",
+      "seconds": 0.075,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_failed_and_uncommitted_do_not_count_resume_deduplicates",
+      "seconds": 1.247,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_finite_fake_clock_in_place_and_ctrl_c_no_stop",
+      "seconds": 0.075,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_fixture_cannot_enter_production_store",
+      "seconds": 0.513,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_no_snapshot_does_not_fake_zero",
+      "seconds": 0.003,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_non_tty_watch_once_plain_no_sleep",
+      "seconds": 0.103,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_result_rollforward_after_second_attempt_needs_no_third_start",
+      "seconds": 0.693,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_resume_rejects_same_id_changed_scientific_seed",
+      "seconds": 0.462,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_terminal_state_third_line_and_finite_exit",
+      "seconds": 0.072,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.MonitorTests.test_transient_truncated_snapshot_keeps_last_count",
+      "seconds": 0.488,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.LauncherTests.test_launch_guard_retains_inode_and_archives_prior_owner_fixture",
+      "seconds": 0.215,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.LauncherTests.test_smoke_resume_clears_only_own_stop_and_keeps_all_identities_fixture",
+      "seconds": 2.775,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.LauncherTests.test_spawn_detaches_only_fake_process_and_attaches_readonly_watch",
+      "seconds": 0.173,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.LauncherTests.test_start_and_resume_accept_monitor_same_interface",
+      "seconds": 0.043,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.PlanTests.test_calibration_each_source_complete_not_just_union",
+      "seconds": 1.346,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.PlanTests.test_counts_pairing_and_independent_stages",
+      "seconds": 0.462,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.PlanTests.test_manifest_configuration_contract_all_180",
+      "seconds": 0.545,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.PlanTests.test_native_parameters_and_no_pilot_caps",
+      "seconds": 0.002,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.PlanTests.test_physical_gpu1_uuid_process_zero",
+      "seconds": 0.002,
+      "status": "PASS"
+    },
+    {
+      "name": "tests.test_control_plane.PlanTests.test_technical_identity_same_with_and_without_ours",
+      "seconds": 0.478,
+      "status": "PASS"
+    }
+  ],
+  "platform": "win32",
+  "fixture_only": true,
+  "native_episodes": 0,
+  "optimizer_updates": 0,
+  "linux_signal_behavior": "NOT_TESTED_ON_LINUX",
+  "long_running_watch": false,
+  "note": "Ctrl+C injected in finite watcher; separate fake subprocess survived. Start/resume mocked process creation; Linux SSH/nohup behavior requires server smoke."
+}

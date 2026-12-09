@@ -1,0 +1,69 @@
+{
+  "status": "IMPORTED_HISTORICAL_UNPAIRED",
+  "records": [
+    {
+      "source": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\BASELINE_SOURCES.json",
+      "kind": "AGGREGATES_NOT_EPISODES",
+      "rows": 240
+    },
+    {
+      "source": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\references\\V05_REFERENCE.json",
+      "kind": "AGGREGATES_NOT_EPISODES",
+      "rows": 30
+    },
+    {
+      "source": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\references\\V12_BASELINE.json",
+      "kind": "AGGREGATES_NOT_EPISODES",
+      "rows": 30
+    },
+    {
+      "source": "E:\\ICML27\\实验数据\\1004\\Table1_OBS_Reward_Q058_Final.xlsx",
+      "kind": "WORKBOOK_CACHED_VALUES",
+      "rows": 5694,
+      "target": "resources/obs_rial/legacy/workbooks/Table1_OBS_Reward_Q058_Final.json"
+    },
+    {
+      "source": "E:\\ICML27\\实验数据\\1004\\Table2_OBS_ActionChange_Q058_Final.xlsx",
+      "kind": "WORKBOOK_CACHED_VALUES",
+      "rows": 5694,
+      "target": "resources/obs_rial/legacy/workbooks/Table2_OBS_ActionChange_Q058_Final.json"
+    },
+    {
+      "source": "E:\\ICML27\\实验数据\\1004\\Table3_OBS_Task_Q058_Final.xlsx",
+      "kind": "WORKBOOK_CACHED_VALUES",
+      "rows": 5694,
+      "target": "resources/obs_rial/legacy/workbooks/Table3_OBS_Task_Q058_Final.json"
+    },
+    {
+      "source": "E:\\ICML27\\实验数据\\1004\\Table4_RIAL_Reward_Q058_Final.xlsx",
+      "kind": "WORKBOOK_CACHED_VALUES",
+      "rows": 6145,
+      "target": "resources/obs_rial/legacy/workbooks/Table4_RIAL_Reward_Q058_Final.json"
+    },
+    {
+      "source": "E:\\ICML27\\实验数据\\1004\\Table5_RIAL_ActionChange_Q058_Final.xlsx",
+      "kind": "WORKBOOK_CACHED_VALUES",
+      "rows": 6145,
+      "target": "resources/obs_rial/legacy/workbooks/Table5_RIAL_ActionChange_Q058_Final.json"
+    },
+    {
+      "source": "E:\\ICML27\\实验数据\\1004\\Table6_RIAL_Task_Q058_Final.xlsx",
+      "kind": "WORKBOOK_CACHED_VALUES",
+      "rows": 6145,
+      "target": "resources/obs_rial/legacy/workbooks/Table6_RIAL_Task_Q058_Final.json"
+    }
+  ],
+  "errors": [],
+  "aggregate_rows": 300,
+  "workbook_statistic_rows": 12912,
+  "raw_canonical_episode_rows": 0,
+  "clean_fill_enabled": false,
+  "clean_fill_requires_explicit_authorization": true,
+  "limitations": [
+    "Aggregate N is actual source N, never 250 fabricated episodes.",
+    "Workbook cells are preserved verbatim with cached values and location; formulas are not rerun.",
+    "No exact old initial/future RNG state is claimed. New formal plan is unpaired with historical data."
+  ],
+  "historical_support_gaps": "provenance/obs_historical_support_gaps.json",
+  "new_formal_episodes_counted": 0
+}

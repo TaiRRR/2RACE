@@ -1,0 +1,42 @@
+{
+  "schema": "PUBLIC_SOURCE_FETCH_PLAN_V1",
+  "status": "PENDING_LOCAL_DOWNLOAD",
+  "repos": [
+    {
+      "name": "peersim_environment",
+      "repository": "FredericoMetelo/peersim-environment",
+      "url": "https://github.com/FredericoMetelo/peersim-environment.git",
+      "role": "simulator",
+      "ref": null
+    },
+    {
+      "name": "peersim_agents",
+      "repository": "FredericoMetelo/TaskOffloadingAgentLibrary",
+      "url": "https://github.com/FredericoMetelo/TaskOffloadingAgentLibrary.git",
+      "role": "victim_and_clean_controls",
+      "ref": null
+    },
+    {
+      "name": "satellite_routing",
+      "repository": "SatCom-TELMA/MA-DRL_Routing_Simulator",
+      "url": "https://github.com/SatCom-TELMA/MA-DRL_Routing_Simulator.git",
+      "role": "simulator_victim_clean_controls",
+      "ref": null
+    },
+    {
+      "name": "weakest_link_upstream",
+      "repository": "maxstanden/weakest-link",
+      "url": "https://github.com/maxstanden/weakest-link.git",
+      "role": "upstream_reference_eight_attacks",
+      "ref": null
+    },
+    {
+      "name": "paad",
+      "repository": "umd-huang-lab/paad_adv_rl",
+      "url": "https://github.com/umd-huang-lab/paad_adv_rl.git",
+      "role": "new_attack_source_requires_adaptation",
+      "ref": null
+    }
+  ],
+  "note": "首次本地下载解析默认分支并锁定实际commit，续跑不pull。完整上游副本不包含在此启动包。"
+}

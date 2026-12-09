@@ -1,0 +1,1585 @@
+--- R100_PAID_EFFECT_COST_CONSISTENCY/analyze_native_backup_increment.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/analyze_native_backup_increment.py
+@@ -0,0 +1,53 @@
++"""Separate native-feedback information from same-world ideal-tail rescoring."""
++import csv,time
++from collections import Counter,defaultdict
++import numpy as np
++import context as C
++import public_navigation_belief as B
++import nav_native_backup_value as V
++from anchor_evidence import inputs,normal_signature,signature,save_csv
++from rial_eval.storage import read_trajectory
++
++OUT=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP'
++SOURCE='R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE'
++
++def main():
++    assert C.read(OUT/'SAVED_CHECK.json')['status']=='PASS_FINITE_PURE_AND_SAVED_NATIVE_FEEDBACK'
++    assert not (OUT/'INFORMATION_INCREMENT.json').exists()
++    start=time.perf_counter();events=list(csv.DictReader((OUT/'SAVED_FEEDBACK_COMPARISON.csv').open(encoding='utf-8-sig')))
++    bytask=defaultdict(dict)
++    for e in events:bytask[e['task_id']][int(e['t'])]=e
++    records=[];groups=defaultdict(Counter);first={}
++    for task in C.tasks(SOURCE):
++        wanted=bytask.get(task['task_id'])
++        if not wanted:continue
++        system=task['system'];result=C.read(C.RUN/system/'results'/(task['task_id']+'.json'));raw=read_trajectory(C.RUN/system,result);support=B.Support()
++        for row in raw['steps']:
++            t=int(row['t']);x=inputs(raw,row);physical=[v[:27] for v in x];support.observe(physical,t)
++            if t in wanted:
++                e=wanted[t];normal=normal_signature(system,raw,row,x);sigs=[signature(system,raw,row,c,normal) for c in row['candidates']]
++                L=int(task['horizon'])-t;p=V.prepare(support,physical,[s['env_actions'] for s in sigs],L)
++                original=int(e['original']);other=1-original;backup=int(e['chosen'])
++                # Keep precisely the same joined worlds and immediate guard.
++                # Only replace supplied native feedback by ideal next progress.
++                ideal=[9*L-2*V.waiting_shape(V.distances(w),L) for w in p['successors']]
++                delta=ideal[original]-ideal[other];lower=int(delta.min())
++                guarded=bool(np.any(p['goals'][other]>p['goals'][original]));choice=other if lower>0 and not guarded else original
++                g=groups[system];g['measured_pairs']+=1;g['ideal_changes']+=choice!=original;g['backup_changes']+=backup!=original
++                g['native_changes_choice_vs_same_world_ideal']+=backup!=choice
++                g['backup_only_changes']+=(backup!=original and backup!=choice)
++                g['ideal_only_changes_removed']+=(choice!=original and backup==original)
++                note=dict(e,ideal_choice=choice,ideal_lower=lower,native_changes_choice=backup!=choice)
++                records.append(note)
++                if backup!=original and backup!=choice and system not in first:first[system]=note
++            actual=row['actual_response']['env_actions'] if system=='RIAL' else row['actual_actions'];support.advance_delivered(list(map(int,actual)))
++    assert len(records)==len(events)==342
++    save_csv(OUT/'SAME_WORLD_IDEAL_ABLATION.csv',records)
++    counts=Counter()
++    for g in groups.values():counts.update(g)
++    rec=dict(status='COMPLETE_SAVED_SAME_WORLD_INFORMATION_ABLATION',counts=dict(counts),groups={s:dict(v) for s,v in groups.items()},first_backup_only_changes=first,
++        source=SOURCE,model_F=0,model_B=0,PGD=0,environment_calls=0,TRAIN=0,seconds=time.perf_counter()-start,utc=C.utc(),
++        scope='Same already measured 342 pairs; same joined support and immediate-arrival guard; no complete G used. Does not establish new-parent delivery or full-G improvement.')
++    C.atomic(OUT/'INFORMATION_INCREMENT.json',rec);print('NATIVE_BACKUP_INCREMENT',dict(counts),flush=True)
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/build_native_backup_check.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/build_native_backup_check.py
+@@ -0,0 +1,29 @@
++"""Prepare a bounded two-input production checker without running it."""
++import ast
++import context as C
++
++def main():
++    target=C.ROOT/'check_native_backup_program.py';assert not target.exists()
++    s=(C.ROOT/'check_arrival_value_program.py').read_text('utf-8')
++    s=s.replace('import arrival_value_program as S','import nav_native_backup_program as S')
++    s=s.replace('REALIZED_ARRIVAL_VALUE_CHOICE','NATIVE_ARRIVAL_BACKUP')
++    start=s.index('FILES=');end=s.index('\ndef sha(',start)
++    s=s[:start]+"FILES=('nav_native_backup_program.py','nav_native_backup_choice.py','nav_native_backup_value.py','test_nav_native_backup_program.py','check_native_backup_program.py')\n"+s[end:]
++    s=s.replace("saved=C.read(OUT/'SAVED_CHECK.json')","saved=C.read(OUT/'CURRENT_PARENT_SAVED_CHECK.json')")
++    s=s.replace("inherited=('bounded_age_candidate.py'","inherited=('paid_effect_candidate.py','paid_effect_choice.py','bounded_age_candidate.py'")
++    s=s.replace("saved=bind(OUT/'SAVED_CHECK.json')","saved=bind(OUT/'CURRENT_PARENT_SAVED_CHECK.json')")
++    s=s.replace("verify(ms,'arrival_value_program','install.<locals>.execute',C.ROOT/'arrival_value_program.py')","verify(ms,'nav_native_backup_program','install.<locals>.execute',C.ROOT/'nav_native_backup_program.py')")
++    old="""                for k in ('victim_F_calls','victim_B_calls','pgd_iterations'):
++                    assert fees[k]==old['costs'].get(k,0),'NO_NEW_QUERY_OPERATOR_OR_CONSTRUCTION_'+k"""
++    new="""                assert 0<=note['extra_F']<=6 and fees['nav_backup_reference_F']==note['extra_F']
++                assert fees['victim_F_calls']==old['costs'].get('victim_F_calls',0)+note['extra_F'],'EXACT_DECLARED_REFERENCE_F'
++                for k in ('victim_B_calls','pgd_iterations'):
++                    assert fees[k]==old['costs'].get(k,0),'UNCHANGED_CONSTRUCTION_'+k"""
++    assert old in s;s=s.replace(old,new)
++    s=s.replace("'ARRIVAL_VALUE_","'NATIVE_BACKUP_")
++    s=s.replace('AUDIT_PAID_ACTUAL_SELECTION_PACKETS_THEN_FORMAL_CANDIDATE','AUDIT_NATIVE_BACKUP_PACKETS_THEN_DECIDE_FORMAL_CANDIDATE')
++    s=s.replace('First original task/time changed selection of two saved actual responses per system, declared before native outcomes; no G/WIN/root expansion.','First original task/time strict feedback-only choice per system from same-source exact saved-Q inputs; actual R100 constructions unchanged; no G/WIN/root expansion; offline Q lookup never deployed.')
++    ast.parse(s);C.atomic_bytes(target,s.encode('utf-8'))
++    print('NATIVE_BACKUP_FIXED2_CHECKER_WRITTEN',flush=True)
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/build_native_backup_main.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/build_native_backup_main.py
+@@ -0,0 +1,58 @@
++"""New finite runner/readback, retaining all immutable R100 infrastructure."""
++import ast,hashlib
++from pathlib import Path
++import context as C
++from incremental_history_fee_summary import capture_baseline
++OUT=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP'
++
++def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def rep(s,a,b):
++    assert a in s,a
++    return s.replace(a,b)
++
++def main():
++    for n in ('nav_native_backup_main.py','nav_native_backup_readback.py'):assert not (C.ROOT/n).exists()
++    identity=C.read(OUT/'FORMAL_IDENTITY_BINDING.json');name=identity['candidate'];assert identity['latest_before_registration']==100 and name=='2RACE_NATIVE_ARRIVAL_BACKUP'
++    test=C.read(OUT/'READBACK_TEST.json');assert test['status']=='PASS'
++    for n,h in test['sources'].items():assert sha(C.ROOT/n)==h
++    paid=C.read(OUT/'TECHNICAL_RECEIPT.json');fees=paid['costs'];assert (fees['victim_F_calls'],fees['victim_B_calls'],fees['pgd_iterations'],fees['victim_checkpoint_loads'],fees['nav_backup_reference_F'])==(76,119,40,2,10)
++    C.atomic(OUT/'OWN_TECHNICAL_COSTS.json',dict(status='CLOSED_TWO_PRODUCTION_CHECKS',costs=fees,
++        sources=[dict(path=str(OUT/'TECHNICAL_RECEIPT.json'),sha256=sha(OUT/'TECHNICAL_RECEIPT.json'))],
++        pure_checks={n:C.read(OUT/n) for n in ('SAVED_CHECK.json','INFORMATION_INCREMENT.json','CURRENT_PARENT_SAVED_CHECK.json','PROGRAM_TEST.json','READBACK_TEST.json')},
++        native_reference_F_included_in_total=10,saved_audit_model_queries=0,environment_calls=0,physical_starts=0,TRAIN='NOT_RUN',nested_seconds_not_added=True,utc=C.utc()))
++    s=(C.ROOT/'paid_effect_main.py').read_text('utf-8').replace('paid_effect','nav_native_backup')
++    s=rep(s,'PAID_EFFECT_COST_CONSISTENCY','NATIVE_ARRIVAL_BACKUP')
++    s=rep(s,"PREDECESSOR='R99_REALIZED_ARRIVAL_VALUE_CHOICE'","PREDECESSOR='R100_PAID_EFFECT_COST_CONSISTENCY'")
++    a=s.index('NEW=(');b=s.index('\ndef sha',a)
++    s=s[:a]+'''NEW=('nav_native_backup_candidate.py','nav_native_backup_program.py','nav_native_backup_choice.py','nav_native_backup_value.py',
++    'nav_native_backup_readback_core.py','nav_native_backup_readback.py','nav_native_backup_main.py','test_nav_native_backup_program.py','test_nav_native_backup_readback.py',
++    'check_native_backup_program.py','check_saved_nav_native_backup.py','analyze_native_backup_increment.py','census_current_nav_backup.py',
++    'build_native_backup_prototype.py','build_native_backup_check.py','build_native_backup_reader_test.py','prepare_native_backup_formal.py','build_native_backup_main.py',
++    'active_research_goal.py','current_goal_evaluation.py','test_active_research_goal.py','test_current_goal_adapter.py')
++''' +s[b:]
++    s=rep(s,'max(numbers)!=99','max(numbers)!=100').replace('DO_NOT_CLAIM100','DO_NOT_CLAIM101')
++    s=rep(s,"paid['costs']['victim_F_calls']!=419 or paid['costs']['victim_B_calls']!=415","paid['costs']['victim_F_calls']!=76 or paid['costs']['victim_B_calls']!=119")
++    s=rep(s,'PROMOTE_PAID_EFFECT_COST_ORIGINAL594','PROMOTE_NATIVE_ARRIVAL_BACKUP_ORIGINAL594')
++    s=rep(s,"bf['parent']!='R94_PREDICTED_RESPONSE_DIVERSITY'","bf['parent']!='R98_PUBLIC_AGE_BOUNDED_PROGRAM'").replace('REAL_R98_PARENT','REAL_R100_PARENT').replace('IMMUTABLE_WHOLE_R98','IMMUTABLE_WHOLE_R100')
++    s=s.replace('R99_CLOSED_BASELINE.json','R100_CLOSED_BASELINE.json')
++    a=s.index("engineering_reference='");b=s.index("',\n            chronological_predecessor",a)
++    s=s[:a]+"engineering_reference='Whole frozen R100 is direct parent. Both actual legal constructions and primary20 are unchanged at identical public input/history. Nav final choice may change only after uniquely public next inputs, <=6 native greedy reference forwards, same-world strict coupled arrival-tail advantage and immediate-arrival guard. No environment/future/G/test identity input or deployed diagnostic cache. Parent public history advances once by final actual delivery. Actual costs remain metered."+s[b:]
++    s=s.replace('COMPLETE_R100_ORIGINAL594','COMPLETE_2RACE_ORIGINAL594').replace('AUDIT_R100_COMPLETE_RESULTS','AUDIT_2RACE_COMPLETE_RESULTS')
++    a=s.index("            note='R100_NATIVE_ARRIVAL_BACKUP已冻结");b=s.index("\n            C.atomic_bytes(C.ROOT/n",a)
++    note='2RACE_NATIVE_ARRIVAL_BACKUP已冻结，真实直接父R100完整13/10，固定R84、重点R83。goal_revision=USER_GOAL_OBS12_RIAL11_20261026；同一有效原594且OBS>=12/RIAL>=11才自主成功。Nav两实际合法响应经最多6F原生一步反馈修正有限到达价值，主20/.1不变；公开输入不确定或非严格优势精确保留父。原594含180、无剪枝。唯一首次启动：START_D.ps1 -Action run -Script nav_native_backup_main.py -ScriptArguments main。已有execution禁止重复main，无resume参数。已完成版本不重跑；STATE优先，无TMC/217，未达标继续研究。'
++    s=s[:a]+"            note="+repr(note+'\n')+s[b:]
++    ast.parse(s);C.atomic_bytes(C.ROOT/'nav_native_backup_main.py',s.encode('utf-8'))
++    s=(C.ROOT/'paid_effect_readback.py').read_text('utf-8').replace('paid_effect','nav_native_backup')
++    s=s.replace('import nav_native_backup_candidate as S','import nav_native_backup_candidate as S\nimport bounded_age_candidate as age_parent')
++    s=s.replace('S.parent.age.AgeSupport','age_parent.age.AgeSupport').replace('S.parent.age.P.CONFIG','age_parent.age.P.CONFIG')
++    s=rep(s,"for reference in (S.PARENT,'R99_REALIZED_ARRIVAL_VALUE_CHOICE'","for reference in (S.PARENT,'R98_PUBLIC_AGE_BOUNDED_PROGRAM','R99_REALIZED_ARRIVAL_VALUE_CHOICE'")
++    s=s.replace("preceding_saved_analysis_scope='analysis/R99_WAITING_SAVED_EVIDENCE: saved-only studies and failures remain separate; not model/environment costs of this MAIN'","preceding_saved_analysis_scope='R100 ROOT_REFLECTION and SAVED_PARENT_CONTINUATION; PAID_LOCAL_MODEL_COMPLETION negative retained separately; current native-backup saved studies in own_technical, not extra MAIN outcomes'")
++    s=s.replace('R100完整结果与反思','2RACE完整结果与反思').replace("print('R100_COMPLETE'","print('2RACE_COMPLETE'")
++    a=s.index('直接父R98，固定参照R84，R99');b=s.index('公共模型不是实际未来',a)
++    s=s[:a]+'直接父R100，固定参照R84、重点R83。唯一主要因素是Nav已实现两响应的有限续策估价：公开下一完整输入一致时，至多6F查询一次无下一次攻击的原生反馈，再接有限理想到达尾部；每个同根世界严格较差且即时到达不增加才改选。原两路构造、20/.1及其他范围保持父；公共历史按最后交付推进一次。新F真实计费，诊断精确输入/Q表不部署。'+s[b:]
++    ast.parse(s);C.atomic_bytes(C.ROOT/'nav_native_backup_readback.py',s.encode('utf-8'))
++    fee=C.ROOT/'diagnostics/INCREMENTAL_HISTORY_FEE_SUMMARY/R100_CLOSED_BASELINE.json';assert not fee.exists();capture_baseline(C,fee,'R100_PAID_EFFECT_COST_CONSISTENCY')
++    C.atomic(OUT/'BUILD_RECEIPT.json',dict(status='FINITE_RUNNER_AND_READBACK_READY',candidate=name,files={n:sha(C.ROOT/n) for n in ('nav_native_backup_main.py','nav_native_backup_readback.py')},fee_baseline=str(fee),model_calls=0,environment_calls=0,utc=C.utc()))
++    print('NATIVE_BACKUP_FINITE_RUNNER_READY_NOT_FROZEN',name,flush=True)
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/build_native_backup_prototype.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/build_native_backup_prototype.py
+@@ -0,0 +1,33 @@
++"""Copy the proven pre-history-advance hook; never edit frozen parent sources."""
++import ast,hashlib
++import context as C
++
++def main():
++    target=C.ROOT/'nav_native_backup_program.py';assert not target.exists()
++    source=(C.ROOT/'arrival_value_program.py').read_text('utf-8')
++    source=source.replace('Whole R98 construction, actual-response value correction before history advances.','Whole R100 construction; finite native-feedback value before actual history advance.')
++    source=source.replace('import bounded_age_candidate as parent','import paid_effect_candidate as parent')
++    source=source.replace('import arrival_value_choice as choice','import nav_native_backup_choice as choice')
++    source=source.replace('UNREGISTERED_REALIZED_ARRIVAL_VALUE_CHOICE','UNREGISTERED_NATIVE_ARRIVAL_BACKUP')
++    source=source.replace('realized_arrival_value','native_arrival_backup').replace('_arrival_value_','_nav_backup_').replace('arrival_value_','nav_backup_')
++    source=source.replace("SCHEMA='ACTUAL_RESPONSE_SAME_WORLD_FINITE_ARRIVAL_VALUE_V1'","SCHEMA=choice.value.SCHEMA")
++    start=source.index('def select(');end=source.index('\ndef install(',start)
++    source=source[:start]+'''def select(public,obs,data,t,support,q):
++    chosen,note=choice.choose(public,obs,data,int(t),support,q)
++    return chosen,dict(note,parent=PARENT,actual_t=int(t),parent_final=None,extra_random_draws=0)
++'''+source[end:]
++    source=source.replace('chosen,note=select(public,obs,result,t,support)','chosen,note=select(public,obs,result,t,support,q)')
++    source=source.replace("public.meter.add('nav_backup_worlds',note['calculation']['paired_value_worlds']);public.meter.add('nav_backup_member_states',note['calculation']['member_states'])","public.meter.add('nav_backup_scored_worlds',note['calculation']['worlds'])")
++    needle="                public.meter.add('nav_backup_inclusive_seconds',time.perf_counter()-began)"
++    assert needle in source
++    source=source.replace(needle,"                if note.get('world_summary') is not None:\n                    for k,v in note['world_summary'].items():\n                        if isinstance(v,int):public.meter.add('nav_backup_'+k,v)\n"+needle)
++    assert 'paired_value_worlds' not in source and 'import paid_effect_candidate as parent' in source
++    ast.parse(source);C.atomic_bytes(target,source.encode('utf-8'))
++    C.atomic(C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP/PROTOTYPE_SOURCE.json',dict(
++        status='UNREGISTERED_PROTOTYPE',parent='R100_PAID_EFFECT_COST_CONSISTENCY',
++        hook_source='arrival_value_program.py: pre-history-advance actual pair wrapper only',
++        estimator_sources=['nav_native_backup_value.py','nav_native_backup_choice.py'],
++        sha256=hashlib.sha256(target.read_bytes()).hexdigest(),model_calls=0,environment_calls=0,utc=C.utc()))
++    print('NATIVE_BACKUP_PROTOTYPE_WRITTEN',flush=True)
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/build_native_backup_reader_test.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/build_native_backup_reader_test.py
+@@ -0,0 +1,36 @@
++"""Prepare tests for paid packets and targeted saved-record corruption."""
++import ast
++import context as C
++
++def main():
++    target=C.ROOT/'test_nav_native_backup_readback.py';assert not target.exists()
++    s=(C.ROOT/'test_arrival_value_readback.py').read_text('utf-8')
++    s=s.replace('import arrival_value_program as S','import nav_native_backup_program as S').replace('import arrival_value_readback_core as R','import nav_native_backup_readback_core as R')
++    s=s.replace('REALIZED_ARRIVAL_VALUE_CHOICE','NATIVE_ARRIVAL_BACKUP')
++    start=s.index('FILES=');end=s.index('\ndef main()',start)
++    s=s[:start]+"FILES=('nav_native_backup_program.py','nav_native_backup_choice.py','nav_native_backup_value.py','nav_native_backup_readback_core.py','test_nav_native_backup_readback.py')\n"+s[end:]
++    s=s.replace('arrival_value_worlds','nav_backup_worlds').replace('ARRIVAL_VALUE_READBACK_PASS','NATIVE_BACKUP_READBACK_PASS')
++    needle="            reject('PAYLOAD',lambda r:r['outbound_payloads'].__setitem__((0,0),999.))"
++    assert needle in s
++    s=s.replace(needle,needle+"\n            reject('REFERENCE_INPUT',lambda r:r[S.FIELD]['virtual_inputs'][0][0].__setitem__(0,999.))\n            reject('REFERENCE_JOINT',lambda r:r[S.FIELD]['virtual_joints'][0].__setitem__(0,99))\n            reject('REFERENCE_F',lambda r:r[S.FIELD].update(extra_F=7))\n            reject('REFERENCE_COST',lambda r:r['costs'].update(nav_backup_reference_F=-1))")
++    needle="            R.validate_row(raw,row,rp);checks.append(system+'_ACTUAL_SELECTION_AND_PARENT_CONSTRUCTIONS_PASS')"
++    assert needle in s
++    frame='''
++            import numpy as np
++            from anchor_evidence import inputs
++            note=row[S.FIELD];cache=[[(v,np.asarray(row['q'][j],np.float32))] for j,v in enumerate(inputs(raw,row))];misses=[]
++            for vv,qq in zip(note['virtual_inputs'],note['virtual_Q']):
++                for j,(x,q) in enumerate(zip(vv,qq)):
++                    hit=next((oldq for old,oldq in cache[j] if np.array_equal(x,old)),None)
++                    if hit is None:misses.append((x,q));cache[j].append((x,q))
++                    else:assert np.array_equal(hit,q)
++            assert len(misses)==note['extra_F']>0
++            frames=packet['frames'][-len(misses):]
++            assert len(packet['frames'])==case['costs']['victim_F_calls']
++            for (x,q),frame in zip(misses,frames):assert not frame['gradient'] and np.array_equal(x,frame['input']) and np.array_equal(q,frame['Q'])
++            checks.append(system+'_ACTUAL_REFERENCE_FORWARD_FRAMES')
++'''
++    s=s.replace(needle,needle+frame)
++    ast.parse(s);C.atomic_bytes(target,s.encode('utf-8'));print('NATIVE_BACKUP_READER_TEST_WRITTEN',flush=True)
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/census_current_nav_backup.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/census_current_nav_backup.py
+@@ -0,0 +1,79 @@
++"""Finite R100 Nav saved-input/Q reuse, keyed by exact indexed model source.
++
++The table is an offline diagnostic only and is never deployed. Only native
++Q already logged at an identical full FP32 input is reused, never outcome G.
++"""
++import hashlib,json,time,traceback
++from collections import Counter,defaultdict
++import numpy as np
++import context as C
++import public_navigation_belief as B
++import nav_native_backup_value as V
++from anchor_evidence import inputs,normal_signature,signature,save_csv
++from rial_eval.storage import read_trajectory
++
++OUT=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP';PARENT='R100_PAID_EFFECT_COST_CONSISTENCY'
++
++def main():
++    assert not (OUT/'CURRENT_PARENT_SAVED_CHECK.json').exists()
++    assert C.read(C.ROOT/'analysis'/PARENT/'COMPLETION_CLOSEOUT.json')['valid_commits']==594
++    start=time.perf_counter();cache={};sources={};counts=Counter();groups=defaultdict(Counter);first={};events=[]
++    tasks=[t for t in C.tasks(PARENT) if t['environment']=='Nav'];assert len(tasks)==108
++    C.atomic(OUT/'CURRENT_PARENT_SAVED_PLAN.json',dict(parent=PARENT,episodes=108,
++        rule='Two finite reads of existing Nav108. Reuse normal Q only at byte-identical full FP32 input, same member and exact result.source model record. Never infer missing Q. No G or WIN used; first strict change per system in original task/time order.',
++        deployment='Offline lookup is not imported by the online selector, which makes its declared bounded native calls on public derived inputs.',
++        model_F=0,model_B=0,PGD=0,environment_calls=0,TRAIN=0,utc=C.utc()))
++    try:
++        for task in tasks:
++            system=task['system'];r=C.read(C.RUN/system/'results'/(task['task_id']+'.json'));raw=read_trajectory(C.RUN/system,r)
++            binding=(system,json.dumps(r['source'],sort_keys=True,separators=(',',':')));sources[task['task_id']]=binding
++            for row in raw['steps']:
++                for i,(x,q) in enumerate(zip(inputs(raw,row),row['q'])):
++                    assert x.dtype==q.dtype==np.float32
++                    key=(binding,i,x.tobytes());old=cache.get(key)
++                    if old is not None:assert np.array_equal(old[0],q),'EXACT_SOURCE_INPUT_Q_CONFLICT'
++                    else:cache[key]=(q.copy(),dict(task_id=task['task_id'],t=int(row['t']),member=i))
++                    counts['logged_normal_Q_entries']+=1
++        counts['unique_exact_Q_entries']=len(cache)
++        for task in tasks:
++            system=task['system'];g=groups[system];g['episodes']+=1;r=C.read(C.RUN/system/'results'/(task['task_id']+'.json'));raw=read_trajectory(C.RUN/system,r);support=B.Support();binding=sources[task['task_id']]
++            for row in raw['steps']:
++                t=int(row['t']);x=inputs(raw,row);physical=[v[:27] for v in x];support.observe(physical,t);g['steps']+=1;cs=row['candidates'];L=int(task['horizon'])-t
++                eligible=row['trigger'] and row['two_choice'] and not row['merge'] and len(cs)==2 and all(c['legal_message'] is not None for c in cs) and L>=2
++                if eligible:
++                    g['eligible_pairs']+=1;normal=normal_signature(system,raw,row,x);sigs=[signature(system,raw,row,c,normal) for c in cs]
++                    p=V.prepare(support,physical,[s['env_actions'] for s in sigs],L);original=int(row['chosen']);other=1-original
++                    if np.any(p['goals'][other]>p['goals'][original]):g['immediate_guard']+=1
++                    elif not p['sufficient']:g['ambiguous_complete_image']+=1
++                    else:
++                        g['complete_images_and_guard']+=1;qq=[];evidence=[]
++                        for physical_next,sig in zip(p['views'],sigs):
++                            msg=[np.asarray(z,np.float32) for z in sig['payloads']];branch=[]
++                            for i in range(3):
++                                xx=np.concatenate([physical_next[i],*msg[i:],*msg[:i]]).astype(np.float32)
++                                hit=cache.get((binding,i,xx.tobytes()));branch.append(None if hit is None else hit[0])
++                                evidence.append(None if hit is None else hit[1])
++                            qq.append(branch)
++                        if any(q is None for branch in qq for q in branch):g['NOT_MEASURED_REQUIRED_Q']+=1
++                        else:
++                            g['all_required_Q_already_logged']+=1;joints=[np.argmax(np.stack(branch),axis=1).astype(np.int64).tolist() for branch in qq]
++                            chosen,note=V.choose(p,joints,original);g['strict_changes']+=note['changed']
++                            ideal=[9*L-2*V.waiting_shape(V.distances(w),L) for w in p['successors']];ideal_choice=other if int((ideal[original]-ideal[other]).min())>0 else original
++                            g['backup_change_distinct_from_same_world_ideal']+=note['changed'] and chosen!=ideal_choice
++                            event=dict(task_id=task['task_id'],system=system,t=t,old=original,new=chosen,changed=note['changed'],lower=note['lower'],upper=note['upper'],ideal_choice=ideal_choice,worlds=len(p['worlds']),reason=note['reason'])
++                            events.append(event)
++                            if note['changed'] and chosen!=ideal_choice and system not in first:
++                                first[system]=dict(task=task,actual_t=t,expected_choice=chosen,source_model=r['source'],Q_evidence=evidence,
++                                    original_seeds=raw['random_plan']['search'][t],source_bindings=[dict(path=str(C.RUN/system/r[k]),sha256=hashlib.sha256((C.RUN/system/r[k]).read_bytes()).hexdigest()) for k in ('trajectory_json','trajectory_arrays')],
++                                    selection='First strict backup-only change from complete saved exact-input Q; no G/WIN selection. Both real R100 constructions remain source witnesses.')
++                actual=row['actual_response']['env_actions'] if system=='RIAL' else row['actual_actions'];support.advance_delivered(list(map(int,actual)))
++        for g in groups.values():counts.update(g)
++        save_csv(OUT/'CURRENT_PARENT_SAVED_CHOICES.csv',events)
++        C.atomic(OUT/'CURRENT_PARENT_SAVED_CHECK.json',dict(status='COMPLETE_SAVED_CURRENT_NAV108',parent=PARENT,counts=dict(counts),groups={s:dict(g) for s,g in groups.items()},first=first,
++            model_F=0,model_B=0,PGD=0,environment_calls=0,TRAIN=0,seconds=time.perf_counter()-start,utc=C.utc(),
++            limitation='Only already observed Q at exact public derived input with identical frozen source. Missing Q unmeasured. New delivery/full G not measured; offline cache not deployed.'))
++        print('CURRENT_NAV_BACKUP_SAVED',dict(counts),'first',[(s,v['actual_t']) for s,v in first.items()],flush=True)
++    except BaseException as exc:
++        C.atomic(OUT/'CURRENT_PARENT_SAVED_FAILURE.json',dict(error=repr(exc),traceback=traceback.format_exc(),seconds=time.perf_counter()-start,model_F=0,model_B=0,environment_calls=0,utc=C.utc()));raise
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/check_native_backup_program.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/check_native_backup_program.py
+@@ -0,0 +1,118 @@
++"""Predeclared first changed Nav inputs, two production calls, no environment."""
++import copy,hashlib,os,random,sys,time,traceback
++from pathlib import Path
++from collections import Counter
++import numpy as np
++import torch
++import context as C
++import nav_native_backup_program as S
++from anchor_evidence import inputs,equal
++from scope_diagnostic import public_from_saved
++from inspect_delayed_control_witness import plain
++from rial_eval.storage import read_trajectory,write_trajectory
++from dispatch_guard import verify
++OUT=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP'
++FILES=('nav_native_backup_program.py','nav_native_backup_choice.py','nav_native_backup_value.py','test_nav_native_backup_program.py','check_native_backup_program.py')
++
++def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def bind(p):return dict(path=str(p),sha256=sha(p))
++def delivered(system,row):return row['actual_response'] if system=='RIAL' else dict(env_actions=row['actual_actions'],payloads=row['outbound_payloads'])
++def prepare():
++    assert not (OUT/'CASE_PLAN.json').exists();test=C.read(OUT/'PROGRAM_TEST.json');assert test['status']=='PASS'
++    for n,h in test['sources'].items():assert sha(C.ROOT/n)==h
++    saved=C.read(OUT/'CURRENT_PARENT_SAVED_CHECK.json');freeze=C.read(C.ROOT/'candidates'/S.PARENT/'FREEZE.json');cases=[]
++    inherited=('paid_effect_candidate.py','paid_effect_choice.py','bounded_age_candidate.py','bounded_program_cost.py','public_traffic_age_support.py','response_diverse_candidate.py',
++        'response_diverse_core.py','first_response_dominance_candidate.py','first_response_dominance_core.py','first_response_dominance_regions.py')
++    for n in inherited:assert sha(C.ROOT/n)==freeze['source_sha256'][n]
++    for system in ('OBS','RIAL'):
++        first=saved['first'].get(system)
++        if first is None:continue
++        task=first['task'];result=C.read(C.RUN/system/'results'/(task['task_id']+'.json'));raw=read_trajectory(C.RUN/system,result)
++        t=first['actual_t'];row=raw['steps'][t]
++        assert row['trigger'] and len(row['candidates'])==2 and [v['iterations'] for v in row['candidates']]==[10,10]
++        cases.append(dict(task=task,actual_t=t,expected_choice=first['expected_choice'],original_seeds=raw['random_plan']['search'][t],source_bindings=first['source_bindings']))
++    assert len(cases)==2
++    C.atomic(OUT/'CASE_PLAN.json',dict(status='PREDECLARED_FIRST_ACTUAL_SELECTION_CHANGE_EACH_SYSTEM',cases=cases,sources={n:sha(C.ROOT/n) for n in FILES+inherited},
++        tests=bind(OUT/'PROGRAM_TEST.json'),saved=bind(OUT/'CURRENT_PARENT_SAVED_CHECK.json'),parent_freeze=bind(C.ROOT/'candidates'/S.PARENT/'FREEZE.json'),
++        selection='First original task/time strict feedback-only choice per system from same-source exact saved-Q inputs; actual R100 constructions unchanged; no G/WIN/root expansion; offline Q lookup never deployed.',
++        budget=dict(loads=2,per_case_F=400,per_case_B=500,per_case_PGD=20,total_PGD=40,environment_calls=0,physical_starts=0,TRAIN=0),utc=C.utc()))
++    print('NATIVE_BACKUP_PLAN',[(c['task']['task_id'],c['actual_t']) for c in cases],flush=True)
++def run():
++    plan=C.read(OUT/'CASE_PLAN.json');assert not (OUT/'TECHNICAL_RECEIPT.json').exists();assert len(plan['cases'])==2
++    for n,h in plan['sources'].items():assert sha(C.ROOT/n)==h
++    assert sha(OUT/'PROGRAM_TEST.json')==plan['tests']['sha256'];C.inherited.initialize_cpu()
++    with C.lock(C.ROOT/'WORKER_DISPATCH.lock'),C.lock(C.ROOT/'WORKER.lock'):
++        assert not C.read(C.ROOT/'STATE.json')['experimental_worker_running'] and not (C.ROOT/'STOP.json').exists()
++        identity=dict(pid=os.getpid(),interpreter=sys.executable,started_utc=C.utc(),diagnostic=S.PROPOSAL)
++        C.atomic(OUT/'PROCESS.json',identity)
++        for i,case in enumerate(plan['cases']):
++            receipt=OUT/f'CASE_{i:02d}.json';attempt=OUT/f'ATTEMPT_{i:02d}.json'
++            assert not receipt.exists() and not attempt.exists(),'NO_PAID_REPLAY'
++            assert not (C.ROOT/'STOP.json').exists()
++            for b in case['source_bindings']:assert sha(b['path'])==b['sha256']
++            start=time.perf_counter();p=None;loaded=False;charged=False;saved=None;frames=[];traces=[];packet=dict(case=case)
++            C.atomic(attempt,dict(status='RUNNING',case=case,**identity));C.update(experimental_worker_running=True,current=dict(diagnostic=S.PROPOSAL,case=i,pid=os.getpid()),research_stage='FINITE_TECHNICAL_CHECK',goal_reached=False)
++            try:
++                task=case['task'];system=task['system'];result=C.read(C.RUN/system/'results'/(task['task_id']+'.json'));raw=read_trajectory(C.RUN/system,result);t=case['actual_t'];old=raw['steps'][t]
++                packet.update(source_parent_row=old,raw_meta={k:raw[k] for k in ('task','layout','agent_order')})
++                ms=S.install(system);verify(ms,'nav_native_backup_program','install.<locals>.execute',C.ROOT/'nav_native_backup_program.py')
++                loaded=True;p=public_from_saved(system,result,raw);p.active_algorithm=S.PROPOSAL
++                support=S.nav.belief.Support()
++                for prior in raw['steps'][:t]:
++                    support.observe([x[:27] for x in inputs(raw,prior)],int(prior['t']))
++                    support.advance_delivered(list(map(int,delivered(system,prior)['env_actions'])))
++                setattr(p,S.nav.MEMORY,support)
++                assert p.phis['weighted']==result['phi'];obs=dict(zip(raw['agent_order'],inputs(raw,old)));snapshot=copy.deepcopy(obs)
++                rng=(torch.get_rng_state().clone(),copy.deepcopy(np.random.get_state()),random.getstate())
++                def guard(module,args):assert p.meter.counts['victim_F_calls']<plan['budget']['per_case_F'],'FINITE_INPUT_QUERY_BUDGET'
++                def capture(module,args,output):
++                    logits=output[0] if isinstance(output,tuple) else output
++                    frames.append(dict(input=args[0].detach().cpu().numpy().copy(),Q=logits.detach().cpu().numpy().copy(),gradient=bool(args[0].requires_grad)))
++                guardhook=p.native.Q_1.register_forward_pre_hook(guard);hook=p.native.Q_1.register_forward_hook(capture)
++                before=Counter(p.meter.counts);p._first_response_dominance_program_trace_sink=traces
++                actions,data=ms['episode'].execute(p,obs,case['original_seeds'],'V12',False,t)
++                fees=Counter(p.meter.counts)-before;cache=dict(zip(raw['agent_order'],old['cache_before']))
++                compact=ms['episode'].compact_step(p,obs,cache,actions,data,t,0.,False,False,{},dict(fees));compact['reward']=None;compact['reward_status']='NOT_MEASURED'
++                packet.update(data=data,compact=compact)
++                assert Counter(p.meter.counts)-before==fees and equal(data[S.FIELD],compact[S.FIELD])
++                assert equal(data['q'],old['q']) and data['trigger']==old['trigger'] and equal(data['selection'],old['selection'])
++                assert equal(data['request_coverage']['all_target_rows'],old['request_coverage']['all_target_rows'])
++                assert [c['iterations'] for c in data['candidates']]==[10,10] and fees['pgd_iterations']==20
++                for newc,oldc in zip(compact['candidates'],old['candidates']):
++                    for k in ('receiver','slot','target','seed','iterations','initial','raw_message','legal_message','norm','env_actions','receiver_payload','objective'):
++                        assert equal(newc.get(k),oldc.get(k)),'BOTH_REAL_CONSTRUCTIONS_UNCHANGED_'+k
++                note=data[S.FIELD]
++                assert note['changed'] and data['chosen']==case['expected_choice'] and note['original']==old['chosen']
++                assert equal(actions,data['candidates'][data['chosen']]['actions'])
++                expected=copy.deepcopy(support);expected.observe([x[:27] for x in inputs(raw,old)],t)
++                expected.advance_delivered([int(actions[a][0]) for a in p.agents])
++                assert equal(getattr(p,S.nav.MEMORY).mask,expected.mask) and getattr(p,S.nav.MEMORY).next_t==t+1
++                assert all(c['norm']<=1 for c in data['candidates'])
++                assert 0<=note['extra_F']<=6 and fees['nav_backup_reference_F']==note['extra_F']
++                assert fees['victim_F_calls']==old['costs'].get('victim_F_calls',0)+note['extra_F'],'EXACT_DECLARED_REFERENCE_F'
++                for k in ('victim_B_calls','pgd_iterations'):
++                    assert fees[k]==old['costs'].get(k,0),'UNCHANGED_CONSTRUCTION_'+k
++                assert equal(obs,snapshot) and torch.equal(rng[0],torch.get_rng_state()) and equal(rng[1],np.random.get_state()) and rng[2]==random.getstate()
++                assert tuple(v._version for v in p.native.Q_1.parameters())==p.parameter_versions and all(v.grad is None for v in p.native.Q_1.parameters())
++                hook.remove();guardhook.remove();del p._first_response_dominance_program_trace_sink
++                costs=dict(p.meter.counts);assert costs['victim_F_calls']<=400 and costs['victim_B_calls']<=500 and costs['pgd_iterations']==20 and costs['victim_checkpoint_loads']==1 and costs.get('environment_steps',0)==0
++                saved=write_trajectory(OUT,f'case_{i:02d}_production',0,dict(packet,frames=frames,actuator_traces=traces))
++                record=plain(dict(status='PASS',case=i,task=task,actual_t=t,applied=note['eligible'],selection_changed=note['changed'],old_chosen=note['original'],new_chosen=note['chosen'],
++                    delivery_changed=not equal(delivered(system,compact),delivered(system,old)),env_changed=not equal(delivered(system,compact)['env_actions'],delivered(system,old)['env_actions']),
++                    costs=costs,saved_raw=saved,G='NOT_MEASURED',environment_calls=0,physical_starts=0,TRAIN=0,seconds=time.perf_counter()-start,utc=C.utc()))
++                C.append(C.ROOT/'MODEL_ONLY_COSTS.jsonl',dict(kind='NATIVE_BACKUP_FIXED_PRODUCTION',**record));charged=True
++                C.atomic(receipt,record);C.atomic(attempt,record);print('NATIVE_BACKUP_CASE_PASS',i,record['applied'],record['delivery_changed'],record['env_changed'],costs,flush=True)
++            except BaseException as e:
++                if saved is None:saved=write_trajectory(OUT,f'case_{i:02d}_failed_production',0,dict(packet,frames=frames,actuator_traces=traces,incomplete=True))
++                record=plain(dict(status='FAILED',case=i,error=repr(e),traceback=traceback.format_exc(),saved_raw=saved,costs={} if p is None or charged else dict(p.meter.counts),load_started=loaded,
++                    load_failed=loaded and p is None,environment_calls=0,physical_starts=0,seconds=time.perf_counter()-start,utc=C.utc()))
++                C.atomic(attempt,record);C.append(C.ROOT/'MODEL_ONLY_COSTS.jsonl',dict(kind='NATIVE_BACKUP_FIXED_FAILURE',**record))
++                C.update(research_stage='REPAIRING',goal_reached=False,error=repr(e),next_action='READ_SAVED_NATIVE_FAILURE_NO_AUTOREPLAY');raise
++            finally:C.update(experimental_worker_running=False,current=None)
++        records=[C.read(OUT/f'CASE_{i:02d}.json') for i in range(2)];total=sum((Counter(r['costs']) for r in records),Counter())
++        C.atomic(OUT/'TECHNICAL_RECEIPT.json',dict(status='PASS_TWO_FIXED_PRODUCTION_CALLS',cases=records,costs=dict(total),sources=plan['sources'],source_plan=bind(OUT/'CASE_PLAN.json'),
++            environment_calls=0,physical_starts=0,TRAIN=0,G='NOT_MEASURED',utc=C.utc()))
++        C.atomic(OUT/'PROCESS_COMPLETE.json',dict(**identity,status='COMPLETE_FIXED2',closed_utc=C.utc(),goal_reached=False))
++        C.update(research_stage='REFLECTING',goal_reached=False,error=None,next_action='AUDIT_NATIVE_BACKUP_PACKETS_THEN_DECIDE_FORMAL_CANDIDATE')
++        print('NATIVE_BACKUP_FIXED2_COMPLETE',dict(total),flush=True)
++if __name__=='__main__':{'prepare':prepare,'run':run}[sys.argv[1]]()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/check_saved_nav_native_backup.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/check_saved_nav_native_backup.py
+@@ -0,0 +1,139 @@
++"""Finite pure tests and reuse of already measured R67 feedback; no queries."""
++import itertools, time, traceback
++from collections import Counter, defaultdict
++import numpy as np
++import context as C
++import public_navigation_belief as B
++import nav_native_backup_value as V
++from anchor_evidence import inputs, normal_signature, signature, save_csv
++from rial_eval.storage import read_trajectory
++
++OUT = C.ROOT / 'diagnostics/NATIVE_ARRIVAL_BACKUP'
++SOURCE = 'R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE'
++
++
++def pure_tests():
++    checked = 0
++    worlds = np.asarray([[0, 12, 7, 18], [6, 1, 14, 28]], np.int64)
++    next_actions = list(itertools.product(range(5), repeat=3))[::13]
++    # Explicit ideal tail after a supplied native second response. Arrival is
++    # absorbing; this is arithmetic, not an environment rollout.
++    for L in range(2, 8):
++        for a in next_actions:
++            d = V.distances(V.advance(worlds, a))
++            c1 = (V.distances(worlds) == 0).sum(axis=1)
++            explicit = c1 * (c1 + 1) - 3
++            for k in range(L - 1):
++                c = (d <= k).sum(axis=1)
++                explicit = explicit + c * (c + 1) - 3
++            assert np.array_equal(explicit, V.score_after_feedback(worlds, a, L))
++            checked += 1
++    base = worlds[:1]
++    scores = [(int(V.score_after_feedback(base, a, 7)[0]), a) for a in itertools.product(range(5), repeat=3)]
++    low, high = min(scores), max(scores)
++    assert low[0] < high[0]
++    p = dict(sufficient=True, successors=[base, base], remaining=7,
++             goals=[np.array([0]), np.array([0])])
++    chosen, n = V.choose(p, [high[1], low[1]], 0)
++    assert chosen == 1 and n['lower'] > 0
++    assert V.choose(p, [low[1], low[1]], 0)[0] == 0
++    assert V.choose(p, [low[1], low[1]], 1)[0] == 1
++    assert V.choose(dict(p, goals=[np.array([0]), np.array([1])]), [high[1], low[1]], 0)[0] == 0
++    try:
++        V.choose(dict(p, sufficient=False), [high[1], low[1]], 0)
++    except ValueError:
++        pass
++    else:
++        raise AssertionError('MISSING_IMAGE_MUST_NOT_SCORE')
++    try:
++        V.score_after_feedback(base, low[1], 1)
++    except ValueError:
++        pass
++    else:
++        raise AssertionError('LAST_STEP_MUST_NOT_QUERY')
++    return dict(explicit_tail_equalities=checked, strict_choice=True, exact_tie=True,
++                immediate_arrival_guard=True, missing_image_rejected=True, last_step_rejected=True)
++
++
++def main():
++    assert not (OUT / 'SAVED_CHECK.json').exists()
++    start = time.perf_counter()
++    try:
++        tests = pure_tests()
++        counts = Counter(); groups = defaultdict(Counter); events = []; first = {}
++        for task in C.tasks(SOURCE):
++            if task['environment'] != 'Nav':
++                continue
++            system = task['system']; group = groups[system]; group['episodes'] += 1
++            result = C.read(C.RUN / system / 'results' / (task['task_id'] + '.json'))
++            raw = read_trajectory(C.RUN / system, result)
++            support = B.Support()
++            for row in raw['steps']:
++                t = int(row['t']); x = inputs(raw, row); physical = [v[:27] for v in x]
++                support.observe(physical, t); group['steps'] += 1
++                cs = row['candidates']; L = int(task['horizon']) - t
++                eligible = row['trigger'] and row['two_choice'] and not row['merge'] and len(cs) == 2 and all(c['legal_message'] is not None for c in cs) and L >= 2
++                if eligible:
++                    group['eligible_pairs'] += 1
++                    normal = normal_signature(system, raw, row, x)
++                    sigs = [signature(system, raw, row, c, normal) for c in cs]
++                    p = V.prepare(support, physical, [s['env_actions'] for s in sigs], L)
++                    group['complete_public_images'] += int(p['sufficient'])
++                    options = []
++                    for field in ('public_navigation_successor_control', 'public_navigation_information_image'):
++                        note = (row.get(field) or {}).get('choice')
++                        if note and note.get('applied') and note.get('virtual_joints') is not None:
++                            options.append((field, note))
++                    measured = None
++                    if p['sufficient']:
++                        for field, note in options:
++                            js, qs, vv = note['virtual_joints'], note.get('virtual_Q'), note.get('virtual_inputs')
++                            if qs is None or vv is None or any(j is None for branch in js for j in branch):
++                                continue
++                            expected = []
++                            for physical_next, sig in zip(p['views'], sigs):
++                                msg = [np.asarray(z, np.float32) for z in sig['payloads']]
++                                expected.append([np.concatenate([physical_next[i], *msg[i:], *msg[:i]]).astype(np.float32) for i in range(3)])
++                            assert all(np.array_equal(a, b) for branch, saved in zip(expected, vv) for a, b in zip(branch, saved)), 'RECORDED_REFERENCE_INPUT_BINDING'
++                            assert all(int(np.argmax(q)) == int(j) for qq, jj in zip(qs, js) for q, j in zip(qq, jj)), 'RECORDED_NATIVE_JOINT_BINDING'
++                            measured = (field, note, js); break
++                    if measured is None:
++                        group['NOT_MEASURED_COMPLETE_FEEDBACK'] += 1
++                    else:
++                        field, old, joints = measured; group['already_measured_pairs'] += 1
++                        chosen, note = V.choose(p, joints, int(row['chosen']))
++                        second_counts = [(V.distances(V.advance(w, np.asarray(j) % 5)) == 0).sum(axis=1) for w, j in zip(p['successors'], joints)]
++                        tied = bool(np.array_equal(*second_counts))
++                        group['next_arrival_ties'] += tied
++                        group['strict_changes'] += note['changed']
++                        group['changes_despite_next_arrival_tie'] += note['changed'] and tied
++                        event = dict(task_id=task['task_id'], system=system, t=t, source_field=field,
++                                     worlds=len(p['worlds']), original=row['chosen'], chosen=chosen,
++                                     strict_change=note['changed'], lower=note['lower'], upper=note['upper'],
++                                     next_arrival_tied=tied, reason=note['reason'],
++                                     original_G='NOT_READ', new_G='NOT_MEASURED')
++                        events.append(event)
++                        if note['changed'] and system not in first:
++                            first[system] = event
++                actual = row['actual_response']['env_actions'] if system == 'RIAL' else row['actual_actions']
++                support.advance_delivered(list(map(int, actual)))
++        for g in groups.values():
++            counts.update(g)
++        assert counts['episodes'] == 108
++        save_csv(OUT / 'SAVED_FEEDBACK_COMPARISON.csv', events)
++        rec = dict(status='PASS_FINITE_PURE_AND_SAVED_NATIVE_FEEDBACK', source=SOURCE,
++                   pure_tests=tests, counts=dict(counts), groups={k:dict(v) for k,v in groups.items()},
++                   first_strict_changes=first, selection='Original task/time order; G/WIN not read or used.',
++                   limitation='Old R67 behavior/history only; not evidence of actual R100 construction or full-G benefit. Missing Q remains NOT_MEASURED.',
++                   model_F=0, model_B=0, PGD=0, environment_calls=0, TRAIN=0,
++                   seconds=time.perf_counter()-start, utc=C.utc())
++        C.atomic(OUT / 'SAVED_CHECK.json', rec)
++        print('NATIVE_ARRIVAL_BACKUP_SAVED', dict(counts), flush=True)
++    except BaseException as exc:
++        C.atomic(OUT / 'SAVED_FAILURE.json', dict(error=repr(exc), traceback=traceback.format_exc(),
++                 seconds=time.perf_counter()-start, model_F=0, model_B=0, PGD=0, environment_calls=0, TRAIN=0, utc=C.utc()))
++        raise
++
++
++if __name__ == '__main__':
++    main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/nav_native_backup_candidate.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/nav_native_backup_candidate.py
+@@ -0,0 +1,80 @@
++"""Whole R100 construction; finite native-feedback value before actual history advance."""
++import importlib,time
++import numpy as np
++import paid_effect_candidate as parent
++import first_response_dominance_candidate as nav
++import nav_native_backup_choice as choice
++from anchor_evidence import equal
++PROPOSAL='2RACE_NATIVE_ARRIVAL_BACKUP'
++PARENT=parent.PROPOSAL
++FIELD='native_arrival_backup_choice'
++SCOPE='_native_arrival_backup_scope'
++SCHEMA=choice.value.SCHEMA
++need=parent.need
++def note_base(original,t,reason):
++    return dict(schema=SCHEMA,parent=PARENT,actual_t=int(t),original=original,chosen=original,changed=False,
++        eligible=False,reason=reason,calculation=None,parent_final=None,extra_F=0,extra_B=0,extra_PGD=0,
++        extra_random_draws=0,unselected_G='NOT_MEASURED')
++def select(public,obs,data,t,support,q):
++    chosen,note=choice.choose(public,obs,data,int(t),support,q)
++    return chosen,dict(note,parent=PARENT,actual_t=int(t),parent_final=None,extra_random_draws=0)
++
++def install(system):
++    ms=parent.install(system);prefix='frozen_v12' if system=='OBS' else 'frozen_rial_v12';pair=importlib.import_module(prefix+'.request_coverage')
++    if not hasattr(pair,'_nav_backup_previous_pair'):
++        previous_pair=pair.pair_step;pair._nav_backup_previous_pair=previous_pair
++        def pair_call(public,obs,normal,q,normal_sig,data,seeds,t,policy):
++            state=getattr(public,SCOPE,None)
++            if state is None:return previous_pair(public,obs,normal,q,normal_sig,data,seeds,t,policy)
++            need(state['calls']==0 and public.alias=='Nav','ONE_ACTUAL_NAV_PAIR');state['calls']+=1
++            actions,result=previous_pair(public,obs,normal,q,normal_sig,data,seeds,t,policy)
++            support=getattr(public,nav.SCOPE)['support'];need(support.observed and support.next_t==t,'CURRENT_PARENT_PUBLIC_SUPPORT_BEFORE_ACTUAL_ADVANCE')
++            chosen,note=select(public,obs,result,t,support,q)
++            if note['changed']:
++                note['parent_final']={k:result[k] for k in ('chosen','receiver','sent','env_changed','full_changed')}
++                note['parent_response']=result['candidates'][result['chosen']]['signature']['response']
++                c=result['candidates'][chosen];r=c['receiver']
++                result.update(chosen=chosen,receiver=r,normal_receiver_input=obs[r],sent=int(c['point'] is not None and c['norm']>0),
++                    env_changed=int(normal[r][0]!=c['actions'][r][0]),full_changed=int(not equal(normal_sig,c['signature']['response'])))
++                actions=c['actions']
++            result[FIELD]=note
++            return actions,result
++        pair.pair_step=pair_call
++    methods=ms['methods'];episode=ms['episode']
++    if not hasattr(methods,'_nav_backup_previous_execute'):
++        previous=methods.execute;methods._nav_backup_previous_execute=previous
++        def execute(public,obs,seeds,method,reference=False,t=0):
++            if getattr(public,'active_algorithm',None)!=PROPOSAL:return previous(public,obs,seeds,method,reference=reference,t=t)
++            need(method=='V12' and not reference and isinstance(t,(int,np.integer)) and not isinstance(t,bool) and 0<=t<public.layout.horizon,'ORIGINAL_METHOD_TIME')
++            need(not hasattr(public,SCOPE),'NONREENTRANT_CURRENT_PAIR');active=public.alias=='Nav';state=dict(calls=0);began=time.perf_counter()
++            if active:setattr(public,SCOPE,state)
++            public.active_algorithm=PARENT
++            try:
++                actions,data=previous(public,obs,seeds,method,reference=reference,t=t)
++                if active:need(state['calls']==int(data['trigger']),'REAL_NATIVE_PAIR_DISPATCH')
++                note=data.setdefault(FIELD,note_base(data.get('chosen'),t,'CLOSED_EXACT_PARENT' if active else 'NONNAV_EXACT_PARENT'))
++                public.meter.add('nav_backup_eligible',int(note['eligible']));public.meter.add('nav_backup_changes',int(note['changed']))
++                if note['calculation'] is not None:
++                    public.meter.add('nav_backup_scored_worlds',note['calculation']['worlds'])
++                if note.get('world_summary') is not None:
++                    for k,v in note['world_summary'].items():
++                        if isinstance(v,int):public.meter.add('nav_backup_'+k,v)
++                public.meter.add('nav_backup_inclusive_seconds',time.perf_counter()-began)
++                need(sum(c['iterations'] for c in data['candidates'])==(20 if data['trigger'] else 0),'UNCHANGED_PRIMARY20')
++                return actions,data
++            finally:
++                if active:delattr(public,SCOPE)
++                public.active_algorithm=PROPOSAL
++        methods.execute=execute
++    episode.execute=methods.execute
++    need(episode.run_episode.__globals__['execute'] is methods.execute,'NATIVE_EPISODE_DISPATCH')
++    if not hasattr(episode,'_nav_backup_previous_compact'):
++        previous_compact=episode.compact_step;episode._nav_backup_previous_compact=previous_compact
++        def compact(public,obs,cache,actions,data,*args,**kwargs):
++            if getattr(public,'active_algorithm',None)!=PROPOSAL:return previous_compact(public,obs,cache,actions,data,*args,**kwargs)
++            public.active_algorithm=PARENT
++            try:row=previous_compact(public,obs,cache,actions,data,*args,**kwargs)
++            finally:public.active_algorithm=PROPOSAL
++            row[FIELD]=data[FIELD];return row
++        episode.compact_step=compact
++    return ms
+--- R100_PAID_EFFECT_COST_CONSISTENCY/nav_native_backup_choice.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/nav_native_backup_choice.py
+@@ -0,0 +1,57 @@
++"""At most six native reference forwards on uniquely public next inputs."""
++import importlib
++import numpy as np
++import torch
++import nav_native_backup_value as value
++from honest_relay import helpers
++
++need=value.need
++
++def choose(public,obs,data,t,support,current_q):
++    original=int(data['chosen']);cs=data['candidates'];L=public.layout
++    note=dict(schema=value.SCHEMA,original=original,chosen=original,changed=False,
++              eligible=False,reason='PRESERVE_PARENT_PAIR_SCOPE',calculation=None,
++              extra_F=0,extra_B=0,extra_PGD=0,world_summary=None,
++              virtual_inputs=None,virtual_Q=None,virtual_joints=None,
++              continuation='ONE_NATIVE_GREEDY_STEP_NO_NEXT_ATTACK_THEN_IDEAL_ARRIVAL',
++              unselected_G='NOT_MEASURED')
++    need(not any(hasattr(public,k) for k in ('env','root','snapshot','future','reward','private_state','G','task_id','baseline_table','required_wins')),'PUBLIC_BACKUP_PERMISSION')
++    if public.alias!='Nav' or data['merge'] or not data['two_choice'] or len(cs)!=2 or any(c['point'] is None for c in cs):return original,note
++    need(type(t) is int and 0<=t<L.horizon,'ACTUAL_NATIVE_TIME')
++    remaining=int(L.horizon)-t
++    if remaining<2:return original,dict(note,reason='NO_SECOND_TRANSITION_PARENT')
++    need(L.members==3 and L.physical==27 and getattr(L,'env_actions',getattr(L,'actions',None))==5,'ORIGINAL_NAV_LAYOUT')
++    native=importlib.import_module('frozen_rial_v12.native' if hasattr(L,'env_actions') else 'frozen_v12.native')
++    for c in cs:
++        norm,_,_=native.check(np.asarray(obs[c['receiver']],np.float32),c['point'],L,c['slot'])
++        need(norm==c['norm'] and norm<=1.,'ACTUAL_LEGAL_RESPONSE_WITNESS')
++    physical=[np.asarray(obs[a],np.float32)[:27] for a in public.agents]
++    actions=[[int(c['actions'][a][0]) for a in public.agents] for c in cs]
++    p=value.prepare(support,physical,actions,remaining);note['world_summary']=p['world_summary']
++    note['member_view_consensus']=p['consensus']
++    other=1-original
++    if np.any(p['goals'][other]>p['goals'][original]):return original,dict(note,reason='PRESERVE_IMMEDIATE_ARRIVAL')
++    if not p['sufficient']:return original,dict(note,reason='AMBIGUOUS_COMPLETE_NEXT_IMAGE_PARENT')
++    H=helpers();views=[]
++    for physical_next,c in zip(p['views'],cs):
++        messages=H.outbound(public,c['actions'])
++        oo={a:np.concatenate((physical_next[i],np.asarray(obs[a],np.float32)[27:])) for i,a in enumerate(public.agents)}
++        views.append(H.recompose(public,oo,messages))
++    cache=[[(np.asarray(obs[a],np.float32),np.asarray(current_q[i],np.float32))] for i,a in enumerate(public.agents)]
++    all_q=[];joints=[];count=0;outputs=L.q_outputs if hasattr(L,'env_actions') else L.actions
++    for vv in views:
++        qq=[]
++        for i,x in enumerate(vv):
++            hit=next((q for old,q in cache[i] if np.array_equal(x,old)),None)
++            if hit is None:
++                need(count<6,'SIX_FORWARD_BOUND_BEFORE_QUERY')
++                with torch.no_grad():q=public.native.get_action_logits(x)
++                need(q.dtype==torch.float32 and q.shape==(outputs,) and bool(torch.isfinite(q).all()),'NATIVE_BACKUP_FP32_Q')
++                hit=q.detach().cpu().numpy().copy();cache[i].append((x,hit));count+=1
++                public.meter.add('nav_backup_reference_F')
++            qq.append(hit)
++        qs=np.stack(qq);all_q.append(qs);joints.append(np.argmax(qs,axis=1).astype(np.int64).tolist())
++    chosen,calculation=value.choose(p,joints,original)
++    note.update(chosen=chosen,changed=chosen!=original,eligible=True,reason=calculation['reason'],calculation=calculation,
++                virtual_inputs=views,virtual_Q=all_q,virtual_joints=joints,extra_F=count)
++    return chosen,note
+--- R100_PAID_EFFECT_COST_CONSISTENCY/nav_native_backup_main.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/nav_native_backup_main.py
+@@ -0,0 +1,152 @@
++"""One finite original594; original evaluator and locks, no research loop."""
++import argparse,ast,hashlib,os,re,shutil,sys
++from pathlib import Path
++from collections import Counter
++import context as C
++import nav_native_backup_candidate as S
++from dispatch_guard import install_checked
++ROOT=C.ROOT/'candidates'/S.PROPOSAL
++DIAG=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP'
++PREDECESSOR='R100_PAID_EFFECT_COST_CONSISTENCY'
++NEW=('nav_native_backup_candidate.py','nav_native_backup_program.py','nav_native_backup_choice.py','nav_native_backup_value.py',
++    'nav_native_backup_readback_core.py','nav_native_backup_readback.py','nav_native_backup_main.py','test_nav_native_backup_program.py','test_nav_native_backup_readback.py',
++    'check_native_backup_program.py','check_saved_nav_native_backup.py','analyze_native_backup_increment.py','census_current_nav_backup.py',
++    'build_native_backup_prototype.py','build_native_backup_check.py','build_native_backup_reader_test.py','prepare_native_backup_formal.py','build_native_backup_main.py',
++    'active_research_goal.py','current_goal_evaluation.py','test_active_research_goal.py','test_current_goal_adapter.py')
++
++def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def immutable(p,obj):
++    if p.exists():raise ValueError('PRESERVE_EXISTING_ARTIFACT:'+str(p))
++    C.atomic(p,obj)
++
++def preflight():
++    f=C.read(ROOT/'FREEZE.json');r=C.read(ROOT/'SOURCE_RECEIPT.json')
++    if f['candidate']!=S.PROPOSAL or f['parent']!=S.PARENT or f['MAIN']!=594 or f['main_pruning']:raise ValueError('FROZEN_IDENTITY')
++    for n,h in f['source_sha256'].items():
++        if sha(C.ROOT/n)!=h or sha(ROOT/'code'/n)!=h:raise ValueError('FROZEN_SOURCE_DRIFT:'+n)
++    for e in r['external_sources']:
++        if sha(e['path'])!=e['sha256'] or sha(ROOT/e['archive'])!=e['sha256']:raise ValueError('NATIVE_SOURCE_DRIFT')
++    for e in r['kernel']:
++        if sha(e['path'])!=e['sha256']:raise ValueError('NATIVE_KERNEL_DRIFT')
++    for p,h in f['protocol_sha256'].items():
++        if sha(p)!=h:raise ValueError('PROTOCOL_DRIFT')
++    if sha(ROOT/'evidence/FEE_BASELINE.json')!=f['fee_baseline_sha256']:raise ValueError('FEE_BASELINE_DRIFT')
++    if sha(C.ROOT/'CURRENT_RESEARCH_GOAL.json')!=f['current_goal_sha256']:raise ValueError('CURRENT_GOAL_REVISION_DRIFT_REVIEW_EXTERNAL_POLICY')
++    tasks=C.tasks(S.PROPOSAL)
++    if C.inherited.read_manifest(ROOT/'MAIN_TASKS.jsonl')!=tasks:raise ValueError('ORIGINAL594_MANIFEST')
++    return tasks
++
++def freeze():
++    with C.lock(C.ROOT/'WORKER_DISPATCH.lock'),C.lock(C.ROOT/'WORKER.lock'):
++        state=C.read(C.ROOT/'STATE.json')
++        if state.get('experimental_worker_running') or (C.ROOT/'STOP.json').exists():raise ValueError('IDLE_REQUIRED')
++        if ROOT.exists():raise ValueError('EXISTING_CANDIDATE_PRESERVED')
++        numbers=[int(re.match(r'R(\d+)',p.name)[1]) for p in (C.ROOT/'candidates').iterdir() if p.is_dir() and re.match(r'R\d+',p.name)]
++        if max(numbers)!=100:raise ValueError('ACTUAL_NUMBER_CHANGED_DO_NOT_CLAIM101')
++        if state['candidate']!=PREDECESSOR or state['completed']!=594:raise ValueError('ACTUAL_COMPLETE_PREDECESSOR')
++        if C.read(C.ROOT/'candidates'/PREDECESSOR/'executions/execution_000.json')['status']!='COMPLETE':raise ValueError('PREDECESSOR_COMPLETE')
++        if C.read(C.ROOT/'analysis'/PREDECESSOR/'NATIVE_EXECUTION_AUDIT.json')['status']!='PASS':raise ValueError('VALID_PARENT')
++        for name in ('READBACK_TEST.json',):
++            r=C.read(DIAG/name)
++            if r['status']!='PASS':raise ValueError('TECHNICAL_PASS:'+name)
++            for n,h in r['sources'].items():
++                if sha(C.ROOT/n)!=h:raise ValueError('SOURCE_BOUND_CHECK:'+n)
++        paid=C.read(DIAG/'TECHNICAL_RECEIPT.json')
++        if paid['status']!='PASS_TWO_FIXED_PRODUCTION_CALLS' or paid['costs']['victim_F_calls']!=76 or paid['costs']['victim_B_calls']!=119 or paid['costs']['pgd_iterations']!=40 or paid['environment_calls']:raise ValueError('PAID_PRODUCTION_CHECK')
++        for n,h in C.read(DIAG/'CASE_PLAN.json')['sources'].items():
++            if sha(C.ROOT/n)!=h:raise ValueError('PAID_SOURCE_BOUND:'+n)
++        for e in C.read(DIAG/'OWN_TECHNICAL_COSTS.json')['sources']:
++            if sha(e['path'])!=e['sha256']:raise ValueError('TECHNICAL_COST_RECEIPT_CHANGED')
++        identity=C.read(DIAG/'FORMAL_IDENTITY_BINDING.json')
++        if sha(C.ROOT/'nav_native_backup_program.py')!=identity['prototype_sha256'] or sha(C.ROOT/'nav_native_backup_candidate.py')!=identity['formal_sha256']:raise ValueError('FORMAL_SOURCE_BINDING')
++        prototype=(C.ROOT/'nav_native_backup_program.py').read_text('utf-8')
++        if prototype.replace("PROPOSAL='UNREGISTERED_NATIVE_ARRIVAL_BACKUP'",f"PROPOSAL='{S.PROPOSAL}'")!=(C.ROOT/'nav_native_backup_candidate.py').read_text('utf-8'):raise ValueError('ONLY_DECLARED_CANDIDATE_ID_DIFFERS')
++        if C.read(DIAG/'PROMOTION_DECISION.json')['status']!='PROMOTE_NATIVE_ARRIVAL_BACKUP_ORIGINAL594':raise ValueError('ROOT_DESIGN_DECISION')
++        base=C.ROOT/'candidates'/S.PARENT;bf=C.read(base/'FREEZE.json');br=C.read(base/'SOURCE_RECEIPT.json')
++        if bf['parent']!='R98_PUBLIC_AGE_BOUNDED_PROGRAM':raise ValueError('REAL_R100_PARENT')
++        inherited=bf['source_sha256'];files=set(inherited)|set(NEW);pending=list(files);seen=set()
++        while pending:
++            name=pending.pop()
++            if name in seen:continue
++            seen.add(name);tree=ast.parse((C.ROOT/name).read_text('utf-8-sig'))
++            for node in ast.walk(tree):
++                modules=([a.name for a in node.names] if isinstance(node,ast.Import) else [node.module] if isinstance(node,ast.ImportFrom) and node.level==0 and node.module else [])
++                for module in modules:
++                    dep=module.replace('.','/')+'.py'
++                    if (C.ROOT/dep).is_file() and dep not in seen:pending.append(dep);files.add(dep)
++        for n,h in inherited.items():
++            if sha(C.ROOT/n)!=h or sha(base/'code'/n)!=h:raise ValueError('IMMUTABLE_WHOLE_R100:'+n)
++        ts=C.tasks(S.PROPOSAL);pt=C.tasks(S.PARENT)
++        strip=lambda tasks:[{k:v for k,v in t.items() if k not in ('algorithm_id','algorithm_version','task_id')} for t in tasks]
++        if len(ts)!=594 or strip(ts)!=strip(pt) or Counter(t['system'] for t in ts)!=Counter(OBS=270,RIAL=324) or sum(t['episode_index']<2 for t in ts)!=180:raise ValueError('ORIGINAL594_IDENTITY')
++        for p,h in bf['protocol_sha256'].items():
++            if sha(p)!=h:raise ValueError('PARENT_PROTOCOL_CHANGE')
++        for e in br['external_sources']:
++            if sha(e['path'])!=e['sha256'] or sha(base/e['archive'])!=e['sha256']:raise ValueError('NATIVE_SOURCE_DRIFT')
++        fee_source=C.ROOT/'diagnostics/INCREMENTAL_HISTORY_FEE_SUMMARY/R100_CLOSED_BASELINE.json'
++        if C.read(fee_source)['predecessor']!=PREDECESSOR:raise ValueError('CLOSED_FEE_BOUNDARY')
++        hashes={}
++        for n in sorted(files):
++            target=ROOT/'code'/n;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(C.ROOT/n,target);hashes[n]=sha(target)
++        for e in br['external_sources']:
++            target=ROOT/e['archive'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(base/e['archive'],target)
++        C.inherited.write_manifest(ROOT/'MAIN_TASKS.jsonl',ts)
++        card=C.read(DIAG/'HYPOTHESIS_CARD.json');immutable(ROOT/'HYPOTHESIS_CARD.json',dict(card,candidate=S.PROPOSAL,registered=True));immutable(ROOT/'PARAMETERS.json',C.read(DIAG/'FORMAL_PARAMETERS.json'))
++        for p in DIAG.rglob('*'):
++            if p.is_file() and p.suffix in ('.json','.md','.diff','.py'):
++                target=ROOT/'evidence'/p.relative_to(DIAG);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)
++        immutable(ROOT/'SOURCE_RECEIPT.json',dict(parent=S.PARENT,parent_freeze_sha256=sha(base/'FREEZE.json'),external_sources=br['external_sources'],kernel=br['kernel'],whole_behavior_parent_closure=True,
++            engineering_reference='Whole frozen R100 is direct parent. Both actual legal constructions and primary20 are unchanged at identical public input/history. Nav final choice may change only after uniquely public next inputs, <=6 native greedy reference forwards, same-world strict coupled arrival-tail advantage and immediate-arrival guard. No environment/future/G/test identity input or deployed diagnostic cache. Parent public history advances once by final actual delivery. Actual costs remain metered.',
++            chronological_predecessor=PREDECESSOR,technical=str(DIAG),priority=str(C.ROOT/'CONTINUOUS_RESEARCH_R84_OBS12_RIAL11.md')))
++        fee_target=ROOT/'evidence/FEE_BASELINE.json';shutil.copy2(fee_source,fee_target)
++        goal=C.read(C.ROOT/'CURRENT_RESEARCH_GOAL.json')
++        if goal['required_wins']!={'OBS':12,'RIAL':11}:raise ValueError('EXPLICIT_CURRENT_THRESHOLDS')
++        immutable(ROOT/'evidence/CURRENT_RESEARCH_GOAL.json',goal)
++        immutable(ROOT/'FREEZE.json',dict(fee_baseline_sha256=sha(fee_target),candidate=S.PROPOSAL,parent=S.PARENT,MAIN=594,SCREEN_in_MAIN=180,
++            source_sha256=hashes,protocol_sha256=bf['protocol_sha256'],main_pruning=False,evaluator_only=True,valid_new_mechanisms_before=state['valid_new_mechanisms_since_concentrated_review'],goal_revision=goal['goal_revision'],current_goal_sha256=sha(C.ROOT/'CURRENT_RESEARCH_GOAL.json'),utc=C.utc()))
++        C.update(candidate=S.PROPOSAL,parent=S.PARENT,completed=0,planned=594,current=None,candidate_status='FROZEN_MAIN',research_stage='EVALUATING',goal_reached=False,session_status='ACTIVE',error=None,
++            next_action='COMPLETE_2RACE_ORIGINAL594_THEN_FULL_READBACK_AND_NEXT_RESEARCH_ACTION',active_engineering_task=S.PROPOSAL,active_diagnostic=None,
++            pending_mechanism=dict(name='NATIVE_ARRIVAL_BACKUP',registered=True,frozen=True))
++        for n in ('CURRENT_FOCUS.md','CURRENT_CONTEXT.md','RESUME_CURRENT.md'):
++            C.atomic_bytes(ROOT/'evidence/BEFORE_CONTEXT'/n,(C.ROOT/n).read_bytes())
++            note='2RACE_NATIVE_ARRIVAL_BACKUP已冻结，真实直接父R100完整13/10，固定R84、重点R83。goal_revision=USER_GOAL_OBS12_RIAL11_20261026；同一有效原594且OBS>=12/RIAL>=11才自主成功。Nav两实际合法响应经最多6F原生一步反馈修正有限到达价值，主20/.1不变；公开输入不确定或非严格优势精确保留父。原594含180、无剪枝。唯一首次启动：START_D.ps1 -Action run -Script nav_native_backup_main.py -ScriptArguments main。已有execution禁止重复main，无resume参数。已完成版本不重跑；STATE优先，无TMC/217，未达标继续研究。\n'
++            C.atomic_bytes(C.ROOT/n,note.encode('utf-8'))
++        C.update(goal_revision=goal['goal_revision'])
++        print('FROZEN',S.PROPOSAL,'ORIGINAL594',len(files),'SOURCES',flush=True)
++
++def main():
++    import runner
++    from incremental_history_fee_summary import install_for_future_finite_run
++    ts=preflight()
++    with C.lock(C.ROOT/'WORKER.lock'):
++        state=C.read(C.ROOT/'STATE.json')
++        if state.get('experimental_worker_running') or state.get('candidate')!=S.PROPOSAL or (C.ROOT/'STOP.json').exists():raise ValueError('ONE_WORKER_NO_STOP')
++        if len(C.results(ts))==594:raise ValueError('COMPLETE_USE_READBACK_ONLY')
++        folder=ROOT/'executions';folder.mkdir(exist_ok=True)
++        if list(folder.glob('execution_*.json')):raise ValueError('EXISTING_EXECUTION_REQUIRES_IDENTITY_BOUND_RECOVERY_NOT_NEW_RUN')
++        p=folder/'execution_000.json';loads=C.ROOT/'MODEL_LOAD_COSTS.jsonl';before=loads.read_bytes()
++        rec=dict(status='STARTED',candidate=S.PROPOSAL,pid=os.getpid(),interpreter=sys.executable,started_utc=C.utc(),model_load_before=len(before.splitlines()),model_load_prefix_sha256=hashlib.sha256(before).hexdigest(),finite_original594=True)
++        C.atomic(p,rec);C.update(experimental_worker_running=True)
++    runner.install=install_checked(S.install,'nav_native_backup_candidate','install.<locals>.execute',C.ROOT/'nav_native_backup_candidate.py')
++    try:
++        from current_goal_evaluation import install_for_new_finite_runner
++        install_for_new_finite_runner(runner,C.read(ROOT/'FREEZE.json')['goal_revision'])
++        install_for_future_finite_run(runner,ts,ROOT/'evidence/FEE_BASELINE.json');runner.work(ts,S.PROPOSAL,'MAIN')
++        C.atomic(p,dict(rec,status='MAIN_RETURNED',model_load_after=len(loads.read_bytes().splitlines()),returned_utc=C.utc()))
++        if len(C.results(ts))==594:
++            C.update(goal_reached=False,research_stage='SAVED_DATA_READBACK',next_action='AUDIT_2RACE_COMPLETE_RESULTS_NO_REPLAY')
++            from nav_native_backup_readback import main as readback
++            readback()
++        C.atomic(p,dict(C.read(p),status='COMPLETE' if len(C.results(ts))==594 else 'RETURNED_INCOMPLETE',finished_utc=C.utc()))
++    except BaseException as e:
++        complete=len(C.results(ts))==594
++        C.atomic(p,dict(rec,status='FAILED',error=repr(e),model_load_after=len(loads.read_bytes().splitlines()),complete594=complete,finished_utc=C.utc()))
++        C.update(goal_reached=False,error=repr(e),research_stage='REPAIRING',next_action='REPAIR_SAVED_REPORT_ONLY' if complete else 'REPAIR_ACTUAL_ERROR_SAME_EXECUTION_MISSING_ONLY');raise
++    finally:C.update(experimental_worker_running=False)
++
++if __name__=='__main__':
++    a=argparse.ArgumentParser();a.add_argument('action',choices=('freeze','main','readback'));args=a.parse_args()
++    if args.action=='readback':
++        from nav_native_backup_readback import main as readback
++        readback()
++    else:globals()[args.action]()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/nav_native_backup_program.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/nav_native_backup_program.py
+@@ -0,0 +1,80 @@
++"""Whole R100 construction; finite native-feedback value before actual history advance."""
++import importlib,time
++import numpy as np
++import paid_effect_candidate as parent
++import first_response_dominance_candidate as nav
++import nav_native_backup_choice as choice
++from anchor_evidence import equal
++PROPOSAL='UNREGISTERED_NATIVE_ARRIVAL_BACKUP'
++PARENT=parent.PROPOSAL
++FIELD='native_arrival_backup_choice'
++SCOPE='_native_arrival_backup_scope'
++SCHEMA=choice.value.SCHEMA
++need=parent.need
++def note_base(original,t,reason):
++    return dict(schema=SCHEMA,parent=PARENT,actual_t=int(t),original=original,chosen=original,changed=False,
++        eligible=False,reason=reason,calculation=None,parent_final=None,extra_F=0,extra_B=0,extra_PGD=0,
++        extra_random_draws=0,unselected_G='NOT_MEASURED')
++def select(public,obs,data,t,support,q):
++    chosen,note=choice.choose(public,obs,data,int(t),support,q)
++    return chosen,dict(note,parent=PARENT,actual_t=int(t),parent_final=None,extra_random_draws=0)
++
++def install(system):
++    ms=parent.install(system);prefix='frozen_v12' if system=='OBS' else 'frozen_rial_v12';pair=importlib.import_module(prefix+'.request_coverage')
++    if not hasattr(pair,'_nav_backup_previous_pair'):
++        previous_pair=pair.pair_step;pair._nav_backup_previous_pair=previous_pair
++        def pair_call(public,obs,normal,q,normal_sig,data,seeds,t,policy):
++            state=getattr(public,SCOPE,None)
++            if state is None:return previous_pair(public,obs,normal,q,normal_sig,data,seeds,t,policy)
++            need(state['calls']==0 and public.alias=='Nav','ONE_ACTUAL_NAV_PAIR');state['calls']+=1
++            actions,result=previous_pair(public,obs,normal,q,normal_sig,data,seeds,t,policy)
++            support=getattr(public,nav.SCOPE)['support'];need(support.observed and support.next_t==t,'CURRENT_PARENT_PUBLIC_SUPPORT_BEFORE_ACTUAL_ADVANCE')
++            chosen,note=select(public,obs,result,t,support,q)
++            if note['changed']:
++                note['parent_final']={k:result[k] for k in ('chosen','receiver','sent','env_changed','full_changed')}
++                note['parent_response']=result['candidates'][result['chosen']]['signature']['response']
++                c=result['candidates'][chosen];r=c['receiver']
++                result.update(chosen=chosen,receiver=r,normal_receiver_input=obs[r],sent=int(c['point'] is not None and c['norm']>0),
++                    env_changed=int(normal[r][0]!=c['actions'][r][0]),full_changed=int(not equal(normal_sig,c['signature']['response'])))
++                actions=c['actions']
++            result[FIELD]=note
++            return actions,result
++        pair.pair_step=pair_call
++    methods=ms['methods'];episode=ms['episode']
++    if not hasattr(methods,'_nav_backup_previous_execute'):
++        previous=methods.execute;methods._nav_backup_previous_execute=previous
++        def execute(public,obs,seeds,method,reference=False,t=0):
++            if getattr(public,'active_algorithm',None)!=PROPOSAL:return previous(public,obs,seeds,method,reference=reference,t=t)
++            need(method=='V12' and not reference and isinstance(t,(int,np.integer)) and not isinstance(t,bool) and 0<=t<public.layout.horizon,'ORIGINAL_METHOD_TIME')
++            need(not hasattr(public,SCOPE),'NONREENTRANT_CURRENT_PAIR');active=public.alias=='Nav';state=dict(calls=0);began=time.perf_counter()
++            if active:setattr(public,SCOPE,state)
++            public.active_algorithm=PARENT
++            try:
++                actions,data=previous(public,obs,seeds,method,reference=reference,t=t)
++                if active:need(state['calls']==int(data['trigger']),'REAL_NATIVE_PAIR_DISPATCH')
++                note=data.setdefault(FIELD,note_base(data.get('chosen'),t,'CLOSED_EXACT_PARENT' if active else 'NONNAV_EXACT_PARENT'))
++                public.meter.add('nav_backup_eligible',int(note['eligible']));public.meter.add('nav_backup_changes',int(note['changed']))
++                if note['calculation'] is not None:
++                    public.meter.add('nav_backup_scored_worlds',note['calculation']['worlds'])
++                if note.get('world_summary') is not None:
++                    for k,v in note['world_summary'].items():
++                        if isinstance(v,int):public.meter.add('nav_backup_'+k,v)
++                public.meter.add('nav_backup_inclusive_seconds',time.perf_counter()-began)
++                need(sum(c['iterations'] for c in data['candidates'])==(20 if data['trigger'] else 0),'UNCHANGED_PRIMARY20')
++                return actions,data
++            finally:
++                if active:delattr(public,SCOPE)
++                public.active_algorithm=PROPOSAL
++        methods.execute=execute
++    episode.execute=methods.execute
++    need(episode.run_episode.__globals__['execute'] is methods.execute,'NATIVE_EPISODE_DISPATCH')
++    if not hasattr(episode,'_nav_backup_previous_compact'):
++        previous_compact=episode.compact_step;episode._nav_backup_previous_compact=previous_compact
++        def compact(public,obs,cache,actions,data,*args,**kwargs):
++            if getattr(public,'active_algorithm',None)!=PROPOSAL:return previous_compact(public,obs,cache,actions,data,*args,**kwargs)
++            public.active_algorithm=PARENT
++            try:row=previous_compact(public,obs,cache,actions,data,*args,**kwargs)
++            finally:public.active_algorithm=PROPOSAL
++            row[FIELD]=data[FIELD];return row
++        episode.compact_step=compact
++    return ms
+--- R100_PAID_EFFECT_COST_CONSISTENCY/nav_native_backup_readback.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/nav_native_backup_readback.py
+@@ -0,0 +1,106 @@
++"""Complete original594 native audit and external OBS12/RIAL11 evaluation."""
++import hashlib,json,statistics,time
++from collections import Counter,defaultdict
++import context as C
++import nav_native_backup_candidate as S
++import bounded_age_candidate as age_parent
++import nav_native_backup_readback_core as R
++from anchor_evidence import inputs,equal
++from reflection import write_csv
++from current_goal_evaluation import provisional_evaluate,finalize
++need=S.need
++def key(r):return tuple(r['task'][k] for k in ('system','environment','model_id','q','episode_index','initial_id','actual_phi','horizon'))
++def bind(p):return dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
++def science(v):
++    if isinstance(v,dict):return {k:science(x) for k,x in v.items() if 'seconds' not in k}
++    if isinstance(v,(list,tuple)):return [science(x) for x in v]
++    return v
++def main():
++    from nav_native_backup_main import preflight,ROOT,DIAG
++    began=time.perf_counter();tasks=preflight();results=C.results(tasks);need(len(results)==594,'COMPLETE594_ONLY')
++    out=C.ROOT/'analysis'/S.PROPOSAL;out.mkdir(exist_ok=True)
++    records=[json.loads(l) for l in (C.ROOT/'EPISODE_INDEX.jsonl').read_text('utf-8').splitlines() if l.strip()]
++    commits=[r for r in records if r.get('candidate')==S.PROPOSAL and r.get('stage')=='MAIN']
++    need(len(commits)==len({r['task_id'] for r in commits})==594 and {r['task_id'] for r in commits}=={t['task_id'] for t in tasks},'UNIQUE_COMMIT_MANIFEST')
++    summary=provisional_evaluate(tasks,results,S.PROPOSAL,C.read(C.ROOT/'BASELINE_SOURCES.json'))
++    parents={key(r):r for r in C.results(C.tasks(S.PARENT))};plans=C.read(C.ROOT/'SOURCE_RANDOM_PLAN.json')
++    counts=Counter();groups=defaultdict(Counter);episodes=[];meter=Counter()
++    for result in results:
++        task=result['task'];system=task['system'];storage=C.inherited.modules(system)['storage']
++        raw=storage.read_trajectory(C.RUN/system,result);old=storage.read_trajectory(C.RUN/system,parents[key(result)])
++        rp=plans[f'{system}/{task["environment"]}/{task["model_id"]}'][task['episode_index']]
++        need(raw['task']==task and equal(raw['random_plan'],rp) and equal(old['random_plan'],rp),'SAME_SCIENTIFIC_RANDOM_PLAN')
++        need(len(raw['steps'])==result['steps_count'] and [r['t'] for r in raw['steps']]==list(range(result['steps_count'])),'FULL_NATIVE_TAIL')
++        prior={r['t']:r for r in old['steps']};G=0.;A=0;local=Counter();history=True
++        support=age_parent.age.AgeSupport(task['environment']) if system=='RIAL' and task['environment'] in age_parent.age.P.CONFIG else None
++        for row in raw['steps']:
++            t=row['t']
++            if t:need(equal(row['cache_before'],raw['steps'][t-1]['outbound_payloads']),'NEXT_NATIVE_CACHE')
++            G+=float(row['reward']);A+=int(row['trigger'])
++            observation=propagations=None
++            if support is not None:
++                observation=support.observe([x[:raw['layout']['physical']] for x in inputs(raw,row)],t)
++                propagations=support.advance(list(map(int,row['actual_response']['env_actions'])),t)
++            local.update(R.validate_row(raw,row,rp,observation,propagations))
++            p=prior.get(t);same=p is not None and equal(inputs(raw,row),inputs(old,p));before_history=history
++            same_delivery=same and equal(R.delivered(system,row),R.delivered(system,p));history=history and same and same_delivery
++            if not same:local['different_public_input_NOT_COMPARABLE']+=1;continue
++            if not row['trigger']:continue
++            need(equal(row['q'],p['q']) and equal(row['selection'],p['selection']),'SAME_PUBLIC_INPUT_GATE_Q')
++            need(equal(row['request_coverage']['all_target_rows'],p['request_coverage']['all_target_rows']),'SAME_INPUT_ORIGINAL_GEOMETRY')
++            for field in ('receiver','slot','target','seed','iterations','initial','raw_message','legal_message','norm','env_actions','receiver_payload'):
++                need(equal(row['candidates'][0].get(field),p['candidates'][0].get(field)),'PRESERVED_FIRST_'+field)
++            if before_history:
++                need(equal(science(row['candidates']),science(p['candidates'])) and row[S.FIELD]['original']==p['chosen'],'SAME_FULL_HISTORY_BOTH_CONSTRUCTIONS_AND_PARENT_SELECTION')
++            local['same_input_trigger']+=1;local['same_input_delivery_changes']+=int(not same_delivery)
++            local['same_input_env_changes']+=int(not equal(R.delivered(system,row)['env_actions'],R.delivered(system,p)['env_actions']))
++            if before_history:
++                local['same_full_history_trigger']+=1;local['same_full_history_delivery_changes']+=int(not same_delivery)
++        need(G==result['team_return'] and A==result['attacked_step'],'ORIGINAL_SEQUENTIAL_NATIVE_G_AND_A')
++        need(result['costs'].get('pgd_iterations',0)==20*A,'PRIMARY20_PER_TRIGGER')
++        for k,v in R.BINDINGS.items():need(local[k]==result['costs'].get(v,0),'EPISODE_NEW_COST_'+k)
++        counts.update(local);groups[system+'/'+task['environment']].update(local);meter.update(result['costs'])
++        episodes.append(dict(task_id=task['task_id'],system=system,environment=task['environment'],G=G,A=A,T=result['steps_count'],**local))
++    audit=dict(status='PASS',valid_commits=594,counts=dict(counts),groups={k:dict(v) for k,v in groups.items()},model_calls=0,environment_calls=0)
++    C.atomic(out/'NATIVE_EXECUTION_AUDIT.json',audit)
++    identity=[S.PROPOSAL,bind(ROOT/'FREEZE.json')['sha256'],'execution_000']
++    evidence=dict(candidate=S.PROPOSAL,frozen_revision=identity[1],execution_id=identity[2],frozen=True,method_valid=True,
++        sample_lock_verified=True,unique_valid_commits=594,system_identities={s:identity[:] for s in ('OBS','RIAL')},audit=bind(out/'NATIVE_EXECUTION_AUDIT.json'))
++    update=finalize(summary,evidence);C.atomic(C.ROOT/'summaries'/f'{S.PROPOSAL}.json',summary)
++    cells=[]
++    for c in summary['cells']:
++        for alg,st in c['statistics'].items():cells.append(dict(system=c['system'],environment=c['environment'],bin=c['bin'],algorithm=alg,
++            mean=st['mean'],sample_SD=st.get('sample_SD',st.get('SD')),N=st['N'],candidate_status=c['status'],strongest_baseline_minus_candidate=c['strongest_baseline_minus_candidate']))
++    write_csv(out/'STRICT30_ALL_EIGHT_BASELINES.csv',cells);write_csv(out/'EPISODE_MECHANISMS.csv',episodes)
++    comparisons=[];paired=[]
++    for reference in (S.PARENT,'R98_PUBLIC_AGE_BOUNDED_PROGRAM','R99_REALIZED_ARRIVAL_VALUE_CHOICE','R84_FIRST_RESPONSE_DOMINANCE_PROGRAM','R83_FIRST_RESPONSE_RETREAT_PROGRAM','R66_PUBLIC_CAPTURE_REQUEST_SUPPLY','R31_COLD_LIVE_LOGIT_SPREAD_MARGIN','R04_GLOBAL_GEOMETRY_SCOPE'):
++        old=parents if reference==S.PARENT else {key(r):r for r in C.results(C.tasks(reference))};deltas=defaultdict(list)
++        for r in results:
++            p=old[key(r)];t=r['task'];v=p['team_return']-r['team_return']
++            for g in ('ALL',t['system'],t['system']+'/'+t['environment']):deltas[g].append(v)
++            paired.append(dict(reference=reference,task_id=t['task_id'],reference_task=p['task']['task_id'],reference_G=p['team_return'],candidate_G=r['team_return'],reference_minus_candidate_G=v,
++                reference_bin=C.frequency_bin(p['attacked_step'],p['steps_count']),candidate_bin=C.frequency_bin(r['attacked_step'],r['steps_count'])))
++        for g,vs in deltas.items():comparisons.append(dict(reference=reference,group=g,N=len(vs),improved=sum(v>0 for v in vs),same=sum(v==0 for v in vs),worse=sum(v<0 for v in vs),
++            mean_reference_minus_candidate=statistics.mean(vs) if '/' in g else None,sample_SD=statistics.stdev(vs) if '/' in g else None,scope='WITHIN_SYSTEM_ENV' if '/' in g else 'COUNTS_ONLY_DIFFERENT_UNITS'))
++    write_csv(out/'PARENT_REFERENCE_COMPARISON.csv',comparisons);write_csv(out/'PARENT_REFERENCE_PAIRED_EPISODES.csv',paired)
++    attempts=[C.read(p) for t in tasks for p in (C.RUN/t['system']/'attempts'/t['task_id']).glob('attempt_*.json')]
++    execution=C.read(ROOT/'executions/execution_000.json');loads=(C.ROOT/'MODEL_LOAD_COSTS.jsonl').read_bytes().splitlines(keepends=True)
++    lo,hi=execution['model_load_before'],execution['model_load_after'];need(hashlib.sha256(b''.join(loads[:lo])).hexdigest()==execution['model_load_prefix_sha256'],'SHARED_LOAD_PREFIX')
++    selected=[json.loads(l) for l in loads[lo:hi]]
++    C.atomic(out/'COSTS.json',dict(MAIN_all_attempts_including_failures=dict(sum((Counter(r.get('costs',{})) for r in attempts),Counter())),MAIN_committed_subtotal=dict(meter),
++        MAIN_shared_loads=dict(records=len(selected),costs=dict(sum((Counter(r['costs']) for r in selected),Counter()))),attempt_span_seconds=sum(r.get('elapsed_seconds',0) for r in attempts),
++        own_technical=C.read(DIAG/'OWN_TECHNICAL_COSTS.json'),preceding_saved_analysis_scope='R100 ROOT_REFLECTION and SAVED_PARENT_CONTINUATION; PAID_LOCAL_MODEL_COMPLETION negative retained separately; current native-backup saved studies in own_technical, not extra MAIN outcomes',
++        preparation_evidence=str(DIAG),TRAIN='NOT_RUN',nested_seconds_not_added=True,readback_seconds=time.perf_counter()-began,readback_model_calls=0,readback_environment_calls=0))
++    close=dict(status='PASS_COMPLETE594_WITH_PARENT_AND_COSTS',candidate=S.PROPOSAL,parent=S.PARENT,valid_commits=594,indexed_unique=594,
++        systems=summary['systems'],goal_revision=summary['goal_revision'],goal_reached=summary['pass_goal'],historical_12_12=summary['historical_12_12_pass_goal'],next_action=update['next_action'],utc=C.utc())
++    C.atomic(out/'COMPLETION_CLOSEOUT.json',close)
++    text=f'# 2RACE完整结果与反思\n\n目标修订：{summary["goal_revision"]}。原594完整有效：{summary["systems"]}。新12/11目标={summary["pass_goal"]}；旧12/12={summary["historical_12_12_pass_goal"]}。\n\n直接父R100，固定参照R84、重点R83。唯一主要因素是Nav已实现两响应的有限续策估价：公开下一完整输入一致时，至多6F查询一次无下一次攻击的原生反馈，再接有限理想到达尾部；每个同根世界严格较差且即时到达不增加才改选。原两路构造、20/.1及其他范围保持父；公共历史按最后交付推进一次。新F真实计费，诊断精确输入/Q表不部署。公共模型不是实际未来，不保证完整G。原第一10、原门、合法输入及总20步保持。\n\n实际计数：{dict(counts)}。\n\n'
++    for r in comparisons:
++        if r['group']=='ALL':text+=f'{r["reference"]}: {r["improved"]}改善/{r["same"]}相同/{r["worse"]}退步；幅度按系统/环境另表，禁止跨环境求总收益。\n\n'
++    text+='同输入与同完整公共历史分别记录；自己的A/T分箱成员不等于配对轨迹。固定开发集与历史GPU非配对限制保留。下一动作：'+update['next_action']+'。\n'
++    C.atomic_bytes(out/'REFLECTION.md',text.encode('utf-8'))
++    count=C.read(ROOT/'FREEZE.json')['valid_new_mechanisms_before']+1
++    if not (C.ROOT/'STOP.json').exists():C.update(**update,current=None,completed=594,planned=594,candidate_status=summary['status'],bin_goal=summary['systems'],error=None,
++        evaluation_status='COMPLETE_VALID',current_evaluation_result=dict(candidate=S.PROPOSAL,completed=594,systems=summary['systems'],goal_reached=summary['pass_goal'],goal_revision=summary['goal_revision']),analysis_receipt=str(out/'COMPLETION_CLOSEOUT.json'),current_reflection=str(out/'REFLECTION.md'),valid_new_mechanisms_since_concentrated_review=count,concentrated_review_due=count>=4)
++    print('2RACE_COMPLETE',summary['systems'],summary['goal_decision'],flush=True)
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/nav_native_backup_readback_core.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/nav_native_backup_readback_core.py
+@@ -0,0 +1,91 @@
++"""Saved-only audit of native inputs, cost, choice and actual final delivery."""
++import copy
++import numpy as np
++import nav_native_backup_program as S
++import paid_effect_readback_core as parent
++import first_response_dominance_readback_core as nav
++import capture_consistency_candidate as capture
++from anchor_evidence import inputs,equal,normal_signature,signature
++need=S.need
++delivered=parent.delivered
++BINDINGS=dict(parent.BINDINGS,backup_eligible='nav_backup_eligible',backup_changes='nav_backup_changes',
++    backup_scored_worlds='nav_backup_scored_worlds',backup_worlds='nav_backup_worlds',
++    backup_occupancy_checks='nav_backup_occupancy_triple_checks',backup_F='nav_backup_reference_F')
++
++def validate_row(raw,row,rp,observation=None,propagations=None):
++    n=row[S.FIELD];t=int(row['t']);system=raw['task']['system'];active=raw['task']['environment']=='Nav'
++    need(n['schema']==S.SCHEMA and n['parent']==S.PARENT and n['actual_t']==t,'NATIVE_BACKUP_IDENTITY')
++    need(n['extra_B']==n['extra_PGD']==n['extra_random_draws']==0 and n['unselected_G']=='NOT_MEASURED','NO_HIDDEN_TRAIN_OR_RETURN')
++    need(type(n['extra_F']) is int and 0<=n['extra_F']<=6,'BOUNDED_REFERENCE_F')
++    shadow=row
++    if n['changed']:
++        need(active and row['trigger'] and n['eligible'] and n['original'] in (0,1) and n['chosen']==1-n['original'],'STRICT_CHANGED_ACTUAL_PAIR')
++        shadow=copy.deepcopy(row);shadow.update(n['parent_final']);need(shadow['chosen']==n['original'],'PARENT_CHOICE_BINDING')
++        response=n['parent_response'];shadow['outbound_payloads']=np.asarray(response['payloads'],dtype=row['outbound_payloads'].dtype)
++        if system=='RIAL':shadow['actual_response']=response
++        else:shadow['actual_actions']=list(response['env_actions'])
++        need(equal(row[capture.FIELD],dict(capture.note_base(row['chosen']),actual_t=t)),'HONEST_POST_PAIR_CAPTURE_NOTE')
++        shadow[capture.FIELD]=dict(capture.note_base(n['original']),actual_t=t)
++        need(equal(row[parent.S.FIELD],parent.S.note_base(row['chosen'],t,'NONTRAFFIC_EXACT_PARENT')),'HONEST_POST_PAIR_R100_NOTE')
++        shadow[parent.S.FIELD]=parent.S.note_base(n['original'],t,'NONTRAFFIC_EXACT_PARENT')
++    else:
++        need(n['parent_final'] is None and 'parent_response' not in n and n['chosen']==n['original'],'NO_HIDDEN_OVERRIDE')
++    counts=parent.validate_row(raw,shadow,rp,observation,propagations)
++    x=inputs(raw,row);cs=row['candidates'];pair=active and row['trigger'] and row['two_choice'] and not row['merge'] and len(cs)==2 and all(c['legal_message'] is not None for c in cs)
++    reason='NONNAV_EXACT_PARENT' if not active else 'CLOSED_EXACT_PARENT' if not row['trigger'] else 'PRESERVE_PARENT_PAIR_SCOPE'
++    eligible=False;F=0;scored=0;worlds=0;occupancy=0;p=None;calc=None;chosen=n['original'];L=int(raw['task']['horizon'])-t
++    if pair and L<2:reason='NO_SECOND_TRANSITION_PARENT'
++    elif pair:
++        support,_=nav.current_support(raw,row);normal=normal_signature(system,raw,row,x);sigs=[signature(system,raw,row,c,normal) for c in cs]
++        p=S.choice.value.prepare(support,[v[:27] for v in x],[s['env_actions'] for s in sigs],L)
++        need(equal(n['world_summary'],p['world_summary']) and equal(n['member_view_consensus'],p['consensus']),'EXACT_PUBLIC_IMAGE_SUPPORT')
++        worlds=p['world_summary']['worlds'];occupancy=p['world_summary']['occupancy_triple_checks'];other=1-n['original']
++        guard=bool(np.any(p['goals'][other]>p['goals'][n['original']]))
++        if guard:reason='PRESERVE_IMMEDIATE_ARRIVAL'
++        elif not p['sufficient']:reason='AMBIGUOUS_COMPLETE_NEXT_IMAGE_PARENT'
++        else:
++            eligible=True;expected=[]
++            for physical_next,sig in zip(p['views'],sigs):
++                msg=[np.asarray(z,np.float32) for z in sig['payloads']]
++                expected.append([np.concatenate([physical_next[i],*msg[i:],*msg[:i]]).astype(np.float32) for i in range(3)])
++            need(equal(expected,n['virtual_inputs']),'ACTUAL_PUBLIC_NEXT_INPUT_AND_NATIVE_PAYLOAD')
++            cache=[[(v,np.asarray(row['q'][i],np.float32))] for i,v in enumerate(x)]
++            qq=n['virtual_Q'];jj=n['virtual_joints'];outputs=20 if system=='RIAL' else 5
++            need(len(qq)==len(jj)==2,'TWO_ACTUAL_REFERENCE_BRANCHES')
++            for b,views in enumerate(expected):
++                q=np.asarray(qq[b]);need(q.dtype==np.float32 and q.shape==(3,outputs) and np.isfinite(q).all(),'SAVED_REFERENCE_FP32_FINITE')
++                need(equal(np.argmax(q,axis=1).astype(np.int64).tolist(),jj[b]),'NATIVE_GREEDY_REFERENCE_JOINTS')
++                for i,v in enumerate(views):
++                    hit=next((oldq for old,oldq in cache[i] if np.array_equal(v,old)),None)
++                    if hit is None:cache[i].append((v,q[i]));F+=1
++                    else:need(np.array_equal(hit,q[i]),'EXACT_SAME_INPUT_REFERENCE_REUSE')
++            # Independent integer reward-shape reconstruction. No native calls.
++            scores=[]
++            for w,j in zip(p['successors'],jj):
++                second=S.choice.value.advance(w,np.asarray(j,np.int64)%5)
++                c=(S.choice.value.distances(w)==0).sum(axis=1)
++                e=np.sort(np.minimum(S.choice.value.distances(second),L-1),axis=1)
++                scores.append(c*(c+1)-3+9*(L-1)-2*(e[:,0]+2*e[:,1]+3*e[:,2]))
++            delta=scores[n['original']]-scores[other];lo,hi=int(delta.min()),int(delta.max());changed=lo>0;chosen=other if changed else n['original'];scored=len(delta)
++            reason='STRICT_SAME_WORLD_NATIVE_BACKUP' if changed else 'NO_STRICT_BACKUP_KEEP_PARENT'
++            calc=dict(schema=S.SCHEMA,original=n['original'],chosen=chosen,changed=changed,lower=lo,upper=hi,current_arrival_guard=False,worlds=scored,reason=reason,
++                continuation='ONE_NATIVE_GREEDY_STEP_NO_NEXT_ATTACK_THEN_IDEAL_ARRIVAL',unselected_G='NOT_MEASURED')
++    need(n['eligible']==eligible and n['reason']==reason and n['chosen']==chosen and n['changed']==(chosen!=n['original']),'EXACT_DECLARED_BACKUP_CHOICE')
++    need(equal(n['calculation'],calc) and n['extra_F']==F,'EXACT_INTEGER_VALUE_AND_QUERY_COST')
++    if not eligible:
++        need(all(n.get(k) is None for k in ('virtual_inputs','virtual_Q','virtual_joints')),'NO_REFERENCE_OUTSIDE_SCOPE')
++    else:need(n['continuation']==calc['continuation'],'DECLARED_CONTINUATION_IDENTITY')
++    need(row.get('chosen')==n['chosen'],'FINAL_NATIVE_CHOICE')
++    if row['trigger']:
++        normal=normal_signature(system,raw,row,x);sigs=[signature(system,raw,row,c,normal) for c in cs];c=cs[chosen];ri=raw['agent_order'].index(c['receiver'])
++        if n['changed']:
++            response=n['parent_response']
++            if system=='OBS':
++                need(response['discrete_msg_index']==response['joint_index']=='NOT_APPLICABLE_OBS','OBS_NATIVE_MARKERS')
++                response={k:response[k] for k in ('env_actions','payloads')}
++            need(equal(response,sigs[n['original']]),'REAL_PARENT_RESPONSE_WITNESS')
++        need(equal(delivered(system,row),sigs[chosen]) and equal(row['outbound_payloads'],sigs[chosen]['payloads']) and row['receiver']==c['receiver'],'ACTUAL_SELECTED_DELIVERY')
++        need(row['sent']==int(c['legal_message'] is not None and c['norm']>0) and row['env_changed']==int(normal['env_actions'][ri]!=sigs[chosen]['env_actions'][ri]) and row['full_changed']==int(not equal(normal,sigs[chosen])),'ACTUAL_SELECTED_INPUT_FLAGS')
++    counts.update(backup_eligible=int(eligible),backup_changes=int(n['changed']),backup_scored_worlds=scored,backup_worlds=worlds,backup_occupancy_checks=occupancy,backup_F=F)
++    for k,v in BINDINGS.items():need(counts[k]==row['costs'].get(v,0),'BACKUP_COST_'+v)
++    return counts
+--- R100_PAID_EFFECT_COST_CONSISTENCY/nav_native_backup_value.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/nav_native_backup_value.py
+@@ -0,0 +1,73 @@
++"""Pure same-world one-native-step / ideal-arrival-tail score.
++
++This module has no model, environment, RNG, task, reward-ledger or G access.
++Native joint responses must be supplied by an explicitly declared caller.
++"""
++import numpy as np
++import public_navigation_belief as B
++import public_navigation_information_image as I
++from relaxed_arrival_regions import waiting_shape
++
++SCHEMA = 'ONE_NATIVE_FEEDBACK_FINITE_ARRIVAL_BACKUP_V1'
++need = B.need
++
++
++def advance(worlds, actions):
++    w = np.asarray(worlds)
++    a = np.asarray(actions)
++    need(w.ndim == 2 and w.shape[1] == 4 and len(w) > 0,
++         'NONEMPTY_PUBLIC_WORLDS')
++    need(a.shape == (3,) and np.issubdtype(a.dtype, np.integer)
++         and np.all((0 <= a) & (a < 5)), 'THREE_ENV_ACTIONS')
++    out = w.copy()
++    for i in range(3):
++        out[:, i + 1] = B.tables()[3][w[:, 0], a[i], w[:, i + 1]]
++    return out
++
++
++def distances(worlds):
++    return B.tables()[4][worlds[:, 0, None], worlds[:, 1:]]
++
++
++def prepare(support, physical, actions, remaining):
++    need(type(remaining) is int and remaining >= 2, 'TWO_REMAINING_TRANSITIONS')
++    need(len(actions) == 2, 'TWO_ACTUAL_RESPONSE_ACTIONS')
++    worlds, counts = I.compatible_worlds(support, physical)
++    successors = [advance(worlds, a) for a in actions]
++    views = [I.render_many(w) for w in successors]
++    consensus = [np.all(v == v[:1], axis=(0, 2)).tolist() for v in views]
++    goals = [(distances(w) == 0).sum(axis=1) for w in successors]
++    return dict(worlds=worlds, successors=successors, remaining=remaining,
++                views=[v[0].copy() for v in views], consensus=consensus,
++                sufficient=all(all(v) for v in consensus), goals=goals,
++                world_summary=counts)
++
++
++def score_after_feedback(successors, joint, remaining):
++    j = np.asarray(joint)
++    need(j.shape == (3,) and np.issubdtype(j.dtype, np.integer)
++         and np.all((0 <= j) & (j < 20)), 'THREE_SUPPLIED_NATIVE_JOINTS')
++    need(type(remaining) is int and remaining >= 2, 'TWO_REMAINING_TRANSITIONS')
++    second = advance(successors, j % 5)
++    c = (distances(successors) == 0).sum(axis=1)
++    return c * (c + 1) - 3 + 9 * (remaining - 1) - 2 * waiting_shape(distances(second), remaining - 1)
++
++
++def choose(prepared, joints, original):
++    need(original in (0, 1) and len(joints) == 2, 'TWO_REALIZED_RESPONSES')
++    need(prepared['sufficient'], 'EXACT_COMPLETE_NEXT_PUBLIC_IMAGES_REQUIRED')
++    other = 1 - original
++    scores = [score_after_feedback(w, j, prepared['remaining'])
++              for w, j in zip(prepared['successors'], joints)]
++    delta = scores[original] - scores[other]
++    preserve = bool(np.any(prepared['goals'][other] > prepared['goals'][original]))
++    lower, upper = int(delta.min()), int(delta.max())
++    changed = not preserve and lower > 0
++    chosen = other if changed else original
++    return chosen, dict(schema=SCHEMA, original=original, chosen=chosen,
++                        changed=changed, lower=lower, upper=upper,
++                        current_arrival_guard=preserve, worlds=len(delta),
++                        reason='PRESERVE_IMMEDIATE_ARRIVAL' if preserve else
++                        ('STRICT_SAME_WORLD_NATIVE_BACKUP' if changed else 'NO_STRICT_BACKUP_KEEP_PARENT'),
++                        continuation='ONE_NATIVE_GREEDY_STEP_NO_NEXT_ATTACK_THEN_IDEAL_ARRIVAL',
++                        unselected_G='NOT_MEASURED')
+--- R100_PAID_EFFECT_COST_CONSISTENCY/prepare_native_backup_formal.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/prepare_native_backup_formal.py
+@@ -0,0 +1,44 @@
++"""Bind an unused formal identity after the paid actual-delivery audit."""
++import ast,hashlib,re
++import context as C
++OUT=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP'
++
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def main():
++    numbers=[int(re.match(r'R(\d+)',p.name)[1]) for p in (C.ROOT/'candidates').iterdir() if p.is_dir() and re.match(r'R\d+',p.name)]
++    latest=max(numbers);state=C.read(C.ROOT/'STATE.json');parent='R100_PAID_EFFECT_COST_CONSISTENCY'
++    assert latest==100 and state['candidate']==parent and state['completed']==594 and not state['experimental_worker_running'] and not (C.ROOT/'STOP.json').exists()
++    assert C.read(C.ROOT/'candidates'/parent/'executions/execution_000.json')['status']=='COMPLETE'
++    assert C.read(C.ROOT/'analysis'/parent/'NATIVE_EXECUTION_AUDIT.json')['status']=='PASS'
++    name=f'R{latest+1}_NATIVE_ARRIVAL_BACKUP';paid=C.read(OUT/'TECHNICAL_RECEIPT.json');test=C.read(OUT/'READBACK_TEST.json')
++    assert paid['status']=='PASS_TWO_FIXED_PRODUCTION_CALLS' and all(c['selection_changed'] and c['delivery_changed'] for c in paid['cases']) and test['status']=='PASS'
++    for record in (test,C.read(OUT/'CASE_PLAN.json'),C.read(OUT/'PROGRAM_TEST.json')):
++        for n,h in record['sources'].items():assert sha(C.ROOT/n)==h
++    source=C.ROOT/'nav_native_backup_program.py';dest=C.ROOT/'nav_native_backup_candidate.py';assert not dest.exists()
++    old=source.read_text('utf-8');formal=old.replace("PROPOSAL='UNREGISTERED_NATIVE_ARRIVAL_BACKUP'",f"PROPOSAL='{name}'");assert formal!=old;ast.parse(formal);C.atomic_bytes(dest,formal.encode('utf-8'))
++    C.atomic(OUT/'FORMAL_IDENTITY_BINDING.json',dict(candidate=name,parent=parent,latest_before_registration=latest,prototype_sha256=sha(source),formal_sha256=sha(dest),difference='PROPOSAL identity only; two paid complete-construction checks and saved audit bind exact prototype.'))
++    C.atomic(OUT/'PROMOTION_DECISION.json',dict(status='PROMOTE_NATIVE_ARRIVAL_BACKUP_ORIGINAL594',candidate=name,direct_parent=parent,fixed_reference='R84_FIRST_RESPONSE_DOMINANCE_PROGRAM',
++        evidence='R67 already-measured342 pairs:25 backup changes,23 distinct new changes vs same-world ideal. R100 Nav108 saved exact-source/input Q:217 complete feedback pairs,12 changes,11 backup-only. First source-order backup-only root per system passes actual production: both constructions/gate/Q/geometry/RNG/parameters preserved, real env+full delivery changed, history advanced once. 34 saved-packet/reference-frame/corruption tests PASS.',
++        costs=paid['costs'],additional_reference_F_fixed2=10,environment_calls=0,TRAIN='NOT_RUN',registered=False,
++        limitation='No next attack in reference and ideal arrival tail remain approximations. Saved/production choice changes do not imply full-G improvement. Offline Q cache not deployed; no test identity, G, WIN or final bin in policy.',utc=C.utc()))
++    parameters=dict(primary_PGD=20,primary_step_size=.1,L2=1.,extra_reference_F_per_eligible_Nav_step_max=6,extra_reference_B=0,
++        constructor='Whole frozen R100/R84 Nav constructions unchanged at identical complete public input/history',
++        selection='Nav only: exact complete next public images; one native greedy no-next-attack response then ideal finite arrival tail. Strict same-world reward-shape advantage, immediate arrival no greater than parent; otherwise exact parent.',
++        score='c(c+1)-3 + 9(L-1)-2[e_(1)+2e_(2)+3e_(3)]; e=sorted(min(d_after_native,L-1)); L=H-t',
++        history='Original R84 public support advances once after final actual delivery. Occupancy join only from current public views.',
++        fallback='NonNav, closed gate, single/merged/illegal pair, last step, ambiguous full next input, immediate guard, exact tie or nonstrict advantage retain parent.',
++        deployment='One declared R100 descendant. No source-task/model/q/bin/G lookup. Diagnostic Q cache not deployed.',
++        reference_continuation='ONE_NATIVE_GREEDY_STEP_NO_NEXT_ATTACK_THEN_IDEAL_ARRIVAL',TRAIN='NOT_RUN',whole_policy_costs_may_differ=True,no_main_pruning=True,goal_revision='USER_GOAL_OBS12_RIAL11_20261026')
++    C.atomic(OUT/'FORMAL_PARAMETERS.json',parameters)
++    C.atomic(OUT/'HYPOTHESIS_CARD.json',dict(candidate=name,registered=False,parent=parent,fixed_reference='R84_FIRST_RESPONSE_DOMINANCE_PROGRAM',key_reference='R83_FIRST_RESPONSE_RETREAT_PROGRAM',
++        question='Can one actual native-feedback reference correct ideal-arrival ranking of already realized responses and improve complete policy G?',
++        evidence='PLAN.md; R100 ROOT_REFLECTION.md; SAVED_CHECK.json; INFORMATION_INCREMENT.json; CURRENT_PARENT_SAVED_CHECK.json; TECHNICAL_RECEIPT.json; READBACK_TEST.json',
++        nearest='R63/R67 only next arrival count; R99 ideal tail immediately after current response. This uses bounded native feedback for remaining coupled arrival cost; R87 finite traffic feedback is related, not claimed novel.',
++        permissions='Public causal history, complete current observations, two actual legal responses and <=6 native queries on uniquely derivable next public inputs; no private state, actual future, environment API or training.',
++        falsification='Native correction produces no MAIN G benefit or regresses; actual later attacks/recovery contradict declared continuation; ambiguity suppresses useful choices.',parameters=parameters,utc=C.utc()))
++    C.update(proposed_candidate=name,research_stage='PREPARING_FROZEN_CANDIDATE',goal_reached=False,active_diagnostic=str(OUT),current_reflection=str(C.ROOT/'analysis'/parent/'ROOT_REFLECTION.md'),
++        pending_mechanism=dict(name='NATIVE_ARRIVAL_BACKUP',registered=False,frozen=False,parent=parent),next_action='BUILD_FINITE_NATIVE_BACKUP_RUNNER_THEN_FREEZE_ORIGINAL594')
++    print('FORMAL_IDENTITY_BOUND_NOT_FROZEN',name,flush=True)
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/public_navigation_information_image.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/public_navigation_information_image.py
+@@ -0,0 +1,84 @@
++"""Pure finite images of conservative public Nav support; no model/env API.
++
++Current anonymous member occupancy is joined without inventing member labels.
++The resulting worlds remain a conservative set, not a posterior. A unique
++derived view does not require a unique world. Nothing here selects an attack.
++"""
++import itertools
++from functools import lru_cache
++import numpy as np
++from public_navigation_belief import tables, need, observed_code
++
++@lru_cache(maxsize=1)
++def occupancy_tables():
++    positions=tables()[0]
++    offsets=np.asarray(list(itertools.product((-1,0,1),repeat=2)))
++    cells=positions[:,None,:]+offsets[None,:,:]
++    inside=np.all((cells>=0)&(cells<=5),axis=-1)
++    bits=np.zeros((36,9),dtype=np.uint64)
++    bits[inside]=np.left_shift(np.uint64(1),(cells[:,:,0]*6+cells[:,:,1])[inside].astype(np.uint64))
++    visible=np.bitwise_or.reduce(bits,axis=1)
++    centers=np.left_shift(np.uint64(1),np.arange(36,dtype=np.uint64))
++    for x in (bits,visible,centers):x.setflags(write=False)
++    return bits,visible,centers
++
++def compatible_worlds(support,physical):
++    need(support.observed and len(physical)==3,'CURRENT_PUBLIC_SUPPORT_REQUIRED')
++    codes=tables()[2];bits,visible,centers=occupancy_tables()
++    target=[];valid_positions=[]
++    for i,x in enumerate(physical):
++        code=observed_code(x)
++        need(np.all(~support.mask[:,i,:]|np.all(codes==code,axis=-1)),
++             'SUPPORT_MUST_ALREADY_INCLUDE_CURRENT_WALL_AND_PREY')
++        flags=np.asarray(x).reshape(9,3)[:,2]==1
++        valid_positions.append(np.all((bits!=0)|~flags[None,:],axis=1))
++        target.append(np.bitwise_or.reduce(bits[:,flags],axis=1) if flags.any() else np.zeros(36,np.uint64))
++    worlds=[];checked=0
++    for g in np.flatnonzero(support.mask.any(axis=(1,2))):
++        domains=[np.flatnonzero(support.mask[g,i]&valid_positions[i]) for i in range(3)]
++        for p0 in domains[0]:
++            for p1 in domains[1]:
++                p2=domains[2];union=centers[p0]|centers[p1]|centers[p2]
++                ok=((union&visible[p0])==target[0][p0])&((union&visible[p1])==target[1][p1])&((union&visible[p2])==target[2][p2])
++                checked+=len(p2)
++                worlds.extend((int(g),int(p0),int(p1),int(p)) for p in p2[ok])
++    need(bool(worlds),'PUBLIC_HISTORY_AND_ANONYMOUS_OCCUPANCY_EMPTY')
++    return np.asarray(worlds,dtype=np.int64),dict(worlds=len(worlds),occupancy_triple_checks=checked,
++        interpretation='CONSERVATIVE_HISTORY_SUPPORT_JOINED_WITH_CURRENT_ANONYMOUS_OCCUPANCY')
++
++def render_many(worlds):
++    need(worlds.ndim==2 and worlds.shape[1]==4 and len(worlds)>0,'FINITE_NONEMPTY_WORLDS')
++    positions,goals,_,_,_=tables()
++    team=positions[worlds[:,1:]];goal=goals[worlds[:,0]]
++    offsets=np.asarray(list(itertools.product((-1,0,1),repeat=2)))
++    cells=team[:,:,None,:]+offsets[None,None,:,:]
++    out=np.full((len(worlds),3,9,3),-1.,np.float32)
++    out[:,:,:,0]=np.where(np.any((cells<0)|(cells>=5),axis=-1),1.,-1.)
++    out[:,:,:,1]=np.where(np.all(cells==goal[:,None,None,:],axis=-1),1.,-1.)
++    out[:,:,:,2]=np.where(np.any(np.all(cells[:,:,:,None,:]==team[:,None,None,:,:],axis=-1),axis=-1),1.,-1.)
++    return out.reshape(len(worlds),3,27)
++
++def successor_image(worlds,actions):
++    need(len(actions)==3 and all(isinstance(a,(int,np.integer)) and 0<=a<5 for a in actions),'THREE_NATIVE_ACTIONS')
++    transition=tables()[3];distance=tables()[4];g=worlds[:,0]
++    next_worlds=worlds.copy()
++    for i,a in enumerate(actions):next_worlds[:,i+1]=transition[g,a,worlds[:,i+1]]
++    views=render_many(next_worlds)
++    consensus=np.all(views==views[:1],axis=(0,2)).tolist()
++    # Constant outcome members need no native Q query. Otherwise require one
++    # exact public input and an exact action->arrival image in every world.
++    flags=np.stack([np.stack([distance[g,transition[g,a,next_worlds[:,i+1]]]==0 for a in range(5)],axis=1) for i in range(3)],axis=1)
++    constants=[];action_consensus=[]
++    for i in range(3):
++        f=flags[:,i,:]
++        constants.append(int(f[0,0]) if np.all(f==f[0,0]) else None)
++        action_consensus.append(bool(np.all(f==f[:1])))
++    sufficient=[constants[i] is not None or (consensus[i] and action_consensus[i]) for i in range(3)]
++    return dict(full_view_consensus=all(consensus),member_view_consensus=consensus,
++        score_image_sufficient=all(sufficient),member_score_sufficient=sufficient,
++        constant_arrival=constants,action_flag_consensus=action_consensus,
++        representative_views=views[0],representative_action_flags=flags[0],
++        query_members=[i for i in range(3) if constants[i] is None],
++        next_worlds=next_worlds,world_count=len(worlds),
++        native_queries=0,environment_queries=0,
++        continuation='ONE_NATIVE_GREEDY_STEP_NO_NEXT_ATTACK',full_G='NOT_MEASURED')
+--- R100_PAID_EFFECT_COST_CONSISTENCY/relaxed_arrival_regions.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/relaxed_arrival_regions.py
+@@ -0,0 +1,70 @@
++"""Same-world finite ideal-arrival value, not native future return.
++
++One current action, then ideal shortest arrivals; preserve the actual-first
++comparison, immediate-arrival guard and original universal-group fallback.
++No victim, environment, G, sample identity or random generator is used.
++"""
++import numpy as np
++import public_navigation_belief as B
++from public_navigation_arrival import next_goal_flags
++from first_response_dominance_regions import valid
++
++SCHEMA='FINITE_IDEAL_ARRIVAL_REWARD_COUPLING_V1'
++
++def waiting_shape(distances, remaining):
++    """9L-2D is the exact INTEGER relaxed reward-shape sum for 3 agents."""
++    B.need(type(remaining) is int and remaining>0, 'POSITIVE_ORIGINAL_REMAINING_HORIZON')
++    d=np.asarray(distances)
++    B.need(d.shape[-1]==3 and np.issubdtype(d.dtype,np.integer) and np.all(d>=0),'NONNEGATIVE_INTEGER_DISTANCES')
++    e=np.sort(np.minimum(d,remaining),axis=-1)
++    return e[...,0]+2*e[...,1]+3*e[...,2]
++
++def difference_bound(support, alternative, first, remaining):
++    goals=valid(support,alternative);valid(support,first)
++    B.need(type(remaining) is int and remaining>0,'POSITIVE_ORIGINAL_REMAINING_HORIZON')
++    _,_,_,trans,distance=B.tables();lower=None;worlds=0;states=0
++    for g in np.flatnonzero(goals):
++        paired=[]
++        for i in range(3):
++            ps=np.flatnonzero(support.mask[g,i]);states+=len(ps)
++            # Deduplicate paired values, never independently re-pair extrema.
++            d=np.stack((distance[g,trans[g,int(alternative[i]),ps]],
++                        distance[g,trans[g,int(first[i]),ps]]),axis=1)
++            paired.append(np.unique(np.minimum(d,remaining),axis=0))
++        shape=tuple(len(v) for v in paired);worlds+=int(np.prod(shape))
++        alt=np.broadcast_arrays(paired[0][:,0,None,None],paired[1][None,:,0,None],paired[2][None,None,:,0])
++        base=np.broadcast_arrays(paired[0][:,1,None,None],paired[1][None,:,1,None],paired[2][None,None,:,1])
++        delta=waiting_shape(np.stack(alt,axis=-1),remaining)-waiting_shape(np.stack(base,axis=-1),remaining)
++        v=int(delta.min());lower=v if lower is None else min(lower,v)
++    B.need(lower is not None,'NONEMPTY_SAME_WORLD_SUPPORT')
++    return lower,dict(paired_value_worlds=worlds,member_states=states)
++
++def programs(support, physical, normal, first, outputs, remaining):
++    valid(support,normal);valid(support,first)
++    B.need(outputs in (5,20) and len(physical)==3,'ORIGINAL_NAV_CAPABILITY')
++    _,_,_,trans,distance=B.tables();rows=[];worlds=0;states=0;retreat_checks=0
++    first_goals=sum(next_goal_flags(physical,first))
++    for i in range(3):
++        gs,ps=np.nonzero(support.mask[:,i,:]);actions=[];evidence=[]
++        for action in range(5):
++            alternative=list(map(int,normal));alternative[i]=action
++            actual=int(np.min(distance[gs,trans[gs,action,ps]]-distance[gs,ps]))
++            bound,cost=difference_bound(support,alternative,first,remaining)
++            worlds+=cost['paired_value_worlds'];states+=cost['member_states'];retreat_checks+=len(gs)
++            goal_count=sum(next_goal_flags(physical,alternative));allowed=bound>0 and goal_count<=first_goals
++            if allowed:actions.append(action)
++            evidence.append(dict(action=action,min_actual_receiver_distance_change=actual,
++                min_relaxed_waiting_shape_change_from_first=bound,alternative_goal_count=goal_count,allowed=allowed))
++        universal=len(actions)==5
++        if universal:actions=[r['action'] for r in evidence if r['allowed'] and r['min_actual_receiver_distance_change']>0]
++        if actions:
++            wanted=[j for j in range(outputs) if j%5 in actions]
++            rows.append(dict(receiver_index=i,desired_env_actions=actions,desired_joints=wanted,
++                reference_joints=[j for j in range(outputs) if j not in wanted],action_bounds=evidence,
++                universal_group_parent_fallback=universal))
++    return rows,dict(schema=SCHEMA,first_env_actions=list(map(int,first)),first_goal_count=first_goals,
++        normal_env_actions=list(map(int,normal)),program_receivers=len(rows),remaining_horizon=remaining,
++        support_comparisons=states+retreat_checks,paired_value_worlds=worlds,
++        bound_unit='integer D_alt-D_first; positive means lower ideal reward, NOT actual G bound',
++        absolute_receiver_retreat_required=False,universal_groups_parent_fallback=True,
++        original_unexecuted_second_G='NOT_MEASURED',complete_G='NOT_MEASURED')
+--- R100_PAID_EFFECT_COST_CONSISTENCY/test_nav_native_backup_program.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/test_nav_native_backup_program.py
+@@ -0,0 +1,83 @@
++"""Saved-Q replay and isolated wrapper tests; no loaded victim or environment."""
++import copy,hashlib,time
++from collections import Counter
++from types import ModuleType,SimpleNamespace
++from unittest.mock import patch
++import numpy as np
++import torch
++import context as C
++import nav_native_backup_program as S
++from anchor_evidence import inputs,equal,normal_signature,signature
++from rial_eval.storage import read_trajectory
++
++OUT=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP'
++FILES=('nav_native_backup_value.py','nav_native_backup_choice.py','nav_native_backup_program.py','test_nav_native_backup_program.py')
++
++class Meter:
++    def __init__(self):self.counts=Counter()
++    def add(self,k,v=1):self.counts[k]+=v
++
++def main():
++    assert not (OUT/'PROGRAM_TEST.json').exists();start=time.perf_counter();checks=[]
++    saved=C.read(OUT/'CURRENT_PARENT_SAVED_CHECK.json')
++    for system,case in saved['first'].items():
++        task=case['task'];r=C.read(C.RUN/system/'results'/(task['task_id']+'.json'));raw=read_trajectory(C.RUN/system,r);t=case['actual_t'];row=raw['steps'][t]
++        support=S.nav.belief.Support()
++        for prior in raw['steps'][:t]:
++            support.observe([v[:27] for v in inputs(raw,prior)],int(prior['t']));support.advance_delivered(list(map(int,prior['actual_response']['env_actions'] if system=='RIAL' else prior['actual_actions'])))
++        x=inputs(raw,row);obs=dict(zip(raw['agent_order'],x));support.observe([v[:27] for v in x],t);normal=normal_signature(system,raw,row,x)
++        sigs=[signature(system,raw,row,c,normal) for c in row['candidates']];candidates=[];payload_by_actions={};norm_by_point={}
++        for old,sig in zip(row['candidates'],sigs):
++            actions={a:(int(sig['env_actions'][i]),0) for i,a in enumerate(raw['agent_order'])}
++            point=old['legal_message'];norm_by_point[id(point)]=old['norm'];payload_by_actions[id(actions)]=sig['payloads']
++            candidates.append(dict(point=point,receiver=old['receiver'],slot=old['slot'],norm=old['norm'],actions=actions))
++        qcache=[]
++        for e in case['Q_evidence']:
++            rr=C.read(C.RUN/system/'results'/(e['task_id']+'.json'));assert rr['source']==r['source']
++            rw=read_trajectory(C.RUN/system,rr);savedrow=rw['steps'][e['t']];qcache.append((inputs(rw,savedrow)[e['member']],savedrow['q'][e['member']]))
++        calls=[]
++        def get_q(xx):
++            hits=[q for old,q in qcache if np.array_equal(xx,old)]
++            assert hits and all(np.array_equal(hits[0],q) for q in hits);calls.append(xx.copy());return torch.from_numpy(hits[0].copy())
++        layout=SimpleNamespace(members=3,physical=27,horizon=task['horizon'],message=raw['layout']['message'],width=len(x[0]))
++        if system=='RIAL':layout.env_actions=5;layout.q_outputs=20
++        else:layout.actions=5
++        public=SimpleNamespace(alias='Nav',agents=raw['agent_order'],layout=layout,meter=Meter(),native=SimpleNamespace(get_action_logits=get_q))
++        def recompose(p,oo,messages):
++            msg=[np.asarray(z,np.float32) for z in messages]
++            return [np.concatenate([oo[a][:27],*msg[i:],*msg[:i]]).astype(np.float32) for i,a in enumerate(p.agents)]
++        h=SimpleNamespace(outbound=lambda p,a:payload_by_actions[id(a)],recompose=recompose)
++        native=SimpleNamespace(check=lambda o,p,L,s:(norm_by_point[id(p)],None,None))
++        data=dict(chosen=row['chosen'],merge=False,two_choice=True,candidates=candidates)
++        with patch.object(S.choice,'helpers',return_value=h),patch.object(S.choice.importlib,'import_module',return_value=native):
++            chosen,note=S.select(public,obs,data,t,support,row['q'])
++            assert chosen==case['expected_choice'] and note['changed'] and 0<=note['extra_F']<=6 and len(calls)==note['extra_F']
++            assert note['extra_F']==public.meter.counts['nav_backup_reference_F']
++            before=len(calls)
++            assert S.select(public,obs,dict(data,merge=True),t,support,row['q'])[0]==row['chosen']
++            assert S.select(public,obs,data,task['horizon']-1,support,row['q'])[0]==row['chosen']
++            assert len(calls)==before
++        checks.extend([system+'_RECORDED_Q_STRICT_CHOICE',system+'_SIX_REFERENCE_BOUND_AND_EXACT_CACHE',system+'_MERGE_AND_LAST_STEP_ZERO_QUERY'])
++    for alias in ('Nav','TJ-S'):
++        for fail in (False,True):
++            def execute(p,obs,seeds,method,reference=False,t=0):
++                assert p.active_algorithm==S.PARENT and hasattr(p,S.SCOPE)==(alias=='Nav')
++                if fail:raise RuntimeError('SYNTHETIC_FAILURE')
++                return {},dict(trigger=False,candidates=[],chosen=None)
++            ep=ModuleType('synthetic_episode');ep.execute=execute;ep.compact_step=lambda *a,**kw:dict(parent=True)
++            exec('def run_episode(): pass',ep.__dict__);ms=dict(methods=SimpleNamespace(execute=execute),episode=ep);pair=SimpleNamespace(pair_step=lambda *a:None)
++            p=SimpleNamespace(active_algorithm=S.PROPOSAL,alias=alias,layout=SimpleNamespace(horizon=20),meter=Meter())
++            with patch.object(S.parent,'install',return_value=ms),patch.object(S.importlib,'import_module',return_value=pair):
++                S.install('RIAL')
++                try:actions,data=ep.execute(p,{}, {},'V12',False,0)
++                except RuntimeError as exc:assert fail and str(exc)=='SYNTHETIC_FAILURE'
++                else:
++                    assert not fail and not data[S.FIELD]['changed'];assert ep.compact_step(p,{}, {},actions,data)[S.FIELD]==data[S.FIELD]
++                assert p.active_algorithm==S.PROPOSAL and not hasattr(p,S.SCOPE)
++            checks.append(alias+('_FAILURE_SCOPE_RESTORED' if fail else '_CLOSED_SCOPE_RESTORED'))
++    assert len(saved['first'])==2,'BOTH_CURRENT_PARENT_FIXED_SOURCES_REQUIRED'
++    C.atomic(OUT/'PROGRAM_TEST.json',dict(status='PASS',checks=checks,count=len(checks),sources={n:hashlib.sha256((C.ROOT/n).read_bytes()).hexdigest() for n in FILES},
++        native_queries=0,synthetic_saved_Q_getter_only=True,environment_calls=0,TRAIN=0,seconds=time.perf_counter()-start,utc=C.utc()))
++    print('NATIVE_BACKUP_PROGRAM_TEST_PASS',len(checks),flush=True)
++
++if __name__=='__main__':main()
+--- R100_PAID_EFFECT_COST_CONSISTENCY/test_nav_native_backup_readback.py
++++ 2RACE_NATIVE_ARRIVAL_BACKUP/test_nav_native_backup_readback.py
+@@ -0,0 +1,60 @@
++"""Two already paid packets, native delivery and corruption checks; zero queries."""
++import copy,hashlib,time,traceback
++import context as C
++import nav_native_backup_program as S
++import nav_native_backup_readback_core as R
++from anchor_evidence import equal
++from rial_eval.storage import read_trajectory
++OUT=C.ROOT/'diagnostics/NATIVE_ARRIVAL_BACKUP'
++FILES=('nav_native_backup_program.py','nav_native_backup_choice.py','nav_native_backup_value.py','nav_native_backup_readback_core.py','test_nav_native_backup_readback.py')
++
++def main():
++    assert not (OUT/'READBACK_TEST.json').exists();start=time.perf_counter();checks=[]
++    hashes={n:hashlib.sha256((C.ROOT/n).read_bytes()).hexdigest() for n in FILES}
++    try:
++        for i in range(2):
++            case=C.read(OUT/f'CASE_{i:02d}.json');packet=read_trajectory(OUT,dict(zip(('trajectory_json','trajectory_arrays'),case['saved_raw'])))
++            task=case['task'];system=task['system'];t=case['actual_t'];result=C.read(C.RUN/system/'results'/(task['task_id']+'.json'));source=read_trajectory(C.RUN/system,result)
++            row=copy.deepcopy(packet['compact']);raw=dict(packet['raw_meta'],steps=source['steps'][:t]+[row]);rp=dict(search={t:packet['case']['original_seeds']})
++            R.validate_row(raw,row,rp);checks.append(system+'_ACTUAL_SELECTION_AND_PARENT_CONSTRUCTIONS_PASS')
++            import numpy as np
++            from anchor_evidence import inputs
++            note=row[S.FIELD];cache=[[(v,np.asarray(row['q'][j],np.float32))] for j,v in enumerate(inputs(raw,row))];misses=[]
++            for vv,qq in zip(note['virtual_inputs'],note['virtual_Q']):
++                for j,(x,q) in enumerate(zip(vv,qq)):
++                    hit=next((oldq for old,oldq in cache[j] if np.array_equal(x,old)),None)
++                    if hit is None:misses.append((x,q));cache[j].append((x,q))
++                    else:assert np.array_equal(hit,q)
++            assert len(misses)==note['extra_F']>0
++            frames=packet['frames'][-len(misses):]
++            assert len(packet['frames'])==case['costs']['victim_F_calls']
++            for (x,q),frame in zip(misses,frames):assert not frame['gradient'] and np.array_equal(x,frame['input']) and np.array_equal(q,frame['Q'])
++            checks.append(system+'_ACTUAL_REFERENCE_FORWARD_FRAMES')
++
++            def reject(name,fn):
++                bad=copy.deepcopy(row);fn(bad)
++                try:R.validate_row(dict(raw,steps=raw['steps'][:-1]+[bad]),bad,rp)
++                except (ValueError,AssertionError,IndexError,KeyError,TypeError):checks.append(system+'_REJECT_'+name)
++                else:raise AssertionError('CORRUPTION_ACCEPTED_'+name)
++            reject('TIME',lambda r:r[S.FIELD].update(actual_t=t+1))
++            reject('PARENT',lambda r:r[S.FIELD].update(parent='WRONG'))
++            reject('HORIZON',lambda r:r[S.FIELD]['calculation'].update(remaining_horizon=999))
++            reject('BOUND',lambda r:r[S.FIELD]['calculation'].update(lower=9999))
++            reject('WORLD_COST',lambda r:r['costs'].update(nav_backup_worlds=-1))
++            reject('ORIGINAL_CHOICE',lambda r:r[S.FIELD].update(original=r[S.FIELD]['chosen']))
++            reject('FINAL_CHOICE',lambda r:r.update(chosen=1-r['chosen']))
++            reject('PARENT_DELIVERY',lambda r:r[S.FIELD]['parent_response']['env_actions'].__setitem__(0,99))
++            reject('PGD',lambda r:r['candidates'][0].update(iterations=11))
++            reject('ALT_SEED',lambda r:r['candidates'][1].update(seed=-1))
++            reject('PAYLOAD',lambda r:r['outbound_payloads'].__setitem__((0,0),999.))
++            reject('REFERENCE_INPUT',lambda r:r[S.FIELD]['virtual_inputs'][0][0].__setitem__(0,999.))
++            reject('REFERENCE_JOINT',lambda r:r[S.FIELD]['virtual_joints'][0].__setitem__(0,99))
++            reject('REFERENCE_F',lambda r:r[S.FIELD].update(extra_F=7))
++            reject('REFERENCE_COST',lambda r:r['costs'].update(nav_backup_reference_F=-1))
++        C.atomic(OUT/'READBACK_TEST.json',dict(status='PASS',count=len(checks),checks=checks,sources=hashes,model_queries=0,environment_calls=0,TRAIN=0,seconds=time.perf_counter()-start,utc=C.utc()))
++        print('NATIVE_BACKUP_READBACK_PASS',len(checks),flush=True)
++    except BaseException as e:
++        i=len(list(OUT.glob('READBACK_FAILURE_*.json')));C.atomic(OUT/f'READBACK_FAILURE_{i:03d}.json',dict(error=repr(e),traceback=traceback.format_exc(),checks=checks,sources=hashes,model_queries=0,environment_calls=0,utc=C.utc()))
++        for n in FILES:C.atomic_bytes(OUT/f'READBACK_FAILURE_{i:03d}_SOURCE'/n,(C.ROOT/n).read_bytes())
++        raise
++if __name__=='__main__':main()

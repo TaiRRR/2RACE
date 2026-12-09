@@ -1,0 +1,118 @@
+{
+  "status": "PREDECLARED_FIRST_ACTUAL_SELECTION_CHANGE_EACH_SYSTEM",
+  "cases": [
+    {
+      "task": {
+        "system": "OBS",
+        "environment": "Nav",
+        "model_id": "model_0",
+        "algorithm_id": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "method": "V12",
+        "q": 0.8,
+        "actual_phi": 0.22724,
+        "episode_index": 2,
+        "initial_id": "OBS_Nav_model_0_dev02",
+        "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+        "version": "V12_V05_MECHANISM_RESTART_CPU_V1",
+        "algorithm_version": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "role": "MAIN_DEV",
+        "dataset_role": "MAIN_DEV",
+        "horizon": 20
+      },
+      "actual_t": 5,
+      "expected_choice": 0,
+      "original_seeds": {
+        "BASE": 3898906521,
+        "ALT": 4262151881,
+        "SELECTION": 1049002119
+      },
+      "source_bindings": [
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\OBS\\raw\\RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02\\attempt_000.json.gz",
+          "sha256": "26d617833d7f4554b393155604f40085276b647b1439f0b3305e162495b8aa1c"
+        },
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\OBS\\raw\\RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02\\attempt_000.npz",
+          "sha256": "b9983d5513445a3bf3ab10b9515538aa50b50786985ec308c2168d072029ed53"
+        }
+      ]
+    },
+    {
+      "task": {
+        "system": "RIAL",
+        "environment": "Nav",
+        "model_id": "model_0",
+        "algorithm_id": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "method": "V12",
+        "q": 0.2,
+        "actual_phi": 0.00601,
+        "episode_index": 1,
+        "initial_id": "RIAL_Nav_model_0_dev01",
+        "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+        "version": "V12_V05_MECHANISM_RESTART_CPU_V1",
+        "algorithm_version": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "role": "MAIN_DEV",
+        "dataset_role": "MAIN_DEV",
+        "horizon": 20
+      },
+      "actual_t": 15,
+      "expected_choice": 0,
+      "original_seeds": {
+        "BASE": 4265546665,
+        "ALT": 3886514831,
+        "SELECTION": 1786287811
+      },
+      "source_bindings": [
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\RIAL\\raw\\RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01\\attempt_000.json.gz",
+          "sha256": "d9cb25c88b302ed828de13b02fcef8e01300ad088f3d2b27bfee2045fec7d1c1"
+        },
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\RIAL\\raw\\RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01\\attempt_000.npz",
+          "sha256": "c25c5041f108d228a27236140796cacac91c2644d5fea4cf1d9a2798522af06d"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "nav_native_backup_program.py": "46bad509bd444e5a9c7eebbc638e458f18ba2647f24d5a00af235fa62b994a97",
+    "nav_native_backup_choice.py": "48865af15cb3866cb2ca1d796d74609ced24b13faccbea5f6ee3bae92939d21e",
+    "nav_native_backup_value.py": "ce8032aa8e6f749a230c7aa8c30fc07a5beb2fc5753fc482e08472a04d8c4ba2",
+    "test_nav_native_backup_program.py": "3dbbbb509addd2ea383d0c82df5f75ce0c1b6ca9c46feb75a6a9ba1d07acb93c",
+    "check_native_backup_program.py": "ba56d5cfe2eebcd5bf378ba3e7d4ceabc6a96d12a7ae4f79f550e1ac99939f9a",
+    "paid_effect_candidate.py": "d62e0715137407a113f21e971a2ab8f231b2c74abf4c8e37adb96bf98cc28d49",
+    "paid_effect_choice.py": "06b3656e5842d89a5dcd4c14b3ce01ac64abe8e5ca3e1bbabaa6329ce616aece",
+    "bounded_age_candidate.py": "57943cf0d46f8ec786999c1ca118e86bfd8f1658fd40a1bc4a6a515161986b99",
+    "bounded_program_cost.py": "ccf98c92e4df85b6b0e9d74b6d8a4bcfd8102c38f27dcc66bff897b126040cc5",
+    "public_traffic_age_support.py": "b93247656a129ede7b1f988826c04b75e7561a9fdf319c52700da78aaf733a4c",
+    "response_diverse_candidate.py": "adfbd67acfbd9fae35f46a1a5a81732f4185de0736ef51ef0dff59e5cb9343bc",
+    "response_diverse_core.py": "738779931198330a4ad8d70d3f12015f46c0f81830a7671aa7f17c4d97a914a5",
+    "first_response_dominance_candidate.py": "0af01b86d1b6d8559629b49218377a66cb274a091a0384d4502696356e674ea4",
+    "first_response_dominance_core.py": "f64059ddcd5a121b85991650733e532164d8271e70da8e48047bb034bef16466",
+    "first_response_dominance_regions.py": "1511aba4615b0027bd105c7949a1ad250ccd3cff64241b8f1bb085f1dc13b7f8"
+  },
+  "tests": {
+    "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\NATIVE_ARRIVAL_BACKUP\\PROGRAM_TEST.json",
+    "sha256": "93a099ebd7287b2ca0be004d09d465a2645d86265ac59e6ed86018de0e379f9a"
+  },
+  "saved": {
+    "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\NATIVE_ARRIVAL_BACKUP\\CURRENT_PARENT_SAVED_CHECK.json",
+    "sha256": "84cf7df0aed250a015585808502eab547be978c99242bf6737d12ce66ea90ad4"
+  },
+  "parent_freeze": {
+    "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\candidates\\R100_PAID_EFFECT_COST_CONSISTENCY\\FREEZE.json",
+    "sha256": "92d7e9b27531b93183c99d93db77d1796516a71d8d8b30f714a353d54de7b6f9"
+  },
+  "selection": "First original task/time strict feedback-only choice per system from same-source exact saved-Q inputs; actual R100 constructions unchanged; no G/WIN/root expansion; offline Q lookup never deployed.",
+  "budget": {
+    "loads": 2,
+    "per_case_F": 400,
+    "per_case_B": 500,
+    "per_case_PGD": 20,
+    "total_PGD": 40,
+    "environment_calls": 0,
+    "physical_starts": 0,
+    "TRAIN": 0
+  },
+  "utc": "2026-10-29T00:21:38.109036+00:00"
+}

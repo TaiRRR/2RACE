@@ -1,0 +1,62 @@
+[
+  {
+    "candidate": "2RACE_NATIVE_ARRIVAL_BACKUP",
+    "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+    "freeze_sha256": "6b659de1cd7717aeb6db9df4f599b2d0a6874723d14d17bfc69817bebc95eba4"
+  },
+  {
+    "candidate": "R100_PAID_EFFECT_COST_CONSISTENCY",
+    "parent": "R98_PUBLIC_AGE_BOUNDED_PROGRAM",
+    "freeze_sha256": "92d7e9b27531b93183c99d93db77d1796516a71d8d8b30f714a353d54de7b6f9"
+  },
+  {
+    "candidate": "R98_PUBLIC_AGE_BOUNDED_PROGRAM",
+    "parent": "R94_PREDICTED_RESPONSE_DIVERSITY",
+    "freeze_sha256": "5e513ff2ae69ad6acfa6885ab916c7f13321372c62155333148f9ea994417447"
+  },
+  {
+    "candidate": "R94_PREDICTED_RESPONSE_DIVERSITY",
+    "parent": "R84_FIRST_RESPONSE_DOMINANCE_PROGRAM",
+    "freeze_sha256": "1f8be072153ae25a09d37a0044416b386d15d0bff37cbf91e2639740f3e572d4"
+  },
+  {
+    "candidate": "R84_FIRST_RESPONSE_DOMINANCE_PROGRAM",
+    "parent": "R83_FIRST_RESPONSE_RETREAT_PROGRAM",
+    "freeze_sha256": "09d1c9b6101d801292c3c9a9358e29e2f776ddabe7d1a45156afb15a19599a6f"
+  },
+  {
+    "candidate": "R83_FIRST_RESPONSE_RETREAT_PROGRAM",
+    "parent": "R66_PUBLIC_CAPTURE_REQUEST_SUPPLY",
+    "freeze_sha256": "90552e024eb369d5c5a68515499cde26ce93efae5c17d57fe19ddbe22911b916"
+  },
+  {
+    "candidate": "R66_PUBLIC_CAPTURE_REQUEST_SUPPLY",
+    "parent": "R65_PUBLIC_CAPTURE_CONSISTENCY",
+    "freeze_sha256": "dbb004da252526e3c30a05ab23f8da9036d36370e809b24fe125c786a3135576"
+  },
+  {
+    "candidate": "R65_PUBLIC_CAPTURE_CONSISTENCY",
+    "parent": "R31_COLD_LIVE_LOGIT_SPREAD_MARGIN",
+    "freeze_sha256": "848ce633588043852e48c6698b0a775d6ab7cef81f72f7b9a332a451014a65c1"
+  },
+  {
+    "candidate": "R31_COLD_LIVE_LOGIT_SPREAD_MARGIN",
+    "parent": "R29_COLD_GLOBAL_NEAREST_MARGIN",
+    "freeze_sha256": "3cf622b73e1a1ebf40079a210f9472b4e52e05add52dea0290011f43fcc0849b"
+  },
+  {
+    "candidate": "R29_COLD_GLOBAL_NEAREST_MARGIN",
+    "parent": "R28_COLD_NEAREST_TARGET_MARGIN",
+    "freeze_sha256": "ae9e6066069264be95e3e213165c8ff90fe19250c1827e800eddabfd4bb6818c"
+  },
+  {
+    "candidate": "R28_COLD_NEAREST_TARGET_MARGIN",
+    "parent": "R04_GLOBAL_GEOMETRY_SCOPE",
+    "freeze_sha256": "4ee14fc6ca7d44849d4e4a0d5e2d29d4730e40a0c657d76d682357023cb522a5"
+  },
+  {
+    "candidate": "R04_GLOBAL_GEOMETRY_SCOPE",
+    "parent": "V05_TARGET_MARGIN",
+    "freeze_sha256": "4f6d37ccdd15ee5a6fcb4de54ad38395432c607c676a51cd6fa3ac9858ceb97f"
+  }
+]

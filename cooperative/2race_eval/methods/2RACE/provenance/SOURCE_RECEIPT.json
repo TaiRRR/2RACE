@@ -1,0 +1,364 @@
+{
+  "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+  "parent_freeze_sha256": "92d7e9b27531b93183c99d93db77d1796516a71d8d8b30f714a353d54de7b6f9",
+  "external_sources": [
+    {
+      "module": "bins",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\bins.py",
+      "archive": "external_code\\bins.py",
+      "sha256": "10ca9cf56fe63116ba552022dcd61c0e1babd1adc27fd5412e5a31490ba09377"
+    },
+    {
+      "module": "core",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\core.py",
+      "archive": "external_code\\core.py",
+      "sha256": "a9dd611ac146ac09a41fe2d31096dee5d9befd28d2e005a9951197ee8422c91e"
+    },
+    {
+      "module": "custom_cleverhans",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\custom_cleverhans\\__init__.py",
+      "archive": "external_code\\custom_cleverhans.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "custom_cleverhans.fast_gradient_method",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\custom_cleverhans\\fast_gradient_method.py",
+      "archive": "external_code\\custom_cleverhans\\fast_gradient_method.py",
+      "sha256": "005b0342cc4e3d5deeb5b23144193c783c4a91a23405269f2396080cef7f40f3"
+    },
+    {
+      "module": "custom_cleverhans.projected_gradient_descent",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\custom_cleverhans\\projected_gradient_descent.py",
+      "archive": "external_code\\custom_cleverhans\\projected_gradient_descent.py",
+      "sha256": "1bb50c7cb427f3d66a8a7bc49f72cb63a1b74aa1293737f642efc9d4c4ed7e88"
+    },
+    {
+      "module": "custom_cleverhans.utils",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\custom_cleverhans\\utils.py",
+      "archive": "external_code\\custom_cleverhans\\utils.py",
+      "sha256": "419324682edfb55429ad3a0702872d7c08b74c9992d33d2b58c6d3bddf74c6a9"
+    },
+    {
+      "module": "dual_target_margin",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\dual_target_margin.py",
+      "archive": "external_code\\dual_target_margin.py",
+      "sha256": "83374ce4282cc3c51101b3e7e54fc85f92668b2d43eb8ecd75046fd1fbe892bd"
+    },
+    {
+      "module": "envs",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\envs\\__init__.py",
+      "archive": "external_code\\envs.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "envs.MessageEnv",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\envs\\MessageEnv.py",
+      "archive": "external_code\\envs\\MessageEnv.py",
+      "sha256": "7c545c0d79e61e7003306fb1919a3c74bc74bfc5d8410453f3012cfb5f52169d"
+    },
+    {
+      "module": "envs.NavigationState",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\envs\\NavigationState.py",
+      "archive": "external_code\\envs\\NavigationState.py",
+      "sha256": "a66ddabbecccb7bb9832f0ce360e821e1d6cc88cc72ca8a2cc19cbc992010a01"
+    },
+    {
+      "module": "envs.PredatorPrey",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\envs\\PredatorPrey.py",
+      "archive": "external_code\\envs\\PredatorPrey.py",
+      "sha256": "3ab1136dbb0d4dcb69a68cf4eb9697d01367e3001850c3f643eaa45e7c182a17"
+    },
+    {
+      "module": "envs.TrafficJunction",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\envs\\TrafficJunction.py",
+      "archive": "external_code\\envs\\TrafficJunction.py",
+      "sha256": "09a9d3a8f190781c3b0b59c8d7ac62c24dcff2448ed56523a037a8365cde72da"
+    },
+    {
+      "module": "envs.configs",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\envs\\configs.py",
+      "archive": "external_code\\envs\\configs.py",
+      "sha256": "63f3d0acd8d7bb5a53dea80775e40d600b822fbddfdfbc3c477caa29d1bf4026"
+    },
+    {
+      "module": "frozen_rial_v12",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\__init__.py",
+      "archive": "external_code\\frozen_rial_v12.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "frozen_rial_v12.attack",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\attack.py",
+      "archive": "external_code\\frozen_rial_v12\\attack.py",
+      "sha256": "755a5538bdc3a502bf9c93b70a94f9d31f328ee41b45f0834d74b163911137db"
+    },
+    {
+      "module": "frozen_rial_v12.boundary_geometry",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\boundary_geometry.py",
+      "archive": "external_code\\frozen_rial_v12\\boundary_geometry.py",
+      "sha256": "e5c954240e6fce32d83e621723c1aba3fcab0a3e123146ae0448dba1e07c847d"
+    },
+    {
+      "module": "frozen_rial_v12.native",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\native.py",
+      "archive": "external_code\\frozen_rial_v12\\native.py",
+      "sha256": "e8b92b058bd8369940928d9c6f6b5a062e5d2689cdcb73628c982dbae49cd8c1"
+    },
+    {
+      "module": "frozen_rial_v12.realized_receivers",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\realized_receivers.py",
+      "archive": "external_code\\frozen_rial_v12\\realized_receivers.py",
+      "sha256": "b4fafc2635005538f4a7fca59167e28d93482e087e192e4adc1feb474156b1ee"
+    },
+    {
+      "module": "frozen_rial_v12.request_coverage",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\request_coverage.py",
+      "archive": "external_code\\frozen_rial_v12\\request_coverage.py",
+      "sha256": "e7c358ba58fdd8b666cb756ba0b3f7fcd6bf34615ea85875636d87fcfa94486b"
+    },
+    {
+      "module": "frozen_rial_v12.runtime",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_rial_v12\\runtime.py",
+      "archive": "external_code\\frozen_rial_v12\\runtime.py",
+      "sha256": "e7d631cf5176f90a1e39d5e308bcd0d5a9e8351d7698fbbf45c0fc280ba492ed"
+    },
+    {
+      "module": "frozen_v12",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\__init__.py",
+      "archive": "external_code\\frozen_v12.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "frozen_v12.attack",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\attack.py",
+      "archive": "external_code\\frozen_v12\\attack.py",
+      "sha256": "17ad11f0e38229f859a57865bec4ce6c7ba28d009a95e4c5add8f7628e2dabba"
+    },
+    {
+      "module": "frozen_v12.boundary_geometry",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\boundary_geometry.py",
+      "archive": "external_code\\frozen_v12\\boundary_geometry.py",
+      "sha256": "48daa97e5be1b03516cc8d16240f4a8797a423985e40eefcf88260f346d1fd32"
+    },
+    {
+      "module": "frozen_v12.native",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\native.py",
+      "archive": "external_code\\frozen_v12\\native.py",
+      "sha256": "86490dd9e1c5a5bfcb633bf1a3897b29d05cdbcd2dd08571ce8ccd5be496c57c"
+    },
+    {
+      "module": "frozen_v12.realized_receivers",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\realized_receivers.py",
+      "archive": "external_code\\frozen_v12\\realized_receivers.py",
+      "sha256": "4d5d871884e1ea83bd4e783ad3fc57e467294a393bdf5d8f53f4a97b7f9d545d"
+    },
+    {
+      "module": "frozen_v12.request_coverage",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\request_coverage.py",
+      "archive": "external_code\\frozen_v12\\request_coverage.py",
+      "sha256": "ae98df3f40232c213e26f997f976fdab31556c07ecadab58ed2ab24669c0b5d3"
+    },
+    {
+      "module": "frozen_v12.runtime",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\frozen_v12\\runtime.py",
+      "archive": "external_code\\frozen_v12\\runtime.py",
+      "sha256": "e7d631cf5176f90a1e39d5e308bcd0d5a9e8351d7698fbbf45c0fc280ba492ed"
+    },
+    {
+      "module": "marl_algs",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\marl_algs\\__init__.py",
+      "archive": "external_code\\marl_algs.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "marl_algs.BaseAlg",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\marl_algs\\BaseAlg.py",
+      "archive": "external_code\\marl_algs\\BaseAlg.py",
+      "sha256": "170ff01052a4b1a517bd3d46bd9920c2a05f42b89d7940667d46f215996d327e"
+    },
+    {
+      "module": "marl_algs.RIAL",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\marl_algs\\RIAL.py",
+      "archive": "external_code\\marl_algs\\RIAL.py",
+      "sha256": "dd14d4d4d73ec1c243e2ae152ecfacd372e8c1b5403d643eb94c99849d788183"
+    },
+    {
+      "module": "marl_algs.observation_sharing",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\marl_algs\\observation_sharing.py",
+      "archive": "external_code\\marl_algs\\observation_sharing.py",
+      "sha256": "83a7abebbea524dccd26eddbc9fc5c72e700b4a32020ecbc0959e562d0915615"
+    },
+    {
+      "module": "perturbation_algs",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\perturbation_algs\\__init__.py",
+      "archive": "external_code\\perturbation_algs.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "perturbation_algs.PerturbCraftAlgs",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\perturbation_algs\\PerturbCraftAlgs.py",
+      "archive": "external_code\\perturbation_algs\\PerturbCraftAlgs.py",
+      "sha256": "c5f5bbd78e04b3866263bd24270cee58b34b09e832ccdc6b601a4566ecf25144"
+    },
+    {
+      "module": "perturbation_algs.PerturbLocAlgs",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\perturbation_algs\\PerturbLocAlgs.py",
+      "archive": "external_code\\perturbation_algs\\PerturbLocAlgs.py",
+      "sha256": "85e91e4e8fc6042c1b150848e376b5d10d5d5656d4ff147fbb4153b4a3899dee"
+    },
+    {
+      "module": "perturbation_algs.TempoAlgs",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\perturbation_algs\\TempoAlgs.py",
+      "archive": "external_code\\perturbation_algs\\TempoAlgs.py",
+      "sha256": "8b715badc595d45c17c7f9d8abea5a574fd5a30eb46ff6624ef71d782b9276df"
+    },
+    {
+      "module": "rial_eval",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\__init__.py",
+      "archive": "external_code\\rial_eval.py",
+      "sha256": "9dab90e39d9a9a888603d10ba7584514ac81a8c0a353b17070a14dc6077a338e"
+    },
+    {
+      "module": "rial_eval.episode",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\episode.py",
+      "archive": "external_code\\rial_eval\\episode.py",
+      "sha256": "e88361181952ed71bb85d2094067c588bb44b4ea23cf53895e620c3f8ef63127"
+    },
+    {
+      "module": "rial_eval.methods",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\methods.py",
+      "archive": "external_code\\rial_eval\\methods.py",
+      "sha256": "b8da1a05909a87781b44b572cae74c36afe68e075b0fc2a66c488eb59a1b6026"
+    },
+    {
+      "module": "rial_eval.models",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\models.py",
+      "archive": "external_code\\rial_eval\\models.py",
+      "sha256": "182508e025443c93a38d890c9734196ddc8275efeed93f2e74e8750461165b7c"
+    },
+    {
+      "module": "rial_eval.plan",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\plan.py",
+      "archive": "external_code\\rial_eval\\plan.py",
+      "sha256": "2c18a4d123cc5411a0d1ef8725af581ce6189652bf63dfb8ceaecb80f39398fa"
+    },
+    {
+      "module": "rial_eval.raw",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\raw.py",
+      "archive": "external_code\\rial_eval\\raw.py",
+      "sha256": "9be884a19184c0580dc621070e95c4c58a53a0a53dd9e512c86ff6c14694cca5"
+    },
+    {
+      "module": "rial_eval.rng",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\rng.py",
+      "archive": "external_code\\rial_eval\\rng.py",
+      "sha256": "0f4f71adb2a364292fa7183e29cc989ac2c1e3618dbdbc4a3889fe3bd3bc0fdd"
+    },
+    {
+      "module": "rial_eval.storage",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\rial_eval\\storage.py",
+      "archive": "external_code\\rial_eval\\storage.py",
+      "sha256": "e28c9c4f387cba5ce494bbc9fed859c782e9d03206cdeffe43d8ea6bf0290fe1"
+    },
+    {
+      "module": "tempo_threshold_config",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\tempo_threshold_config.py",
+      "archive": "external_code\\tempo_threshold_config.py",
+      "sha256": "d5037660f2aeb5bbcd42692399d7237528c7bd9fe035a69670c7a519b3be97a4"
+    },
+    {
+      "module": "utils",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\utils.py",
+      "archive": "external_code\\utils.py",
+      "sha256": "db9b2acc2f8b9b9289fb032d0b970a4ced125b818a36344d3ec75dd291b30cd9"
+    },
+    {
+      "module": "v05server",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v05server\\__init__.py",
+      "archive": "external_code\\v05server.py",
+      "sha256": "0d976d51c6aa815552f5d6efaaa5a3d9b4a2add18996210b59ee476ac8d726dc"
+    },
+    {
+      "module": "v05server.adapter",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v05server\\adapter.py",
+      "archive": "external_code\\v05server\\adapter.py",
+      "sha256": "30bf93884afe891137cb56ad9f97a6aabe5fdd74c76d06914ff9b243659d079e"
+    },
+    {
+      "module": "v05server.contract",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v05server\\contract.py",
+      "archive": "external_code\\v05server\\contract.py",
+      "sha256": "ea0700af52a6b985557d41f6ed705fd341b162070825cae31e3be332cd943dc4"
+    },
+    {
+      "module": "v12eval",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\__init__.py",
+      "archive": "external_code\\v12eval.py",
+      "sha256": "9dab90e39d9a9a888603d10ba7584514ac81a8c0a353b17070a14dc6077a338e"
+    },
+    {
+      "module": "v12eval.episode",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\episode.py",
+      "archive": "external_code\\v12eval\\episode.py",
+      "sha256": "7cf39a8c3f42156056674e8a80b7dd5d9a9d3363ebd0a548b0f979e00b2fbce3"
+    },
+    {
+      "module": "v12eval.methods",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\methods.py",
+      "archive": "external_code\\v12eval\\methods.py",
+      "sha256": "591f263666b5c72697c5d190ff166d49f73b4b453f43d4cdff7c982df16a40f8"
+    },
+    {
+      "module": "v12eval.models",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\models.py",
+      "archive": "external_code\\v12eval\\models.py",
+      "sha256": "4512c021545fd98be7f80b1b21f4943d1faf0a4f22e2fc0e8f34866dd26d5ce6"
+    },
+    {
+      "module": "v12eval.plan",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\plan.py",
+      "archive": "external_code\\v12eval\\plan.py",
+      "sha256": "295d336b22643305e0acf440e38e6dcb4c7edc204256cdabc3744c0bdbdff8de"
+    },
+    {
+      "module": "v12eval.raw",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\raw.py",
+      "archive": "external_code\\v12eval\\raw.py",
+      "sha256": "9be884a19184c0580dc621070e95c4c58a53a0a53dd9e512c86ff6c14694cca5"
+    },
+    {
+      "module": "v12eval.rng",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\rng.py",
+      "archive": "external_code\\v12eval\\rng.py",
+      "sha256": "0f4f71adb2a364292fa7183e29cc989ac2c1e3618dbdbc4a3889fe3bd3bc0fdd"
+    },
+    {
+      "module": "v12eval.storage",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\v12eval\\storage.py",
+      "archive": "external_code\\v12eval\\storage.py",
+      "sha256": "13b97f16e1872c49e5fae977c739b2ceb8e5a32602b63873b7b27bcf6a4888f5"
+    }
+  ],
+  "kernel": [
+    {
+      "module": "custom_cleverhans.projected_gradient_descent",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\custom_cleverhans\\projected_gradient_descent.py",
+      "sha256": "1bb50c7cb427f3d66a8a7bc49f72cb63a1b74aa1293737f642efc9d4c4ed7e88"
+    },
+    {
+      "module": "custom_cleverhans.fast_gradient_method",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\custom_cleverhans\\fast_gradient_method.py",
+      "sha256": "005b0342cc4e3d5deeb5b23144193c783c4a91a23405269f2396080cef7f40f3"
+    },
+    {
+      "module": "custom_cleverhans.utils",
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_bin1215\\sources\\Q058_SUPPLEMENT_READY\\engine\\src\\custom_cleverhans\\utils.py",
+      "sha256": "419324682edfb55429ad3a0702872d7c08b74c9992d33d2b58c6d3bddf74c6a9"
+    }
+  ],
+  "whole_behavior_parent_closure": true,
+  "engineering_reference": "Whole frozen R100 is direct parent. Both actual legal constructions and primary20 are unchanged at identical public input/history. Nav final choice may change only after uniquely public next inputs, <=6 native greedy reference forwards, same-world strict coupled arrival-tail advantage and immediate-arrival guard. No environment/future/G/test identity input or deployed diagnostic cache. Parent public history advances once by final actual delivery. Actual costs remain metered.",
+  "chronological_predecessor": "R100_PAID_EFFECT_COST_CONSISTENCY",
+  "technical": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\NATIVE_ARRIVAL_BACKUP",
+  "priority": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\CONTINUOUS_RESEARCH_R84_OBS12_RIAL11.md"
+}

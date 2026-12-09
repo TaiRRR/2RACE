@@ -1,0 +1,4 @@
+from .leo_performance_r1 import activate_launcher as _activate_performance_r1
+
+_activate_performance_r1()
+del _activate_performance_r1

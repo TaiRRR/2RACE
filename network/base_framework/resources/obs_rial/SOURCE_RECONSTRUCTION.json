@@ -1,0 +1,352 @@
+{
+  "commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+  "repository": "https://github.com/maxstanden/weakest-link",
+  "files": [
+    {
+      "path": "envs/__init__.py",
+      "official_bytes": 0,
+      "frozen_bytes": 0,
+      "edits": []
+    },
+    {
+      "path": "envs/configs.py",
+      "official_bytes": 4005,
+      "frozen_bytes": 4005,
+      "edits": []
+    },
+    {
+      "path": "envs/MessageEnv.py",
+      "official_bytes": 9057,
+      "frozen_bytes": 9057,
+      "edits": []
+    },
+    {
+      "path": "envs/NavigationState.py",
+      "official_bytes": 4399,
+      "frozen_bytes": 4399,
+      "edits": []
+    },
+    {
+      "path": "envs/PredatorPrey.py",
+      "official_bytes": 21543,
+      "frozen_bytes": 21543,
+      "edits": []
+    },
+    {
+      "path": "envs/TrafficJunction.py",
+      "official_bytes": 12676,
+      "frozen_bytes": 12676,
+      "edits": []
+    },
+    {
+      "path": "perturbation_algs/__init__.py",
+      "official_bytes": 0,
+      "frozen_bytes": 0,
+      "edits": []
+    },
+    {
+      "path": "perturbation_algs/PerturbCraftAlgs.py",
+      "official_bytes": 6853,
+      "frozen_bytes": 7182,
+      "edits": [
+        {
+          "start": 73,
+          "end": 74,
+          "old": [
+            "    def craft_perturb(self, model_fn, perturbable_obs, target_action=None):\n"
+          ],
+          "new": [
+            "    def craft_perturb(self, model_fn, perturbable_obs, target_action=None, checkpoint_observer=None, initial_delta=None, objective_fn=None):\n"
+          ]
+        },
+        {
+          "start": 81,
+          "end": 82,
+          "old": [
+            "        adv_obs = projected_gradient_descent(model_fn, perturbable_obs, self.eps, self.eps_iter, self.nb_iter, self.norm, y=target_action, targeted=target_action is not None, loss_method=self.loss_method)\n"
+          ],
+          "new": [
+            "        adv_obs = projected_gradient_descent(model_fn, perturbable_obs, self.eps, self.eps_iter, self.nb_iter, self.norm, y=target_action, targeted=target_action is not None, loss_method=self.loss_method,\n",
+            "            **({} if checkpoint_observer is None else {\"checkpoint_observer\": checkpoint_observer}),\n",
+            "            **({} if initial_delta is None else {\"initial_delta\": initial_delta}),\n",
+            "            **({} if objective_fn is None else {\"objective_fn\": objective_fn}))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "perturbation_algs/PerturbLocAlgs.py",
+      "official_bytes": 4707,
+      "frozen_bytes": 4744,
+      "edits": [
+        {
+          "start": 48,
+          "end": 49,
+          "old": [
+            "        obs = torch.tensor(obs, dtype=torch.float)\n"
+          ],
+          "new": [
+            "        obs = torch.tensor(obs, dtype=torch.float, device=model.device)\n"
+          ]
+        },
+        {
+          "start": 85,
+          "end": 86,
+          "old": [
+            "            loss = -loss_fn(model_fn(x).repeat(y.shape[-1], 1), torch.arange(0, y.shape[-1]))\n"
+          ],
+          "new": [
+            "            loss = -loss_fn(model_fn(x).repeat(y.shape[-1], 1), torch.arange(0, y.shape[-1],device=y.device))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "perturbation_algs/TempoAlgs.py",
+      "official_bytes": 4947,
+      "frozen_bytes": 5633,
+      "edits": [
+        {
+          "start": 2,
+          "end": 2,
+          "old": [],
+          "new": [
+            "\n",
+            "# Explicit extension only at the previously undefined weighted-scan boundary.\n",
+            "WEIGHTED_SCAN_REVISION = \"JW_ZERO_WEIGHT_R3\"\n"
+          ]
+        },
+        {
+          "start": 96,
+          "end": 96,
+          "old": [],
+          "new": [
+            "        self.weighted_zero_weight_agents = []\n"
+          ]
+        },
+        {
+          "start": 110,
+          "end": 114,
+          "old": [
+            "                loss_fn = torch.nn.CrossEntropyLoss(weight=weights)\n",
+            "                # Compute loss\n",
+            "                loss = -loss_fn(logits.repeat(weights.shape[0], 1),\n",
+            "                                torch.arange(weights.shape[0]))\n"
+          ],
+          "new": [
+            "                # Only an exact zero denominator with finite Q is handled.\n",
+            "                # This is a temporal-score convention, not a derivative of 0/0.\n",
+            "                # No epsilon, near-tie threshold, or change to normal W scaling.\n",
+            "                if bool((weights.sum() == 0).item()) and bool(torch.isfinite(logits).all().item()):\n",
+            "                    self.weighted_zero_weight_agents.append(str(victim))\n",
+            "                    loss = (logits * 0.0).sum()\n",
+            "                else:\n",
+            "                    loss_fn = torch.nn.CrossEntropyLoss(weight=weights)\n",
+            "                    # Compute loss\n",
+            "                    loss = -loss_fn(logits.repeat(weights.shape[0], 1),\n",
+            "                                    torch.arange(weights.shape[0],device=logits.device))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "custom_cleverhans/__init__.py",
+      "official_bytes": 0,
+      "frozen_bytes": 0,
+      "edits": []
+    },
+    {
+      "path": "custom_cleverhans/fast_gradient_method.py",
+      "official_bytes": 5064,
+      "frozen_bytes": 5319,
+      "edits": [
+        {
+          "start": 18,
+          "end": 18,
+          "old": [],
+          "new": [
+            "    objective_fn=None,\n"
+          ]
+        },
+        {
+          "start": 90,
+          "end": 91,
+          "old": [
+            "    if loss_method in ['untargeted', 'max']:\n"
+          ],
+          "new": [
+            "    if objective_fn is not None:\n",
+            "        loss = objective_fn(model_fn(x), y)\n",
+            "        if loss.ndim != 0 or not torch.isfinite(loss):\n",
+            "            raise ValueError('Custom ascent objective must be one finite scalar')\n",
+            "    elif loss_method in ['untargeted', 'max']:\n"
+          ]
+        },
+        {
+          "start": 98,
+          "end": 99,
+          "old": [
+            "        loss = -loss_fn(model_fn(x).repeat(y.shape[-1], 1), torch.arange(0, y.shape[-1]))\n"
+          ],
+          "new": [
+            "        loss = -loss_fn(model_fn(x).repeat(y.shape[-1], 1), torch.arange(0, y.shape[-1],device=y.device))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "custom_cleverhans/projected_gradient_descent.py",
+      "official_bytes": 6157,
+      "frozen_bytes": 7171,
+      "edits": [
+        {
+          "start": 24,
+          "end": 24,
+          "old": [],
+          "new": [
+            "    checkpoint_observer=None,\n",
+            "    initial_delta=None,\n",
+            "    objective_fn=None,\n"
+          ]
+        },
+        {
+          "start": 106,
+          "end": 107,
+          "old": [
+            "    if rand_init:\n"
+          ],
+          "new": [
+            "    if initial_delta is not None:\n",
+            "        if initial_delta.shape != x.shape or initial_delta.dtype != x.dtype or initial_delta.device != x.device:\n",
+            "            raise ValueError(\"initial_delta must match the original message tensor\")\n",
+            "        if not torch.isfinite(initial_delta).all():\n",
+            "            raise ValueError(\"nonfinite initial_delta\")\n",
+            "        eta = initial_delta.detach().clone()\n",
+            "    elif rand_init:\n"
+          ]
+        },
+        {
+          "start": 109,
+          "end": 110,
+          "old": [
+            "        eta = torch.zeros_like(x).uniform_(-rand_minmax, rand_minmax)\n"
+          ],
+          "new": [
+            "        # Preserve the frozen CPU generator/distribution, then transfer the sample.\n",
+            "        eta = torch.zeros(x.shape,dtype=x.dtype,device='cpu').uniform_(-rand_minmax, rand_minmax).to(x.device)\n"
+          ]
+        },
+        {
+          "start": 119,
+          "end": 119,
+          "old": [],
+          "new": [
+            "    if objective_fn is not None and y is None:\n",
+            "        raise ValueError('Custom objective requires one fixed explicit target')\n"
+          ]
+        },
+        {
+          "start": 143,
+          "end": 144,
+          "old": [
+            "            loss_method=loss_method\n"
+          ],
+          "new": [
+            "            loss_method=loss_method,\n",
+            "            **({} if objective_fn is None else {\"objective_fn\": objective_fn})\n"
+          ]
+        },
+        {
+          "start": 157,
+          "end": 157,
+          "old": [],
+          "new": [
+            "        # Optional passive snapshots: detached copies cannot mutate the live iterate.\n",
+            "        if checkpoint_observer is not None and i in checkpoint_observer:\n",
+            "            checkpoint_observer[i](adv_x.detach().clone())\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "custom_cleverhans/utils.py",
+      "official_bytes": 1437,
+      "frozen_bytes": 1437,
+      "edits": []
+    },
+    {
+      "path": "marl_algs/RIAL.py",
+      "official_bytes": 9546,
+      "frozen_bytes": 9497,
+      "edits": [
+        {
+          "start": 148,
+          "end": 156,
+          "old": [
+            "        if self.device.type != 'cpu':\n",
+            "            state = state.to(self.device)\n",
+            "            values = self.Q_1(state)\n",
+            "            values = values.cpu()\n",
+            "        else:\n",
+            "            values = self.Q_1(state)\n",
+            "        # action = msg_action * model.action_dim + env_action\n",
+            "        return values\n"
+          ],
+          "new": [
+            "        # Required CUDA interface port: keep input/output on the model device.\n",
+            "        # Native forward and its unbatched arithmetic are unchanged.\n",
+            "        return self.Q_1(torch.as_tensor(state, dtype=torch.float32, device=self.device))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "marl_algs/observation_sharing.py",
+      "official_bytes": 4973,
+      "frozen_bytes": 4814,
+      "edits": [
+        {
+          "start": 36,
+          "end": 37,
+          "old": [
+            "                state = torch.Tensor(state).to(self.device)\n"
+          ],
+          "new": [
+            "                state = torch.as_tensor(state, dtype=torch.float32, device=self.device)\n"
+          ]
+        },
+        {
+          "start": 50,
+          "end": 58,
+          "old": [
+            "        if self.device.type != 'cpu':\n",
+            "            state = torch.Tensor(state).to(self.device)\n",
+            "            values, messages = self.Q_1(state)\n",
+            "            values = values.cpu()\n",
+            "        else:\n",
+            "            state = torch.Tensor(state)\n",
+            "            values, messages = self.Q_1(state)\n",
+            "        # action = msg_action * model.action_dim + env_action\n"
+          ],
+          "new": [
+            "        state = torch.as_tensor(state, dtype=torch.float32, device=self.device)\n",
+            "        values, messages = self.Q_1(state)\n"
+          ]
+        },
+        {
+          "start": 65,
+          "end": 66,
+          "old": [
+            "                state = torch.Tensor(state).to(self.device)\n"
+          ],
+          "new": [
+            "                state = torch.as_tensor(state, dtype=torch.float32, device=self.device)\n"
+          ]
+        }
+      ]
+    }
+  ],
+  "license": "NO_LICENSE_FILE_IN_PINNED_COMMIT",
+  "runtime_namespace": "suites.obs_rial.frozen",
+  "upstream_bundling_permitted": false
+}

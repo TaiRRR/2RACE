@@ -1,0 +1,2420 @@
+{
+  "algorithm_original_python_files_unchanged": 416,
+  "files": [
+    {
+      "path": "ENVIRONMENT_LOCK.json",
+      "bytes": 734,
+      "sha256": "dee2812560696e8f6bbf29ea67ae3e2720bfb3c739eb7c91fe98b5a02c72d522"
+    },
+    {
+      "path": "EXPERIMENT_PLAN.json",
+      "bytes": 1630,
+      "sha256": "3ab8cc93678cf00d0821266bc406e9e6233a05bbe72c12c0c4e5f36843e714fe"
+    },
+    {
+      "path": "EXPORT.sh",
+      "bytes": 111,
+      "sha256": "0c46764eb4a34ca8453532788d2fc7a39b1d79a2e101d7d1d5d13fa696b510e4"
+    },
+    {
+      "path": "MONITOR.sh",
+      "bytes": 112,
+      "sha256": "0fcaccacb2b417f71214ff5845f14572a4c8c29704b4bb09df5b9a67deccab01"
+    },
+    {
+      "path": "PACK_RESULTS.sh",
+      "bytes": 109,
+      "sha256": "e163ce15a2479fdd96d6908d3d876f3618d6f46aa2100cfb9f6ce2b5820cf46d"
+    },
+    {
+      "path": "README_CN.md",
+      "bytes": 10854,
+      "sha256": "b3abe7a26533d0dcefb45c326b6ac3ea18f295f705de7022fe56032e9815929d"
+    },
+    {
+      "path": "REPORT.sh",
+      "bytes": 111,
+      "sha256": "6e222ad59e8fbe70ddd0c3d13640b814dc8ffb2bb8c94aa3d8405657ad82e2bd"
+    },
+    {
+      "path": "RESTORED_DEPENDENCIES.json",
+      "bytes": 695,
+      "sha256": "ae79c8b44c91d262ec3cd7c2a1213ca1b4443ca94ef3f3c011ec2d07bdd9ac4f"
+    },
+    {
+      "path": "RESUME.sh",
+      "bytes": 111,
+      "sha256": "407ccab64f3d2fccecb8a3db77d76abb38b7f4f64c047a4545cee0f7960bfb83"
+    },
+    {
+      "path": "SERVER_COMMANDS.txt",
+      "bytes": 1692,
+      "sha256": "0aa09e66a9eff82b04bb71472af4b4b78216a5383cd85dd4bb5a52e77d687d83"
+    },
+    {
+      "path": "START.sh",
+      "bytes": 110,
+      "sha256": "e51dfc4618d752278ecacd110110d333c446d155d6c5102d05d4bf271c2fed7c"
+    },
+    {
+      "path": "STOP.sh",
+      "bytes": 109,
+      "sha256": "5c0a33cbe456b3f7a3c16a6c1683adf65d5bad98593c0bf37d241ec048f49b27"
+    },
+    {
+      "path": "VALIDATION_REPORT.json",
+      "bytes": 5935,
+      "sha256": "6025d738075487f5434b4f2b706810f0ce63c9345f5c9d4090e3ec2eebf17d85"
+    },
+    {
+      "path": "_RUN_PYTHON.sh",
+      "bytes": 2469,
+      "sha256": "0316f6eecce1ca3a5328608dc0b9ce0a7048445b1aab01354c922d1a5ae04c4b"
+    },
+    {
+      "path": "ablation/__init__.py",
+      "bytes": 45,
+      "sha256": "b0960ba5a6468b7fa49c8e33e4be3c432d3cb9bcbf6545a4b0adad4bc42ac876"
+    },
+    {
+      "path": "ablation/common.py",
+      "bytes": 1185,
+      "sha256": "d85fd997b9d6cf5d136902945846d0ce7d596e3c963b9356ab835000c30e73e8"
+    },
+    {
+      "path": "ablation/exporter.py",
+      "bytes": 19688,
+      "sha256": "af9962bbcb359ecce8b37c1de728a8e4262558706162711cce5da0cea0c08d89"
+    },
+    {
+      "path": "ablation/plan.py",
+      "bytes": 4626,
+      "sha256": "d09e5a4fde6bb58aca0f53fb404759765b95b9740a48203a23c08875088f2f62"
+    },
+    {
+      "path": "ablation/runtime.py",
+      "bytes": 25926,
+      "sha256": "a73ab1c30c2316bbb2d7972efc78ad0150c6cd7ec760b3f1a7d7686ae30c8f94"
+    },
+    {
+      "path": "ablation/variants.py",
+      "bytes": 13046,
+      "sha256": "9f544a8b9374fbaab049086f300ac48d7e1d083cf82aa43a0d34517da87522a3"
+    },
+    {
+      "path": "control.py",
+      "bytes": 25802,
+      "sha256": "22864b5cab6c8b045bec17b0cce7cbb1e0609338bc9e49f74bb6d6fea1a7e657"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/ASSET_MANIFEST.json",
+      "bytes": 58491,
+      "sha256": "60a3a6760cef39d75ad3da216fcd710e673fad806006a9379221e8dc6a1619df"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/CONFIG_ASSET_MANIFEST.csv",
+      "bytes": 20901,
+      "sha256": "66c22eae58bddbbbd35119126257fade1948304e7dbf42636a645885d7edc889"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/DEPENDENCY_GRAPH.json",
+      "bytes": 1329605,
+      "sha256": "39043b763e57553e1b3f428e08ce9d75823d9715bd046782f89663a19040b8b8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/FUNCTION_INDEX.csv",
+      "bytes": 175270,
+      "sha256": "40ee41a3b5f81e4cd7f55160729b7cb49a1ec24daedb9bd46be42cc33eec7bc9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/LICENSES/AUTHOR_LICENCE",
+      "bytes": 1058,
+      "sha256": "fa29b22c0e2525acc0ab63774991ebe98fe46d1ecb1b6874a1425aa334724751"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/LICENSES/AUTHOR_requirements.txt",
+      "bytes": 87,
+      "sha256": "517f99493efc54d29a4dd5d39b70c640348adf5652973d4f94170de338dd2b37"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/LICENSES/ENGINE_AUTHOR_MIT.txt",
+      "bytes": 1058,
+      "sha256": "fa29b22c0e2525acc0ab63774991ebe98fe46d1ecb1b6874a1425aa334724751"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/METHOD_IDENTITY.json",
+      "bytes": 2019,
+      "sha256": "37b19a602d25e8046ea80faa3fd8088ff2a6426f472cd7458a159f2c56f9a067"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/METHOD_REPORT.md",
+      "bytes": 34978,
+      "sha256": "1e88b044d6065e9a31ac9fa5956931a18cf19b1cb295582ddd82f28ca2cb68b0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/README_CN.md",
+      "bytes": 933,
+      "sha256": "e404966862844093ca990dd3c72f0092070e443cd9665d7870387da3d629533e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/SOURCE_MANIFEST.csv",
+      "bytes": 194998,
+      "sha256": "2ea7695fd8232ff6cf93e886d0fe4b99a71f889c22288c28f902adf40c9c16c3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/configs/BASELINE_SOURCES.json",
+      "bytes": 174865,
+      "sha256": "e3e7fdf3d8f9f54235d5bef5f452d03ec0c7d361e602191f5e1a5b7e9f6aea6f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/configs/SAMPLE_PLAN_LOCK.json",
+      "bytes": 2755,
+      "sha256": "00c07f2e3a4b86319e3794bf7cadb12ea5b6a2610294afcd29205ad8dda0cc4d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/configs/SOURCE_CONTROLS.json",
+      "bytes": 772,
+      "sha256": "9169dfd75552ee4a2636d944a3fd86f8ccf575085f5d8ffc789db1c3d8bbeb9e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/configs/SOURCE_INDEX.json",
+      "bytes": 4967,
+      "sha256": "0a1bb57e6c20243c815a755b77d2472b557fcd8727fea6b8447d4dda1034f863"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/configs/SOURCE_RANDOM_PLAN.json",
+      "bytes": 1003121,
+      "sha256": "7d381883615abfd154e67b8dd142401e897766ef6cf2d6d17a3616d61e891f9d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/bins.py",
+      "bytes": 7199,
+      "sha256": "10ca9cf56fe63116ba552022dcd61c0e1babd1adc27fd5412e5a31490ba09377"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/candidates/N09_PUBLIC_RELAY_VALUE/public_relay_value.py",
+      "bytes": 4734,
+      "sha256": "def8501f1e53187e589e6023c1f4181beb7d1d8d6317996d77aeae9b7be5709c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/core.py",
+      "bytes": 7005,
+      "sha256": "a9dd611ac146ac09a41fe2d31096dee5d9befd28d2e005a9951197ee8422c91e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/MODEL_INDEX.json",
+      "bytes": 12561,
+      "sha256": "92c69c7bad13d0f3bf235827962d07dccef61e36ae4fe30590f351b302b5f9f0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/MODEL_INDEX.json",
+      "bytes": 3624,
+      "sha256": "0723cc741054317e5d2e478063d4ba5e4eb804587466cc093cc702bd2cdc0059"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 48111,
+      "sha256": "f210f2903e5741ce6326fffd0a58b002286a006e738b14d138098fb5c5728e51"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/Navigation/ObservationSharing/model_0/env_config.txt",
+      "bytes": 193,
+      "sha256": "2bcb42221c0f785f25190a1dcbef9a8fd3165779d2300c628bfa50443694e6ae"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 48111,
+      "sha256": "4b68ed93d22f6ab813d66e2dd873c647a79192b8b615988778304613cedef3a9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/Navigation/ObservationSharing/model_1/env_config.txt",
+      "bytes": 193,
+      "sha256": "2bcb42221c0f785f25190a1dcbef9a8fd3165779d2300c628bfa50443694e6ae"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 48111,
+      "sha256": "8e089e9c581d45ec59ff0bca8a3d3a2aad796e653010b53612676add8c81f41f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/Navigation/ObservationSharing/model_2/env_config.txt",
+      "bytes": 193,
+      "sha256": "2bcb42221c0f785f25190a1dcbef9a8fd3165779d2300c628bfa50443694e6ae"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 48367,
+      "sha256": "cdd2eaaaa7863585fc5246e5e7ac4c8e5a85dc0ed51bd5d11d7ace3cd38d807c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/env_config.json",
+      "bytes": 230,
+      "sha256": "d4be5ebf4affa6c617ae7eeb65db8e1477bfad4123632f4cbd2893505e733329"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 48367,
+      "sha256": "1994cfb43ea8b7760d766abee0653357de8a0b7fc4ca5148f42707f3a40153c2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/env_config.json",
+      "bytes": 230,
+      "sha256": "d4be5ebf4affa6c617ae7eeb65db8e1477bfad4123632f4cbd2893505e733329"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 48367,
+      "sha256": "f86b89fd5d9150ec0589cf27580f3ffe43765ecba55fff83a9373d9223010cfd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/env_config.json",
+      "bytes": 230,
+      "sha256": "d4be5ebf4affa6c617ae7eeb65db8e1477bfad4123632f4cbd2893505e733329"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 213231,
+      "sha256": "ea36fba3012f26e0402ea8f9c77ca6c0125c08a942d09c7e770ba40bee3a53db"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/env_config.json",
+      "bytes": 186,
+      "sha256": "a2028a1e57650980c0fad8e7993a3bcdb10ebe92b82d13a9ebd774e6e58d3854"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 213231,
+      "sha256": "c678424448a53ebae421a79aae78494f229907d8b589097e62325a362904fa14"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/env_config.json",
+      "bytes": 186,
+      "sha256": "a2028a1e57650980c0fad8e7993a3bcdb10ebe92b82d13a9ebd774e6e58d3854"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 213231,
+      "sha256": "96bbb07b753932109e91f3398c6fefc4401d89967684c3639584a12aacda343a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/profiles/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/env_config.json",
+      "bytes": 186,
+      "sha256": "a2028a1e57650980c0fad8e7993a3bcdb10ebe92b82d13a9ebd774e6e58d3854"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/custom_cleverhans/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/custom_cleverhans/fast_gradient_method.py",
+      "bytes": 5319,
+      "sha256": "005b0342cc4e3d5deeb5b23144193c783c4a91a23405269f2396080cef7f40f3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/custom_cleverhans/projected_gradient_descent.py",
+      "bytes": 7171,
+      "sha256": "1bb50c7cb427f3d66a8a7bc49f72cb63a1b74aa1293737f642efc9d4c4ed7e88"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/custom_cleverhans/utils.py",
+      "bytes": 1437,
+      "sha256": "419324682edfb55429ad3a0702872d7c08b74c9992d33d2b58c6d3bddf74c6a9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/dual_target_margin.py",
+      "bytes": 655,
+      "sha256": "83374ce4282cc3c51101b3e7e54fc85f92668b2d43eb8ecd75046fd1fbe892bd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/envs/MessageEnv.py",
+      "bytes": 9057,
+      "sha256": "7c545c0d79e61e7003306fb1919a3c74bc74bfc5d8410453f3012cfb5f52169d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/envs/NavigationState.py",
+      "bytes": 4399,
+      "sha256": "a66ddabbecccb7bb9832f0ce360e821e1d6cc88cc72ca8a2cc19cbc992010a01"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/envs/PredatorPrey.py",
+      "bytes": 21543,
+      "sha256": "3ab1136dbb0d4dcb69a68cf4eb9697d01367e3001850c3f643eaa45e7c182a17"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/envs/TrafficJunction.py",
+      "bytes": 12676,
+      "sha256": "09a9d3a8f190781c3b0b59c8d7ac62c24dcff2448ed56523a037a8365cde72da"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/envs/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/envs/configs.py",
+      "bytes": 4005,
+      "sha256": "63f3d0acd8d7bb5a53dea80775e40d600b822fbddfdfbc3c477caa29d1bf4026"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/attack.py",
+      "bytes": 13263,
+      "sha256": "755a5538bdc3a502bf9c93b70a94f9d31f328ee41b45f0834d74b163911137db"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/boundary_geometry.py",
+      "bytes": 3367,
+      "sha256": "e5c954240e6fce32d83e621723c1aba3fcab0a3e123146ae0448dba1e07c847d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/margin_objective.py",
+      "bytes": 128,
+      "sha256": "1183b4c9914fd436dfac17e5a58c2bc1239885901fd59583612994029ca9ccc3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/native.py",
+      "bytes": 3797,
+      "sha256": "e8b92b058bd8369940928d9c6f6b5a062e5d2689cdcb73628c982dbae49cd8c1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/realized_receivers.py",
+      "bytes": 551,
+      "sha256": "b4fafc2635005538f4a7fca59167e28d93482e087e192e4adc1feb474156b1ee"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/request_coverage.py",
+      "bytes": 2709,
+      "sha256": "e7c358ba58fdd8b666cb756ba0b3f7fcd6bf34615ea85875636d87fcfa94486b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_rial_v12/runtime.py",
+      "bytes": 817,
+      "sha256": "e7d631cf5176f90a1e39d5e308bcd0d5a9e8351d7698fbbf45c0fc280ba492ed"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/attack.py",
+      "bytes": 13170,
+      "sha256": "17ad11f0e38229f859a57865bec4ce6c7ba28d009a95e4c5add8f7628e2dabba"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/boundary_geometry.py",
+      "bytes": 3365,
+      "sha256": "48daa97e5be1b03516cc8d16240f4a8797a423985e40eefcf88260f346d1fd32"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/margin_objective.py",
+      "bytes": 128,
+      "sha256": "1183b4c9914fd436dfac17e5a58c2bc1239885901fd59583612994029ca9ccc3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/native.py",
+      "bytes": 2887,
+      "sha256": "86490dd9e1c5a5bfcb633bf1a3897b29d05cdbcd2dd08571ce8ccd5be496c57c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/realized_receivers.py",
+      "bytes": 488,
+      "sha256": "4d5d871884e1ea83bd4e783ad3fc57e467294a393bdf5d8f53f4a97b7f9d545d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/request_coverage.py",
+      "bytes": 2642,
+      "sha256": "ae98df3f40232c213e26f997f976fdab31556c07ecadab58ed2ab24669c0b5d3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/frozen_v12/runtime.py",
+      "bytes": 817,
+      "sha256": "e7d631cf5176f90a1e39d5e308bcd0d5a9e8351d7698fbbf45c0fc280ba492ed"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/marl_algs/BaseAlg.py",
+      "bytes": 5124,
+      "sha256": "170ff01052a4b1a517bd3d46bd9920c2a05f42b89d7940667d46f215996d327e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/marl_algs/RIAL.py",
+      "bytes": 9497,
+      "sha256": "dd14d4d4d73ec1c243e2ae152ecfacd372e8c1b5403d643eb94c99849d788183"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/marl_algs/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/marl_algs/observation_sharing.py",
+      "bytes": 4814,
+      "sha256": "83a7abebbea524dccd26eddbc9fc5c72e700b4a32020ecbc0959e562d0915615"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/model_file_config.py",
+      "bytes": 1814,
+      "sha256": "46325a08463ccb37d869e0bd2b09a7e0154048ef2bf2235a44c828a4ba787736"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/perturbation_algs/PerturbCraftAlgs.py",
+      "bytes": 7182,
+      "sha256": "c5f5bbd78e04b3866263bd24270cee58b34b09e832ccdc6b601a4566ecf25144"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/perturbation_algs/PerturbLocAlgs.py",
+      "bytes": 4744,
+      "sha256": "85e91e4e8fc6042c1b150848e376b5d10d5d5656d4ff147fbb4153b4a3899dee"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/perturbation_algs/TempoAlgs.py",
+      "bytes": 5633,
+      "sha256": "8b715badc595d45c17c7f9d8abea5a574fd5a30eb46ff6624ef71d782b9276df"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/perturbation_algs/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/__init__.py",
+      "bytes": 76,
+      "sha256": "9dab90e39d9a9a888603d10ba7584514ac81a8c0a353b17070a14dc6077a338e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/__main__.py",
+      "bytes": 3012,
+      "sha256": "5a15dfda87ad58a3cd8be4b892a251a850f95e23173fed456cb8ca10aa092bf6"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/coordinator.py",
+      "bytes": 7040,
+      "sha256": "a90cb5231d1caee30a04bf4c459e5e4c3d42420bb509e0bef0520c14262bb41b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/device.py",
+      "bytes": 7877,
+      "sha256": "c31cfb19b6e887e5f56728cd49bdf60195e56080facdbc1d1287ab0dc5963968"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/episode.py",
+      "bytes": 12828,
+      "sha256": "e88361181952ed71bb85d2094067c588bb44b4ea23cf53895e620c3f8ef63127"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/export.py",
+      "bytes": 16153,
+      "sha256": "20726f5c5eda4f71f3d0784dbefdd507f91657ea6a1b6d020a58f78eee42be07"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/fixtures.py",
+      "bytes": 2166,
+      "sha256": "21ca44a25d14c3120f0c0b9c40776a282f74fce1b8807e4d243c23bce7c965f3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/forecast.py",
+      "bytes": 17002,
+      "sha256": "022b2757c56c97c4aa67f27fbb6baa89c193a83d2ed1ff5076fb4fb1a4dfd9cd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/installation.py",
+      "bytes": 1701,
+      "sha256": "f063168b9194eac922f82937ef0a8a1f0558cae802313757a78275a5667cb227"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/integrity.py",
+      "bytes": 1691,
+      "sha256": "242e6d1bc751f9d785470f446ad6277bb7ba22e815e1767261de617e94c50cb9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/methods.py",
+      "bytes": 2395,
+      "sha256": "b8da1a05909a87781b44b572cae74c36afe68e075b0fc2a66c488eb59a1b6026"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/models.py",
+      "bytes": 5009,
+      "sha256": "182508e025443c93a38d890c9734196ddc8275efeed93f2e74e8750461165b7c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/numerical.py",
+      "bytes": 2492,
+      "sha256": "9c81ab9428a0eec288ae437d73760b38e479736d4a25ddde5f94cf097530087c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/plan.py",
+      "bytes": 5246,
+      "sha256": "2c18a4d123cc5411a0d1ef8725af581ce6189652bf63dfb8ceaecb80f39398fa"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/processes.py",
+      "bytes": 2336,
+      "sha256": "cf47f53e464a98f4da6a6c880520689afe2dca00250a941f3a2d5d847f9ea405"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/progress.py",
+      "bytes": 9144,
+      "sha256": "4157040264b7fe247c8722eac38b984ae5be645dd6e12f488456e10264cc0974"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/raw.py",
+      "bytes": 944,
+      "sha256": "9be884a19184c0580dc621070e95c4c58a53a0a53dd9e512c86ff6c14694cca5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/rng.py",
+      "bytes": 846,
+      "sha256": "0f4f71adb2a364292fa7183e29cc989ac2c1e3618dbdbc4a3889fe3bd3bc0fdd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/smoke.py",
+      "bytes": 5809,
+      "sha256": "f4e9207ad61f78066ed904c4de3040941a729f241c4b1b5be8d31e82bb398c1c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/statistics.py",
+      "bytes": 10568,
+      "sha256": "07e9cafa71adbd20b27878815d217f9baa1feaf3c51ff5f3bf51ae21840ec110"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/rial_eval/storage.py",
+      "bytes": 4079,
+      "sha256": "e28c9c4f387cba5ce494bbc9fed859c782e9d03206cdeffe43d8ea6bf0290fe1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/tempo_threshold_config.py",
+      "bytes": 105730,
+      "sha256": "d5037660f2aeb5bbcd42692399d7237528c7bd9fe035a69670c7a519b3be97a4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/utils.py",
+      "bytes": 9487,
+      "sha256": "db9b2acc2f8b9b9289fb032d0b970a4ced125b818a36344d3ec75dd291b30cd9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/__init__.py",
+      "bytes": 82,
+      "sha256": "0d976d51c6aa815552f5d6efaaa5a3d9b4a2add18996210b59ee476ac8d726dc"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/__main__.py",
+      "bytes": 2339,
+      "sha256": "a039fb9df117d1da225cc2b757912efdab70a4bc10d97236c0a65c12d4558a0d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/adapter.py",
+      "bytes": 1839,
+      "sha256": "30bf93884afe891137cb56ad9f97a6aabe5fdd74c76d06914ff9b243659d079e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/contract.py",
+      "bytes": 3622,
+      "sha256": "ea0700af52a6b985557d41f6ed705fd341b162070825cae31e3be332cd943dc4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/device.py",
+      "bytes": 1684,
+      "sha256": "5c5ece2d5554df17acb1fe2d443989eebd548ae03f5211bb1f14fa1149c98ce1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/export.py",
+      "bytes": 18476,
+      "sha256": "61f99157cea7539ed1db24d7446c1fbc771edbcd02b9f28fce33ba4444470759"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/operations.py",
+      "bytes": 1641,
+      "sha256": "ea87a75503dc3cbb2ca8259c035ad14dc84797e666f13eed783fd4a7c0bbaefb"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/runner.py",
+      "bytes": 9288,
+      "sha256": "a435a33dd9735fb3edfc3efe5d7278180f909e71da3f0d2bdda056aff1f1a3c4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/sources.py",
+      "bytes": 14818,
+      "sha256": "7fae89d80b28e3e428fb4828c705334034b6933333d86fc41e2d1c34c63deda3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v05server/space.py",
+      "bytes": 3750,
+      "sha256": "e67eb2aa593978e8edadd9b242850ea1d91efc8dca69f08fc66959bb46ef0268"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/__init__.py",
+      "bytes": 76,
+      "sha256": "9dab90e39d9a9a888603d10ba7584514ac81a8c0a353b17070a14dc6077a338e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/__main__.py",
+      "bytes": 3009,
+      "sha256": "aaec4b953702786395c5e90028a705ac591a9f9beaf7d0a994e324138f69d148"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/coordinator.py",
+      "bytes": 7036,
+      "sha256": "a2a746535fc2474df60390e852920cff04e0fb8b35bdd35aa89a9757265a25b9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/device.py",
+      "bytes": 7877,
+      "sha256": "c31cfb19b6e887e5f56728cd49bdf60195e56080facdbc1d1287ab0dc5963968"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/episode.py",
+      "bytes": 12647,
+      "sha256": "7cf39a8c3f42156056674e8a80b7dd5d9a9d3363ebd0a548b0f979e00b2fbce3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/export.py",
+      "bytes": 14568,
+      "sha256": "4bb53330e407b650bf59e60b82a2c3a59ced4005604f27fc3116c435d9181a98"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/fixtures.py",
+      "bytes": 2151,
+      "sha256": "8f7a37dd96eddf26bb717e0c97e4955e2463a661b5820b4497a1b60382601cd8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/forecast.py",
+      "bytes": 16539,
+      "sha256": "d8dbfef6168913a6d0c54726b7e4bd1f281062eff73aef75f73c49a52d211355"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/installation.py",
+      "bytes": 1368,
+      "sha256": "21124ab2db8270e9874d2709519d6870f87337fc9e6b980f65a4e3e28d1f5649"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/integrity.py",
+      "bytes": 1691,
+      "sha256": "242e6d1bc751f9d785470f446ad6277bb7ba22e815e1767261de617e94c50cb9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/methods.py",
+      "bytes": 5235,
+      "sha256": "591f263666b5c72697c5d190ff166d49f73b4b453f43d4cdff7c982df16a40f8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/models.py",
+      "bytes": 4458,
+      "sha256": "4512c021545fd98be7f80b1b21f4943d1faf0a4f22e2fc0e8f34866dd26d5ce6"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/plan.py",
+      "bytes": 5188,
+      "sha256": "295d336b22643305e0acf440e38e6dcb4c7edc204256cdabc3744c0bdbdff8de"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/processes.py",
+      "bytes": 2334,
+      "sha256": "056df72dcc5a58b926b2cf174f461e0962cc3a4a6aba14ea3f268b7be60b598f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/progress.py",
+      "bytes": 9143,
+      "sha256": "76d17f935da1a600298a88984fd7bb093811ff67abb6869b24bff01f979aadcd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/raw.py",
+      "bytes": 944,
+      "sha256": "9be884a19184c0580dc621070e95c4c58a53a0a53dd9e512c86ff6c14694cca5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/rng.py",
+      "bytes": 846,
+      "sha256": "0f4f71adb2a364292fa7183e29cc989ac2c1e3618dbdbc4a3889fe3bd3bc0fdd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/smoke.py",
+      "bytes": 5306,
+      "sha256": "ee421b06adb2d8b35dc4ef6f6564a7ee7df3e55e8c596c0c62291553cac83514"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/statistics.py",
+      "bytes": 10118,
+      "sha256": "864fbaaacce1a69ec115be56c49e70c4f3e172a2fad4e38a3102d4e873192b44"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_bin1215/sources/Q058_SUPPLEMENT_READY/engine/src/v12eval/storage.py",
+      "bytes": 4010,
+      "sha256": "13b97f16e1872c49e5fae977c739b2ceb8e5a32602b63873b7b27bcf6a4888f5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/active_research_goal.py",
+      "bytes": 2965,
+      "sha256": "d6eb1dba338f6e80de6b6b22a9b8121ea7574ad6fb1b9366b46fb89c9eb36d1d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/active_warm_production_observer.py",
+      "bytes": 5139,
+      "sha256": "17fcfb5bc4c79388f3e7ace19034a354235cc840e152664fcd8f73e7475e9333"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/active_warm_request_core.py",
+      "bytes": 736,
+      "sha256": "6ff7ba289ab11badf486a3169c55a48eef6b45cf0b860f3589834c7b7d62daaa"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/active_warm_request_pool.py",
+      "bytes": 8123,
+      "sha256": "87dc91975398726cfbecbde78d27096c5888719a53ea6f5f1e0a713b6ee25492"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/analyze_native_backup_increment.py",
+      "bytes": 3652,
+      "sha256": "c87c7befbfcba412172bc96566a7d0a09d073bff4535b0d016fe714f1a881131"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/analyze_r74_exit_effects.py",
+      "bytes": 11652,
+      "sha256": "f1d636850dce276fd15a83a1cbe98098f81de3ddc6bc09cf6c5b77d2f37586e4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/anchor_evidence.py",
+      "bytes": 9236,
+      "sha256": "39cec2f385973d5bef0439a405c0cdd7511ab314c1cfc52521f58db270d5936e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/anchored_capacity_warm_second.py",
+      "bytes": 17003,
+      "sha256": "dc65c5b8826ab9aec5450c46c3b4145264b0c042ec4f831ea94d8e4a51d657fe"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/anchored_capacity_warm_second_diagnostic.py",
+      "bytes": 33339,
+      "sha256": "db2eafda8b2c020c8662e20dd2cf59c534207944fa3d9031c5a8e434304e0125"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/audit_prefix_mapping.py",
+      "bytes": 5306,
+      "sha256": "3a3270646bb8e35cebb3982ad4d51c9a6f885f46ed698c3f092b22220141d0d0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/bootstrap.py",
+      "bytes": 5637,
+      "sha256": "a98656338a92c7126c764bc34b6da891ead2ff4f48bd0dbd379566204f3d2695"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/bounded_age_candidate.py",
+      "bytes": 5022,
+      "sha256": "57943cf0d46f8ec786999c1ca118e86bfd8f1658fd40a1bc4a6a515161986b99"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/bounded_age_main.py",
+      "bytes": 13961,
+      "sha256": "8667dc72fe92c4e9c1897ce0e968cdf748133f539fc15ba9b54463be34513ccb"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/bounded_age_program.py",
+      "bytes": 5031,
+      "sha256": "5966c461b1cfcee1395432fb7ec9a05aed9f1e6e745025d09771bd4e0554d5c2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/bounded_age_readback.py",
+      "bytes": 11362,
+      "sha256": "e1cd6d937222f95e650e39ad5ffa02276ea5e43bdbd3f36bb3643a741f4c9eef"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/bounded_age_readback_core.py",
+      "bytes": 2409,
+      "sha256": "2ab6a902f9e865a624736acdbbb8ee6116746ee8095fcdfa35971f9b58143469"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/bounded_program_cost.py",
+      "bytes": 1258,
+      "sha256": "ccf98c92e4df85b6b0e9d74b6d8a4bcfd8102c38f27dcc66bff897b126040cc5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/budget_mechanism.py",
+      "bytes": 8607,
+      "sha256": "8c61a61c26684505af592a698a87ffc2639965042fa7d34fc3176c9080cd124a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_bounded_age_main.py",
+      "bytes": 8057,
+      "sha256": "db3f2e8b6dbbb8fc422741a96a190152127cc6087b3cbec287a7790a31fe6a00"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_capture_candidate.py",
+      "bytes": 2472,
+      "sha256": "e01d0b538c7bef2578260c99f0a32ec5dbb2f70d8e3440dbe845172189f2d62f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_capture_execution.py",
+      "bytes": 6236,
+      "sha256": "f36d6be4908db24bf6dc1ca2292a4758d7e797c1a5c83546a42bb57c90b6ec93"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_capture_request_checker.py",
+      "bytes": 2348,
+      "sha256": "e017f095d45d49241c640ee9786ebb748d3ecbacbdb25629cffd269111d09af3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_capture_supply_entry.py",
+      "bytes": 11284,
+      "sha256": "9bd80a6fb335c73b9cfbdb0776f7f438f44f553c356e1fef1e91a3cb713bc5d6"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_capture_supply_reader.py",
+      "bytes": 2177,
+      "sha256": "f4d601e1746c90e0965c4ecb8243afce038f219dbe564e32c6a1b7bfe626e51a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_clearance_formal.py",
+      "bytes": 3668,
+      "sha256": "5fcf07201122cb18c1bd15dce9fb7136ff790fa2d223068330f5fc56941e1173"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_clearance_main.py",
+      "bytes": 7750,
+      "sha256": "a27d63b0dfee12f53bbbfaa5d9deab3eee27aadab98309bde7bd26d204c915ee"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_first_response_dominance_checks.py",
+      "bytes": 3602,
+      "sha256": "a8fd3299498320e2db539882ea251fb5ed47f7b3d8f0f9846410d8fbd1298803"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_first_response_dominance_entry.py",
+      "bytes": 7551,
+      "sha256": "c73a6230c48f545cd9cb5ec6adade2175b5b206149b447dc8d9ff78eaebba4e4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_first_response_dominance_prototype.py",
+      "bytes": 4132,
+      "sha256": "f6459255463f56adbf6e6359bfec73d1961ad8da15502594b668b7f06f7ee1b5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_first_response_retreat_entry.py",
+      "bytes": 6540,
+      "sha256": "8f9767c6a59826c59f9fdee63bb88e31be9093aca287198cbc410bb42513e5f2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_first_response_retreat_formal.py",
+      "bytes": 5422,
+      "sha256": "caaef09ae4eb939d8c608806a15636f4ae3169a98eedd48b07567c5eb056da96"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_native_backup_check.py",
+      "bytes": 2593,
+      "sha256": "d0ff05ec58d1ab1c5e89c790adfb9f4a414766584ce4094412b2787aa50a671b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_native_backup_main.py",
+      "bytes": 7263,
+      "sha256": "55627a81fe094969fee062819cbab4993dcb5b7b2a924bcc16b04164c6303b0c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_native_backup_prototype.py",
+      "bytes": 2904,
+      "sha256": "ddff4510cd1688cbc51cd2b6ccdd7ada4a2652ad9a996d29e3c688ee65f8b382"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_native_backup_reader_test.py",
+      "bytes": 2739,
+      "sha256": "b96db5a93a4583709f1c3892bbda8cd83306856c9af71ade148673156d4e4076"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_navigation_arrival_entry.py",
+      "bytes": 7552,
+      "sha256": "f87fe6eaf485ea565d63ddac1e93455640bb456f17f0cfab3f7a4aa77f89617e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_navigation_arrival_formal.py",
+      "bytes": 1256,
+      "sha256": "9ae42b5abaf5416bb24795fc130fcd329fba3260d77e41c9f242c9c57d590363"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_navigation_memory_formal.py",
+      "bytes": 8211,
+      "sha256": "62e4ba766b975cb677550a91f35bd158203c0f686599cea69726ebfd04489a36"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_navigation_progress_entry.py",
+      "bytes": 7035,
+      "sha256": "925d883a2cc888e12a31d4878bb085b3121ec5e4ca8a7c20a9c3eb5d9a4c31ca"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_navigation_successor_formal.py",
+      "bytes": 10051,
+      "sha256": "9c86fdc32eededb0e4d2c7f6973f2ea6b3bdb70d6b9fdde4c436c21577c734ae"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_navigation_successor_prototype.py",
+      "bytes": 3649,
+      "sha256": "0eba95137f1f55615b012ba09ed9af15dad58d6476f5e101a289dcd463eda2ca"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_paid_effect_main.py",
+      "bytes": 6597,
+      "sha256": "88707487473f25fe4abc0899b582fec04091d53a5dafacf84a0333bddb8b145e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_paid_effect_technical.py",
+      "bytes": 3009,
+      "sha256": "7fb1a6f50282396707c877cf0390620a29b8bf20c7e7fde85e675a52cc57b43d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_physical_relay_entry.py",
+      "bytes": 7754,
+      "sha256": "0d0787330fde58c676c674b8263049127d1d963efee40ec13acd9a28251080ed"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_response_diverse_check.py",
+      "bytes": 4162,
+      "sha256": "b31d51e3cf63fe9ffcffc831c0c5f90c057edc075dd6a0364e2c478ee60cd734"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_response_diverse_main.py",
+      "bytes": 3833,
+      "sha256": "4e835240802fd3559aa0c61f07bcb039dc47caca682ae4ab52f278dae5bcf59d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/build_response_diverse_tests.py",
+      "bytes": 3977,
+      "sha256": "c9ebd0d526cda0f7d7e1386fe532438c6356036cd0e2cb94cd97460d42c8af7b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_consistency_candidate.py",
+      "bytes": 5171,
+      "sha256": "2f9ac441e2248ac9c3d00f27523849ae6c17251d704d256108b631b964ab7abf"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_consistency_main.py",
+      "bytes": 10953,
+      "sha256": "6007fc846e8012ff0249a364e910317890401cb0888f0eec4901afb366106939"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_consistency_readback.py",
+      "bytes": 16368,
+      "sha256": "084aab1e67da621252e99f126c6ecea2818874c52fc5f33585a99c8d29e779a5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_consistency_reader_header.py",
+      "bytes": 4576,
+      "sha256": "e8553a2706506fa1eca5e2450bb9e0755651be5bb8fcd9fdf562a238f5d26ef5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_consistency_supply.py",
+      "bytes": 8366,
+      "sha256": "8d8e0e707060057fe51b2f44ae6c87bab15d47eff63e8c9a5495557e1a0fa506"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_request_priority.py",
+      "bytes": 8262,
+      "sha256": "81875d976120712116421014eb806f7f22387992983fd96123ac3f5723eb2b6c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_request_reader_header.py",
+      "bytes": 5902,
+      "sha256": "6cdb0a0f3013f4916340aa8031d6a418a6bc1d25897d8b50da5ab5ee8ea3ba1c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_supply_candidate.py",
+      "bytes": 8353,
+      "sha256": "a401dbb243e7cbada32baccb7141150ee76db85bd9a70c87c1e0bc819dd47c0f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_supply_main.py",
+      "bytes": 11602,
+      "sha256": "24993caa9ffb5d577508b4f8e1035cf09f5b868d3e6516a46fe8dcb651d3a3de"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_supply_readback.py",
+      "bytes": 19555,
+      "sha256": "137eac2fc34c6d3211c63b1f65a3113d039775052f5c55631f8fbc22e515e4b5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/capture_supply_reader_header.py",
+      "bytes": 6915,
+      "sha256": "3a3c1ad43547bb396f6865a8752f385e804b26895f0517000786b03f8b41e337"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/census_current_nav_backup.py",
+      "bytes": 6975,
+      "sha256": "8f95c478fb4bb650139ef657d84db691a01d37dcff767168297829c14085983f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/census_navigation_successor_scope.py",
+      "bytes": 6650,
+      "sha256": "c18701aaa02927e499668a0064b15a8067aaa3faf62fbe4fa5e59fa9dcd39802"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/census_public_capture_consistency.py",
+      "bytes": 10414,
+      "sha256": "ef080fb4ec34b14d3434dbfa7b584c961e28cd87059cb7c3e7f7c138cfb83774"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/census_public_capture_request_priority.py",
+      "bytes": 5661,
+      "sha256": "1b0abc3eef05541004e4d1c7c58eb53ff1b509f7967b50067d353429f3ec97b0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/census_public_clearance_cost.py",
+      "bytes": 9234,
+      "sha256": "0ce118f813462ad8ed4d3481a46b5d88eed24d572319270ca2795000f8a6bd5a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/census_public_navigation_belief.py",
+      "bytes": 10092,
+      "sha256": "be924967d8d29e18ef584cfad655f5960681dd2fc84d5bdbdf27441072c00add"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_bounded_age_program.py",
+      "bytes": 11801,
+      "sha256": "48d28fa4c430063ecb7778833d5a5c722e05bfe7e741db3cf433c77501f6629d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_capture_request_priority.py",
+      "bytes": 12330,
+      "sha256": "01ed911c1726a84afb0e148bfab964addaeb19cc72228c3eaa230607692dd473"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_capture_request_reader.py",
+      "bytes": 2461,
+      "sha256": "02825fd5e2b59cd97349d5add7dab1edd5142dd47fb97083e9ab9d8363b52cae"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_capture_saved.py",
+      "bytes": 5725,
+      "sha256": "dd41b06305aa6cdf1a5c3faf7269a8d4509ce7345868a6b639e895df6601f0b3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_capture_supply_composition.py",
+      "bytes": 7905,
+      "sha256": "4e695d1ebc560eda166934efc63277f5e91c4ba6190cf6b90e075473c45f139d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_capture_supply_formal_reader.py",
+      "bytes": 1903,
+      "sha256": "af67bea1cef58287fff1c6e138d9606132a77c57c6b14333b7d167b354f0cd5a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_clearance_saved.py",
+      "bytes": 5992,
+      "sha256": "18c26c4d6fa56d2cea36af9cdb40d28deb50f99adef1acfa90067b11578625a8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_first_response_dominance.py",
+      "bytes": 7715,
+      "sha256": "b9f8611c2904856ca2cec2d089f99bbddff71aaab9ec7d1871a5ad6373de9c2e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_first_response_retreat.py",
+      "bytes": 8234,
+      "sha256": "1f36ab8d32ee769f3ea51a3a3ac8165dc1cd1036e4a2ea0bc604488a30d2a3e0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_native_backup_program.py",
+      "bytes": 11797,
+      "sha256": "ba56d5cfe2eebcd5bf378ba3e7d4ceabc6a96d12a7ae4f79f550e1ac99939f9a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_arrival_choices.py",
+      "bytes": 6650,
+      "sha256": "97b5c7fb07367752955340bfe496c40f940df3bff22f6027d451adc485d78bec"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_arrival_reader.py",
+      "bytes": 3967,
+      "sha256": "6a1afa5f8437d7a0b821e6378999a1c6f6dccd7c38edd3f77f65bfee6ca218f8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_memory.py",
+      "bytes": 7978,
+      "sha256": "08ee17a8253a7e1ceeee539b70ee9c23214c140aef6f9fa7d653bc0bca24af4d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_memory_reader.py",
+      "bytes": 5081,
+      "sha256": "327cf3f3a41a441dd1dfe2e663e67f21eb0f4bc5adf4d4088bd384aaed8c5f5a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_progress_reader.py",
+      "bytes": 2085,
+      "sha256": "27ca5d917898d14078ff24280053bda05fad6fe7a489b6855be43b12b5636e65"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_progress_requests.py",
+      "bytes": 12316,
+      "sha256": "3d0fbf4732c8825c6e966c2e10221919f148216b598226cb81b87568a4376d60"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_successor.py",
+      "bytes": 7928,
+      "sha256": "062759fe3472645804189a6d4447af78062a072ae899a58598352f51130af42f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_successor_reader.py",
+      "bytes": 4756,
+      "sha256": "951a28345e9a814d9476dfce2b803c559a473cc7e8285c35c9d76a073436d9b4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_navigation_successor_reader_branches.py",
+      "bytes": 2485,
+      "sha256": "39e801ce237a55758756819eba128b3f59e26db5e3712abc9c15a9301e194e47"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_paid_effect_program.py",
+      "bytes": 11726,
+      "sha256": "ed3b5ba6a9a5ca2c89ed443b12ed5178061ec607907b292a8238bd8d600e5258"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_physical_relay_reader.py",
+      "bytes": 3173,
+      "sha256": "a66ce57547b5735a1f3a3d49905dd7507b54c1c27fde148d839f0e01e30ada0c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_public_navigation_memory_reader.py",
+      "bytes": 4781,
+      "sha256": "1682e7124da4df24e8e9c072ba872df632cef6061c11fc0713034dd58e4271f0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_public_navigation_reader_branches.py",
+      "bytes": 3373,
+      "sha256": "39f81c9e93e69f0d356d5e7a082e06278722bffb11b24fef7657fab9e6149463"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_public_physical_relay.py",
+      "bytes": 8084,
+      "sha256": "37f35bbe83f540e3691586761eadcf73e984d70e89a44632f0e672bd4efa1d53"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_response_diverse.py",
+      "bytes": 14020,
+      "sha256": "87f77a9b6b0b56c3aad66b6d1ee64894934af10243ddc2c9341082635e5c133c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_saved_bounded_program_cost.py",
+      "bytes": 5395,
+      "sha256": "5d2bc82232e01b9163ee95fa981d876bc57698aeadacc09ce10bafe2d16a16af"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_saved_nav_native_backup.py",
+      "bytes": 8056,
+      "sha256": "c65c348345414491a0075acbce382bc5a684dfaf440f9b12e6440318548bd228"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/check_saved_paid_effect_choice.py",
+      "bytes": 4459,
+      "sha256": "aaf62659111e60aedbed088851711f88d0b377ae43af58abd9d27ec1c60cf475"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/clearance_cost_candidate.py",
+      "bytes": 5177,
+      "sha256": "0185b60188ae34f4ce755c6618d47c744b9700fcbfdd25bfda09eea0a79c1f1c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/clearance_cost_main.py",
+      "bytes": 10803,
+      "sha256": "4ef89f9201cab4d66dc08eb92f7552929c71c33b0a432502a6110259c171b9b8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/clearance_cost_readback.py",
+      "bytes": 14768,
+      "sha256": "2b77556e8d1a197b64dc4a5a7e74ac5bf527d121bb57710be8f3c985d9932837"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/clearance_reader_header.py",
+      "bytes": 3163,
+      "sha256": "5703647df90c88ac90211800e87ea479dd5e7303de550480105cd7b9e19d0c59"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_global_nearest_margin.py",
+      "bytes": 12966,
+      "sha256": "145914347e4b899feb121a0eec1072622d55c2d523390559bab19df2767a38ea"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_global_nearest_margin_diagnostic.py",
+      "bytes": 29274,
+      "sha256": "e21c7562fad8db28d2a8b3031ebffcfadbbeb2f6a1ffea952bf9ad8a3f27c58e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_global_nearest_margin_reflection.py",
+      "bytes": 44714,
+      "sha256": "480dd732d8929cf7e4eda71676619535d80d0d5fd16fbe21b210d3df7f67a91f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_global_nearest_margin_runner.py",
+      "bytes": 6907,
+      "sha256": "6634baaa7e8598b28991f401d61978028aad31ee2c9138fd5e4f02a5a996fa5e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_l2_support.py",
+      "bytes": 7242,
+      "sha256": "1eda9a5e6081d413c6a9dca081339a5b73691f12ce121d1446499748635fcd4b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_live_logit_spread_margin.py",
+      "bytes": 16690,
+      "sha256": "c7df00fad889e15c649780e1d5f90a5385e2383bbabad0dde5e01b23f3d7f33d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_live_logit_spread_margin_diagnostic.py",
+      "bytes": 28582,
+      "sha256": "163673e27ac9d2ca2391132b7d0409cad72a81d975062ba6d834465297eb9312"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_live_logit_spread_margin_reflection.py",
+      "bytes": 54519,
+      "sha256": "a7891acbd5db7ae63d32ed6a6e6fb6fa718980f64b2e314f2972db1eccc6eb17"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_live_logit_spread_margin_runner.py",
+      "bytes": 7493,
+      "sha256": "2045eed9174a21c3955bb7a591799648801d9857f0b603a64ced5b3ddec52c70"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_nearest_target_margin.py",
+      "bytes": 14918,
+      "sha256": "e15890e894fa64febef8b8729a5b2233a6089bcb4e1aef14c2513f00afef2d6a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_nearest_target_margin_diagnostic.py",
+      "bytes": 29580,
+      "sha256": "4a3a5f8a8f48cbc2cd3c201b2899f3bb95f72496ff3a93050c62df217446b1b1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_nearest_target_margin_reflection.py",
+      "bytes": 35198,
+      "sha256": "7611181231e9aaaf566d2e1255d4ca9f15ca662522cb55afe32abb2e96aeb44a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_nearest_target_margin_runner.py",
+      "bytes": 6897,
+      "sha256": "e5a699cb79fd04ec26b108416464390a9fec538144b3090e5503f6f63a3a564e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_scope.py",
+      "bytes": 2978,
+      "sha256": "7727ae63cfddbb4ad4359baa1ec9cd88257987bb65c4820de44a3ff8dc3b49ab"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/cold_second_receiver_diagnostic.py",
+      "bytes": 29874,
+      "sha256": "4f3d035003c73f28f45015012047e2687bea175251527885acc9ebebbdae73c3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/context.py",
+      "bytes": 2268,
+      "sha256": "e9d5c2c8085aa489d20a89ca4295440c458fc41255aa61d1ff30e3f6314d226d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/continuation_decision.py",
+      "bytes": 1372,
+      "sha256": "b1f4ca978d07035b48067c326318c36fa5b7026240a482e7cd762f524711c314"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/current_goal_evaluation.py",
+      "bytes": 2333,
+      "sha256": "b63da40bbf38f1a97259542aec9b7fe68b90994af7d0071f4ce61e9dfdae7d52"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/decide_navigation_progress_main.py",
+      "bytes": 3305,
+      "sha256": "7eb13364fafa301589ab6bda1a0ea9158ca2059f4f967e240d2254fca5f32ad1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/decide_r59_next_action.py",
+      "bytes": 11252,
+      "sha256": "df132aaad70bfffd691b74d9c89a32d741f48fc44d4e5b05faa92372b5f31d3f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/dispatch_guard.py",
+      "bytes": 1153,
+      "sha256": "1d17e0188743cd73bf596eee02e49ad40c58e3ba3d68073cd24ad80bff226985"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/evaluation.py",
+      "bytes": 3397,
+      "sha256": "1e4b88144283f490b7639aca9a5ef8a3667fd4d4acc4e1b0f8f70d76c6f30577"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/exit_reward_readback.py",
+      "bytes": 1599,
+      "sha256": "288d160519c64b887318ce0ae6f948e5a0d3923aacb8e8ec77c74f5df39c7b36"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_candidate.py",
+      "bytes": 11572,
+      "sha256": "0af01b86d1b6d8559629b49218377a66cb274a091a0384d4502696356e674ea4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_core.py",
+      "bytes": 8828,
+      "sha256": "f64059ddcd5a121b85991650733e532164d8271e70da8e48047bb034bef16466"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_diagnostic.py",
+      "bytes": 9740,
+      "sha256": "43639f8b88b7a3dc2056e13ef807082afafe8bd934f4c0b0170d4fb41128f67c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_formal_diagnostic.py",
+      "bytes": 9742,
+      "sha256": "a2719d59c2303ba90ffad8887ee6bb844837489a4f5388636c70e1b5c00d17cd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_main.py",
+      "bytes": 12520,
+      "sha256": "5405f677f9b4ccdc26cb57414b2a398313af001814cb09dfb7857ece5afb1b47"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_program.py",
+      "bytes": 11581,
+      "sha256": "5d18714550ccfdb3f7c3f3d6afc2e7b52aaca9de55ac1d9842425449e47d1411"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_readback.py",
+      "bytes": 13110,
+      "sha256": "bea0b3f281433f6f6bb1b017e36749dec1a0a46a230c30ea92004654db4d3caa"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_readback_core.py",
+      "bytes": 10762,
+      "sha256": "4265691195215efa02896be4f9dd9001f00a9db11332084488719236488bdb24"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_dominance_regions.py",
+      "bytes": 3024,
+      "sha256": "1511aba4615b0027bd105c7949a1ad250ccd3cff64241b8f1bb085f1dc13b7f8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_candidate.py",
+      "bytes": 11471,
+      "sha256": "38983bcce006b999d27c04815d7aee6c5c1fcb8b9c6cc576af9dfedcdfa33f7d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_core.py",
+      "bytes": 8994,
+      "sha256": "81585c1fb74ddc56560153ae90e7c0a2adfe98c6312a78c158c99219f032c069"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_diagnostic.py",
+      "bytes": 9726,
+      "sha256": "334f33142e4a751c715ae1c1a9994abb0c2d718f1de76b0a4ca3d58d5bab2474"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_formal_core.py",
+      "bytes": 8793,
+      "sha256": "5011842b024cb0b4d557105f34538192336ded844beab6896f323877a3972465"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_formal_diagnostic.py",
+      "bytes": 9728,
+      "sha256": "32d9316967cc0382c251aeaa97246666b199f08121b39bdff0ab9362b25a821b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_main.py",
+      "bytes": 13014,
+      "sha256": "8ddcc93c155001e350e2e9a300be7d665dad073eeff83d10216bcf143862dff4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_program.py",
+      "bytes": 11473,
+      "sha256": "1ebe6ccd94e29869a78a34dac41a036c6a652536ef8a6c09939f2c4a07c64b25"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_readback.py",
+      "bytes": 14058,
+      "sha256": "ef7dd07ebd3554d2b3c511c353bf16b5548512f6a6a401980ec04f588d75b80b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_readback_core.py",
+      "bytes": 10732,
+      "sha256": "7157e6926aa413ffd09ccc093e21f151615256c45ff9cd9b76fda5cc5b2d51ac"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/first_response_retreat_regions.py",
+      "bytes": 2748,
+      "sha256": "b2a988fe7c306400f8dc054a7ab65ad4f48d077d28b006265b49cf8976737252"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/global_runner.py",
+      "bytes": 207,
+      "sha256": "5a27c722cda7caa6a59655afcccd557d3defefc7a9a75e76d5598402be4ea0e8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/global_scope.py",
+      "bytes": 2626,
+      "sha256": "2e03f5d59e8812417aa6115bb879eecd8be3b32f47303a8313e4b75eb2656405"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/honest_relay.py",
+      "bytes": 7215,
+      "sha256": "d44a1a48d6fef819b46b14d8b8ee54de57b843cc207b11f9c3b8acf9a5f9745e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/honest_relay_diagnostic.py",
+      "bytes": 6465,
+      "sha256": "0ee32b6d8b7194e9b68ce22ba0e61330d0251935eaa1cf7a5087fb3229667106"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/incremental_history_fee_summary.py",
+      "bytes": 6181,
+      "sha256": "319e2325832863ff41973f1ddab62e0e20b244c8885a292314ecf0fb4b7c1c71"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/inspect_capture_request_arbitration.py",
+      "bytes": 2489,
+      "sha256": "f0ddf75e4c5114ada945579f5695a1b6b27f30b59c65fc404c7a526a2e2af8a5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/inspect_delayed_control_witness.py",
+      "bytes": 4151,
+      "sha256": "af41fec19260e59d7920adce68a014d8011233170da32fdbe7e429e9e42095bc"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/interpret_capture_request_checks.py",
+      "bytes": 3732,
+      "sha256": "1baa3b992dfad105623a982c734e137e941069aca5ea388d8d458772055e3277"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/interpret_navigation_progress_checks.py",
+      "bytes": 2579,
+      "sha256": "72e802e9648b6b16d4e0047ef94839b3bd5f40ac5cb49801c1bab2bca321092c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/joint_temporal_core.py",
+      "bytes": 8504,
+      "sha256": "dcb9fe18ad904d9981eba1a1e50df0a2acbf5980e5eb8540192510ce40cf7c4b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/joint_temporal_cost.py",
+      "bytes": 2280,
+      "sha256": "83d95518cb881c41ab5f9f072a61d14b7dead84c5d6dabc1bd7cb40a709b1907"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/joint_temporal_program.py",
+      "bytes": 10002,
+      "sha256": "127c768ca05d67091b8e8416773d602c9adf604bbb22a03e2805bcbc629fed7f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/joint_temporal_programs.py",
+      "bytes": 2723,
+      "sha256": "2ee56a5ddf3877554b5c140581b6fa62f5621a60dae7593b04efc9e98ca18465"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/mechanism.py",
+      "bytes": 3394,
+      "sha256": "91867803597f14fbaa3f6d6c448f925860ead69ca4072ec60d65671b3f402089"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/native_public_tail_core.py",
+      "bytes": 5268,
+      "sha256": "77f1b8512d0ef51da516ed330094d3e79a67687a1d012150cd3a88b66cfc93d7"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/native_tail_terminal_work.py",
+      "bytes": 3129,
+      "sha256": "5e3bfd733d908fbc062109ab91d825c4f747cb37c7241aa1f2d2f1d6e54da7ba"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/nav_native_backup_candidate.py",
+      "bytes": 5429,
+      "sha256": "59c4ef242d5d7f0d149a60288477a2b275f0cb0cafd9add8921ede57bd6f9078"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/nav_native_backup_choice.py",
+      "bytes": 3739,
+      "sha256": "48865af15cb3866cb2ca1d796d74609ced24b13faccbea5f6ee3bae92939d21e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/nav_native_backup_main.py",
+      "bytes": 13587,
+      "sha256": "24d744453e6676b355c2a29ed67d23bd5499face52d166731a86fa8df6bf555b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/nav_native_backup_program.py",
+      "bytes": 5437,
+      "sha256": "46bad509bd444e5a9c7eebbc638e458f18ba2647f24d5a00af235fa62b994a97"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/nav_native_backup_readback.py",
+      "bytes": 11639,
+      "sha256": "ce237127644738be4d15499b141ae003af39b392b94224fc2edfbe039e2d4838"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/nav_native_backup_readback_core.py",
+      "bytes": 7682,
+      "sha256": "30b0726ac8c16efb4a94a9dbc21add32c241fe8803a3e1411c79db95cd451f27"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/nav_native_backup_value.py",
+      "bytes": 3377,
+      "sha256": "ce8032aa8e6f749a230c7aa8c30fc07a5beb2fc5753fc482e08472a04d8c4ba2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_arrival_candidate.py",
+      "bytes": 5446,
+      "sha256": "ddb58b5845cf01b222222c6bbeb01fca5703567b2f63d438fc36faaa93b2e071"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_arrival_choice.py",
+      "bytes": 5455,
+      "sha256": "00646a264d4648a94ae83167741a04fdbc6171a333ff94bdb5deed54735ac882"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_arrival_main.py",
+      "bytes": 10804,
+      "sha256": "668adde357dd1ae82a66d513c66cb317cff3bec79c27cd36a3e0448a1c60bab9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_arrival_readback.py",
+      "bytes": 15944,
+      "sha256": "3254c018715955f87c76269a62f418d0e8380dbd0809b72f9d8738ca6d31fd49"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_arrival_reader_header.py",
+      "bytes": 4650,
+      "sha256": "b9764c945c031f86e3c942c2b3db003e607ca551337601fdb65a27bca37ba584"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_memory_candidate.py",
+      "bytes": 6467,
+      "sha256": "4d37fb21aaa04734dd57f2984190258dd958ab2f9ab104895f0475fc0fd96b50"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_memory_main.py",
+      "bytes": 11155,
+      "sha256": "29c4a360bedc09c028b8e6cb640e02ab090b3958d7d19108b6677b024eccc319"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_memory_readback.py",
+      "bytes": 12895,
+      "sha256": "8e8e3147dfe5a8199bfe3ce3a9d8ead9a013413e8f709bb4950cecc0a396251d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_progress_candidate.py",
+      "bytes": 8367,
+      "sha256": "253a6d61977e3fd39c6f242e60273bc786ee4e7c4ef24999168fbb6cc513757c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_progress_main.py",
+      "bytes": 10463,
+      "sha256": "a5e19b1d1037a3bd3d8326faeb14fedbfdce4ffc36527351cac49e44f2612022"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_progress_priority.py",
+      "bytes": 8376,
+      "sha256": "d35e65d2202ee0c4e08da560fabca6a290b188ea102135e80afccd07b5e5ed49"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_progress_readback.py",
+      "bytes": 16464,
+      "sha256": "71ef585905f15c647d36eab1dd11445e4461da9c20c1afd329655aa3bd0fb662"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_progress_reader_header.py",
+      "bytes": 4848,
+      "sha256": "508123209798142948cd006161c0bd76400f252e0456314e6fc0d98bb97fdca4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_successor_candidate.py",
+      "bytes": 7415,
+      "sha256": "5ebc0bc993a546d599301a6d2da5782e33ec927c501abd1fc83788b068c05b6b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_successor_main.py",
+      "bytes": 11313,
+      "sha256": "b54fe63132b9187abadd3b5b7712aff25042910257d45909836ff2b1285d6cc4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_successor_readback.py",
+      "bytes": 13886,
+      "sha256": "260c672cf912b8380ed8e1265ef64fbee47f398b81de36d1aa6a66c33a0fa54f"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/navigation_visibility_priority.py",
+      "bytes": 10630,
+      "sha256": "77f9f61ee93489f86c6508a84c946d67e9e508f65010d1448266643fd8ec11b7"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/paid_effect_candidate.py",
+      "bytes": 6851,
+      "sha256": "d62e0715137407a113f21e971a2ab8f231b2c74abf4c8e37adb96bf98cc28d49"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/paid_effect_choice.py",
+      "bytes": 3013,
+      "sha256": "06b3656e5842d89a5dcd4c14b3ce01ac64abe8e5ca3e1bbabaa6329ce616aece"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/paid_effect_main.py",
+      "bytes": 13356,
+      "sha256": "aa8e034b4bfe46d2fd592743031f4bd434008cbad3fe9af5dc116789d6b7f1c1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/paid_effect_program.py",
+      "bytes": 6859,
+      "sha256": "987b919bac51eff331a35d7354fef42c924617094db251b0a2d9da52024c34b3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/paid_effect_readback.py",
+      "bytes": 11516,
+      "sha256": "37b52f6c0fdf89f7f0aba5ca51e73db3b6e468a0c5ee8534f911b3fc4ef1803a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/paid_effect_readback_core.py",
+      "bytes": 4784,
+      "sha256": "c16e13eb9868685d5f8cdb20a1ffdc7452c29587feefa19149c11acf1acdb149"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/physical_relay_main.py",
+      "bytes": 10037,
+      "sha256": "2f2c528c5efb793532cd36d2f3320c8d5d17c76cc6469a0c72aa171000a5f2c0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/physical_relay_readback.py",
+      "bytes": 19714,
+      "sha256": "abdf4a08ac68eb66f6454e78079db8146982c9f98468c4a3e81390cc53806105"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/physical_relay_reader_header.py",
+      "bytes": 8094,
+      "sha256": "96ebd30d6587709351ee90268134cf7ba3d65a5566a0e9922ff78f5d38f59db2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/plan_bounded_age_check.py",
+      "bytes": 2351,
+      "sha256": "1ed67e3e7b1a17f6ce8fdb1047c6f8b4c66b95dceb4fe8e3c8102f02347e7ffb"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_active_warm_requests.py",
+      "bytes": 6081,
+      "sha256": "035c5acdec6fde5e76bd10013bdd4fc803727efe540ba97552b18b6f7bbfadeb"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_bounded_age_check.py",
+      "bytes": 3499,
+      "sha256": "de6913f539f5bd7ea3b7bfd5fd97c0c075cd24e6bd18e9c096abfdac1b6d7eba"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_bounded_age_formal.py",
+      "bytes": 5846,
+      "sha256": "8ecf3e033f0d74483be7e13712d3535c5a65d1fb1f7f247480b97cefc7f024aa"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_capture_request_checks.py",
+      "bytes": 6414,
+      "sha256": "9d82c85695fee4c64388d7dd6f05dab839603a11ce30af35fbb42a7ab38ecc54"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_contingent_witness.py",
+      "bytes": 9130,
+      "sha256": "9371da74b735cdb637a920335a5c1b832ab5778ff05898a36bcce560a1909bdf"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_dominance_fixed_checks.py",
+      "bytes": 4514,
+      "sha256": "bcc0469db1b3aa07bc55fab1e13f5be1041e5f990a0937a023d440599bd06e1d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_first_response_retreat_checks.py",
+      "bytes": 4347,
+      "sha256": "fd518ce82752b3b0ba5f08af4c54835fbcd77c88f36e0ee26327a637f5b03513"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_native_backup_formal.py",
+      "bytes": 5866,
+      "sha256": "b7bb207d771b55ad596c16818a694f9da4b1490f1e63b1976510523c0d90d207"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_navigation_arrival_checks.py",
+      "bytes": 3388,
+      "sha256": "5ef3f2a07f4f61eae2c47e0ed07752ae3784cd6b29488436071a26b43b06dae9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_navigation_memory_checks.py",
+      "bytes": 2562,
+      "sha256": "b4fe5e78ee3db3fc765ee9eca3c2fc953a3d1ca4af58f470aa36e7e8eb7b9a63"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_navigation_progress_checks.py",
+      "bytes": 5655,
+      "sha256": "cec4c10d17e3383ec817e560f0ca30a1a2572bfa2db21bf6c4f9ea0e3dd1fa45"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_navigation_successor_check.py",
+      "bytes": 2710,
+      "sha256": "d82de1ff19747730079bebb1dadfe6222861101c86b17d4c60f826d996022bcf"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_paid_effect_formal.py",
+      "bytes": 5332,
+      "sha256": "8188d2f9beee012fa8f768232756b2e72b7fb2858285af8038c7ea4b97d88e7a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_public_physical_relay.py",
+      "bytes": 7515,
+      "sha256": "2f8c04cd7e0e1931314ae6940403015b8f3db8ba3acc7aa8fefd631cbd6266ce"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_response_diverse.py",
+      "bytes": 7258,
+      "sha256": "590d657f7b51e63db7cbb76f8152e17c0ccf7e3ea3242238c8ed3cd4d3ead7d9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/prepare_response_diverse_formal.py",
+      "bytes": 2777,
+      "sha256": "5685a8e95e354cb91d976e2285506ec54d477a380c9024c19193f050468a9503"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/promote_capture_consistency.py",
+      "bytes": 3338,
+      "sha256": "5a81769eb149b23bb2a452d05917bb6eebb8c1656913dd4ca4b346d17be5cf4a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/promote_capture_supply_revision.py",
+      "bytes": 4887,
+      "sha256": "a7314c8c67d1a132383bd5fe4d74d1b4f978fc0339dc1a17701937aca6d21dfc"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/promote_clearance_cost.py",
+      "bytes": 3742,
+      "sha256": "dc6cad6c9180a727b2aed1c7c78b4e33c8303be155cbf9df41e9a01f1054c3a8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/promote_first_response_dominance.py",
+      "bytes": 6365,
+      "sha256": "2275cc6399cdfb6f189af1c5cfcb9f06f178242e59b5c45a7afacc01bd01112d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/promote_navigation_arrival_choice.py",
+      "bytes": 2477,
+      "sha256": "d2eaa29aa9453e1fb341e4390945a3fb1c9c707e88ee7a175e57a2fc72a2fb3b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/promote_navigation_memory.py",
+      "bytes": 2862,
+      "sha256": "4e5d4cece182e9b4eeeb5c580895f0bc9ca78f947dcc018e745bbdaf52bafdf0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/promote_navigation_successor.py",
+      "bytes": 7407,
+      "sha256": "38c8c01862110c5837bf5e23c532e05036d7f282ae5baac518e46f4988ee448a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_capture_consistency.py",
+      "bytes": 4890,
+      "sha256": "d7d961689b5f519cc6018ac228bc7e845bc7fc1545ece92774002a7673b61fc4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_capture_consistency_choice.py",
+      "bytes": 5180,
+      "sha256": "724bf38610e49bddf3251577d71301e1c1e1f4f004ce2e9d16c275c9e5034218"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_capture_request_priority.py",
+      "bytes": 2737,
+      "sha256": "3a5519be72d7df74e0c837584852c4544d2abf2e6195a247b6d94d2d8f74c8d2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_clearance_cost_choice.py",
+      "bytes": 5116,
+      "sha256": "e0d490d229416b65295d48316ed844df012a404e83641f4c0cbca60b87db0a82"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_conflict_second.py",
+      "bytes": 7758,
+      "sha256": "5be2fe1e0f3e8c5658cb2e0317d29eaf55475bce88fd1ab5dcfc3515d27ac297"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_conflict_second_core.py",
+      "bytes": 2096,
+      "sha256": "d3ed930a6672fb42c6fc77f9bc5cdc8b235b8216f9f2ff1e7c9b7b3dd52bf9a9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_contingent_witness.py",
+      "bytes": 5415,
+      "sha256": "b4a6b5819ed7231003c26b7ad7189b33df7df40f04407a96d32e83b4a6a9fece"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_arrival.py",
+      "bytes": 1140,
+      "sha256": "2255f373b1919c2b2dc6b2786512a5f3bbb0b1d2f1849e419c71cd246652219d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_belief.py",
+      "bytes": 5136,
+      "sha256": "d29b58c3bb1ec52f2d1ae0be7f24d2a1bba63c8a0f59fc1f54b53cca923ba213"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_information_image.py",
+      "bytes": 4775,
+      "sha256": "3acd3f7cf99c63b490163b9d4cece7c538bcd3f4c3ad376c132edae1a99e1aff"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_memory_choice.py",
+      "bytes": 6476,
+      "sha256": "203512ace22fd1e4dad0ccf43d0dbeff67115839c0369800317243391ce6b248"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_memory_reader.py",
+      "bytes": 4623,
+      "sha256": "0d37e2250624fa05db2118c9b7b328a5c0cad005e78a237ebea10d55c4d7da23"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_progress_requests.py",
+      "bytes": 992,
+      "sha256": "d20fc8f15bc0017741cff45f83f07f75a5621af0f04aadf4f29dbdfc381a5cc8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_successor_choice.py",
+      "bytes": 5053,
+      "sha256": "f7483dfc788ef31b645b865bd321a70e2d8d3e2b373d0d07c7b32de26fb789a0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_successor_control.py",
+      "bytes": 7424,
+      "sha256": "db46ba78bd458a6c06a0eca0c1fb8ba8fea5b38b68a68e2f40ff71b5b6e2bfb7"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_successor_geometry.py",
+      "bytes": 2310,
+      "sha256": "bcff2c1fb130fb7b83fb059fc8e0b815be2267ebb876aa2e5aad0e816cac75d4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_successor_reader.py",
+      "bytes": 6311,
+      "sha256": "931ab22db126629a25ae6614bab144aa2212758efe95e80e2a7837cd814f9246"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_visibility.py",
+      "bytes": 2701,
+      "sha256": "c8fb333644b524cafc59ed2f068172ae3d1db41d6078235c65ede57debf7827e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_navigation_visibility_requests.py",
+      "bytes": 1267,
+      "sha256": "812594b0cfab510885814a124a080bf9339ead9ce399f22acac29a77feabc6d1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_orthogonal_failed_catch.py",
+      "bytes": 1474,
+      "sha256": "155f5111e93c41d71c414a07d2f0dd0d6bb4e96758ccd221ab2c60b7dc0c99ef"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_physical_relay.py",
+      "bytes": 8245,
+      "sha256": "81e898cfff678a747b1fbe09d20f5cdb6024a98b05c120da302216a8d7d16725"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_physical_relay_candidate.py",
+      "bytes": 8362,
+      "sha256": "25321c0c94dddce09c0521c5d052575d2e53c1f406ce49466751fdc1771aa14a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_prefix_option.py",
+      "bytes": 3485,
+      "sha256": "26aeaf05de46924ff9784247736ad4e142d0cc52f135b9aed072317fe5a26ea7"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_rendezvous_choice.py",
+      "bytes": 6073,
+      "sha256": "5461f37d9adf2a0c01dfc075058c0abd44493d71fdcba9154bcdcd96d1094b74"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_rendezvous_priority.py",
+      "bytes": 8382,
+      "sha256": "73a3e3b3b2c526f676b6873a77a6cba4a1b44d1faef32e080999b0b8842e8f7d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_rendezvous_requests.py",
+      "bytes": 3529,
+      "sha256": "a0ae1ff7e7a994a25eff2038d24b5cc6dcaaf6ae5136009e2e7de0479309b030"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_traffic_age_support.py",
+      "bytes": 5079,
+      "sha256": "b93247656a129ede7b1f988826c04b75e7561a9fdf319c52700da78aaf733a4c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_traffic_clearance_cost.py",
+      "bytes": 3574,
+      "sha256": "24a6b42a58807dbcf0740d272626ed989cfe2964b21a7d026c2eef93a5a3f78b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_traffic_conflict.py",
+      "bytes": 3829,
+      "sha256": "39b1186084659df4165e6bbf9accfb55f6a542c24e3df690a4339758457722b0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/public_traffic_transition.py",
+      "bytes": 2352,
+      "sha256": "da7dd9ef9c70564dd5bc133bf5cb5f0c1969d3256a3fb9af6dbe352ff4ab457b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/record_navigation_belief_neighbors.py",
+      "bytes": 2647,
+      "sha256": "f42017f29bf3e4bce97ea8a4672ffdee1fc7dd91ec5dc8f68b3f8e3f55bc9d46"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/reflection.py",
+      "bytes": 11347,
+      "sha256": "cc0239aa831b9682ac2a63a6c50dad9c6a23344799d92a3b46ee8a290d76532c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/refresh_context_current.py",
+      "bytes": 12214,
+      "sha256": "fc48df3eaa395416f024ed059974eadda0b6141c65926fae0c67d26cf485ec88"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/register_cold_global_nearest_margin.py",
+      "bytes": 19674,
+      "sha256": "1cc48c4c572391c4496c764d502a67d5d14d79784c5628be51977a128978e83b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/register_cold_live_logit_spread_margin.py",
+      "bytes": 23725,
+      "sha256": "fe54cc89d223cd59b800181366422bd49220e38e14d4c21e57646522c2e87b99"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/register_cold_nearest_target_margin.py",
+      "bytes": 18464,
+      "sha256": "56c348afc648610d3fc96134f20788a5d7385eedfec9d24c4a6a3e41fce62bf9"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/relaxed_arrival_regions.py",
+      "bytes": 4453,
+      "sha256": "8af8cb047514e6e93fdb594911928c42cd227162a13ee40a4d9c0dbb425b1ba3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/repair_capture_request_saved_case.py",
+      "bytes": 2055,
+      "sha256": "5608a71f8f3a46a6670ba9391d55e07629502dcc39926768c9ed4ae3a1a876c4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/research_continuity.py",
+      "bytes": 1429,
+      "sha256": "77f5a65f620fc833f0e67ded20c4849c82cf6825fc320b599f314f7a16c5bf27"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_candidate.py",
+      "bytes": 10028,
+      "sha256": "adfbd67acfbd9fae35f46a1a5a81732f4185de0736ef51ef0dff59e5cb9343bc"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_core.py",
+      "bytes": 8832,
+      "sha256": "738779931198330a4ad8d70d3f12015f46c0f81830a7671aa7f17c4d97a914a5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_frontier.py",
+      "bytes": 5406,
+      "sha256": "0ecb89cb2f5bf5577ead8b1d8a3325a967327e6730b7e6dae272e62bfc3f8d2a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_main.py",
+      "bytes": 13182,
+      "sha256": "23a2d0968b536c48815a5b0353da40a3bb2af0e9ae64f4465f79a6657bdd95db"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_program.py",
+      "bytes": 10033,
+      "sha256": "2bc50e0fe24fe78075afca88ba452cd614ac553fed38aef943f9e61e0b80d16e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_readback.py",
+      "bytes": 10731,
+      "sha256": "4e58fb1cf19c87bfe603faf54ca247f5798232800f6e37d7405b1419c7bbeea2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_readback_core.py",
+      "bytes": 9697,
+      "sha256": "e41c1b242d5d56f7ab03832582ed7fc5dae32f0cfc67c62902fc9e2770afa4e8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/response_diverse_saved_model.py",
+      "bytes": 3413,
+      "sha256": "59248455b67e5a7b43820faa5530d07f9867c93dee7e9463c9090eb6dc5d3305"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/revise_capture_supply_parent.py",
+      "bytes": 5529,
+      "sha256": "3745fae9c871595f8559157ff40fcbe61415bcbde2c6f9e816a55bcf6633bacd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/runner.py",
+      "bytes": 8357,
+      "sha256": "5081e066982e44c2e9fd4d6c26ef008e441add9b1e3ba9025a4f36e3e6693e61"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/scope_diagnostic.py",
+      "bytes": 10028,
+      "sha256": "7dc22e2f6a74761094d9307a1a7ec9205f9b16081c67c96cf31ab347a92bf9af"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/sources/N09_PUBLIC_RELAY_VALUE/public_relay_value.py",
+      "bytes": 4734,
+      "sha256": "def8501f1e53187e589e6023c1f4181beb7d1d8d6317996d77aeae9b7be5709c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/staged_race_diagnostic_support.py",
+      "bytes": 7430,
+      "sha256": "6fab5c88470c6b53153c1c2e1312c96b9dada910cbedb4a7b9f29e5b34a057f5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/staged_request_race.py",
+      "bytes": 8490,
+      "sha256": "d7a83995a0f2cfeaceb500103e0bd5c10bd0dedb7aed475a1274f27cfee0efcb"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/staged_request_race_core.py",
+      "bytes": 8144,
+      "sha256": "77ab600c7108a0839edc980e5d2d02a2c2b4b4a7f4be30aa6d31c4cb536e88fb"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/temporal_preimage_core.py",
+      "bytes": 8311,
+      "sha256": "1d2d9664d26480c1b3500c93b5ec684ddde0371862a65c5c2674cb562df69bc4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/temporal_preimage_program.py",
+      "bytes": 9092,
+      "sha256": "8553cf8aeb7dbc051b4de6f2a9fb33ad2b94248cf0dbc41cc7a96dafb839c9fc"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_active_research_goal.py",
+      "bytes": 3018,
+      "sha256": "7adf6901c9227370dc455436e0b9e580752c9095af2fc24725bf9f5663363b75"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_bounded_age_program.py",
+      "bytes": 3401,
+      "sha256": "9009a636c44d8dfefb095d95e66a64baba75d97abefe105c7dce2b795bb270cc"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_bounded_age_readback.py",
+      "bytes": 7088,
+      "sha256": "e31a7aaf6ee5e68ac4c674cb908765c821d5cf01b45a3a4b91e58c199df56568"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_capture_consistency_candidate.py",
+      "bytes": 5678,
+      "sha256": "c9fd55906a1f2da72198c6af6cd1b3b8bc797f4e114dcaa78398d8f2ce99d3b2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_capture_consistency_supply.py",
+      "bytes": 7562,
+      "sha256": "a6f29e2981cdf483483e3579375c4f451b88a7369d4d540402ff3ae7eb56b471"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_capture_request_priority.py",
+      "bytes": 7427,
+      "sha256": "a3555f03dad5e9684e93942d634556c4fe7f0feda60b253e51e4ec251f616069"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_capture_supply_candidate.py",
+      "bytes": 7569,
+      "sha256": "bfc037988a6e0b767e6e90508c6eeb65657fb6fe80f133ca6ac41324012d1fcc"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_capture_supply_compact.py",
+      "bytes": 3185,
+      "sha256": "573e8a9615e7dea6724a728072edc4527300dd7605e77d51a760a952bcd59aeb"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_clearance_cost_candidate.py",
+      "bytes": 5397,
+      "sha256": "9df00bf94b46465d1d7e9259571d6a10777145d9a06d63df882845e048353d5a"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_cold_global_nearest_margin.py",
+      "bytes": 13991,
+      "sha256": "eac80fb49861582d264bd7c56638764270d1b714d0a3e296c166151818bb1639"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_cold_l2_support.py",
+      "bytes": 6409,
+      "sha256": "7087a4c70044c130f45b0a58e6d57626cfb911609452bba153d76388359fbea3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_cold_live_logit_spread_margin.py",
+      "bytes": 22656,
+      "sha256": "345fdd6667dda5cacfed658ba441e95181f787548292f38e19ba4a94b0cb2430"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_cold_nearest_target_margin.py",
+      "bytes": 15763,
+      "sha256": "99f201b062e82fa1ef768a78fcefc21056b87e4ccd89ebb984ecb4d458a356a3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_current_goal_adapter.py",
+      "bytes": 2248,
+      "sha256": "dcdabf779a6c5b7822c156fe93eddafbf48d59958045fbb832566125ec928ad3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_dominance_candidate.py",
+      "bytes": 7438,
+      "sha256": "770bd7b4395e14aba50c820d8414f9424f7bc79f10406488dc0268ab7fe03c46"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_dominance_dispatch.py",
+      "bytes": 7373,
+      "sha256": "478cd7df18a8ed8a4a7764e3bc5858b38cb0da52f72da42ab8083b7f5697c87b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_dominance_readback.py",
+      "bytes": 4627,
+      "sha256": "2c223a677049396ce39712b70d06e569277dac8b52ea902f3876ada8a2de94c1"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_dominance_reader.py",
+      "bytes": 4238,
+      "sha256": "194361b065b561cca38563ca199f99c9da463cf045a48a4fe7710ef966547e78"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_dominance_regions.py",
+      "bytes": 3991,
+      "sha256": "1a1716874910a1501f477b0510dcfdd0995aad0b2803e348a4ae266bd2d2b4b0"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_retreat_candidate.py",
+      "bytes": 7033,
+      "sha256": "f81dc42c47942116f47440dbfecf0a69665c2bc937e09f4ec8e32d365b011b27"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_retreat_dispatch.py",
+      "bytes": 6961,
+      "sha256": "5f870adbbec6d2d8bc583e479436911ffc74be839924e2834a349693706a9c5d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_retreat_readback.py",
+      "bytes": 4611,
+      "sha256": "ba4c49e50fecc4335bc465e8019a422fae10510e9f3af744cc419a58172bf2d4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_retreat_reader.py",
+      "bytes": 4293,
+      "sha256": "eb07ac792043e3d74e4717e8bf797eaff0095a971b9937fad6bc60bb4afa98d4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_first_response_retreat_regions.py",
+      "bytes": 3993,
+      "sha256": "d4e555c35353866c06a26814c6c9f4250285023ff21f873790fb769ee87c3c76"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_incremental_history_fee_summary.py",
+      "bytes": 6299,
+      "sha256": "dded31d28cf991af45b739986e2d05d1f21aa66919e68ef8bfe3df5948375048"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_joint_temporal.py",
+      "bytes": 11796,
+      "sha256": "11052eb1772971701d73431faf6453b51d97f4d3f225f4bd283c4e9c3593891d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_nav_native_backup_program.py",
+      "bytes": 6156,
+      "sha256": "3dbbbb509addd2ea383d0c82df5f75ce0c1b6ca9c46feb75a6a9ba1d07acb93c"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_nav_native_backup_readback.py",
+      "bytes": 4603,
+      "sha256": "d365fa1a05c63d0d205a7ac84d400f6447034b70773771fbbd3335e168319fbe"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_arrival_candidate.py",
+      "bytes": 5708,
+      "sha256": "3d528654a2266f8f7e20287262a741243d1fc97549644ee727334c1dfd36a3ef"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_arrival_candidate_positive_dispatch.py",
+      "bytes": 4290,
+      "sha256": "eee8d03436ad302a1a28909a46bd969c25d384644aa24e5a40a3ec033e483234"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_arrival_choice.py",
+      "bytes": 5676,
+      "sha256": "a0ac83bf015fe1ba4a7a63c58c8b0cdf62b4bc93ad2ea02a5c509196fbe611aa"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_arrival_positive_dispatch.py",
+      "bytes": 4251,
+      "sha256": "c441b5d08445cf8cfdfb06be34cf9c0469bfa76b2ddf4646ef063f22329125a8"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_memory_candidate.py",
+      "bytes": 7501,
+      "sha256": "5f3a4d1b228b22c3f05349068cbf55d05e252340b11b97456adfa13cf98b1803"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_progress_candidate.py",
+      "bytes": 6438,
+      "sha256": "f32a2d2b996c2c082ff4b2f6981c8027b9af17782d621dc244f4a6b2c7279a26"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_progress_priority.py",
+      "bytes": 6336,
+      "sha256": "58868e300be0db79fab3dfc1e0a61c85054a3fa6c302000fbc43c5a6e555da73"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_successor_candidate.py",
+      "bytes": 6404,
+      "sha256": "c429fa145e421e13019a89aaa0038cde827d0913f31ba007a4351a40049e67d6"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_successor_choice.py",
+      "bytes": 4447,
+      "sha256": "a99a2b3880bcfbf3d0c11ab6be568643c5e785ef417519cc12adb98cd1e97287"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_successor_control.py",
+      "bytes": 6407,
+      "sha256": "1c64b1184567adf89379b356524dd5a60306f16fedaaea646d7c341a1936f4cd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_successor_geometry.py",
+      "bytes": 3457,
+      "sha256": "398ab597bfad67fbfce44d1d8dd3c528a448c3f90218b25005b0aa064f809a1b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_navigation_visibility_priority.py",
+      "bytes": 6378,
+      "sha256": "bc462323a120b938418f89d583eb0277f2f5f5b759b6425930af89d26f02c3fd"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_paid_effect_choice.py",
+      "bytes": 3101,
+      "sha256": "2933c9381412707b6fc1a7284a477c47fa17d333c7ae944ba8c97269601e721d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_paid_effect_program.py",
+      "bytes": 2571,
+      "sha256": "eb88055c0a42cdbd65c33b165a89d51f612bac44fd9c0bdde71a458038a17dbf"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_paid_effect_readback.py",
+      "bytes": 3865,
+      "sha256": "30bc54c7d72e7fd036fc924a3d26e6db4e2ffb079c74d1d95167d195f6962fa3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_capture_consistency.py",
+      "bytes": 3405,
+      "sha256": "1291df3768bbc1a6f6fd4e72d20822a2c81a1d26d580fec24248fed5684cea2b"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_clearance_cost.py",
+      "bytes": 5320,
+      "sha256": "6533f483fd78ba753feaef3c099fd3836dfd3f6ab266385d5b1b92eb5f491bfa"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_conflict_second.py",
+      "bytes": 7239,
+      "sha256": "daa19b3e7aa3a1eda358e403f27eff5bc1d2cef83debce8892ee5cef5661046e"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_navigation_belief.py",
+      "bytes": 2933,
+      "sha256": "5744fb88dbd7e59b6f2a338d4b916bcbd5141c4e209c537f46b7ae31739bdb44"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_navigation_memory_choice.py",
+      "bytes": 7504,
+      "sha256": "0e7451e1a2fd0549de1f603fc9bed9f3f6f69ea8ced072dd096639fd96e7b043"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_physical_relay.py",
+      "bytes": 5786,
+      "sha256": "c260aa9ab8c3fd3df1760fd2573840f72e07ec833cffc495094bfe07c99ec1ad"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_physical_relay_candidate.py",
+      "bytes": 5935,
+      "sha256": "a9f93074aa88846f82bfc1c0f4bf5aeb88c83def305dbc3b05db910f46cb8bbe"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_rendezvous_choice.py",
+      "bytes": 6234,
+      "sha256": "2bf002b0e0e991cd62bfe6c68ce9728319484fc73c0f31a44415c440c6c2eed2"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_rendezvous_priority.py",
+      "bytes": 6736,
+      "sha256": "3d2843592602933f4a75d0b9fdf9244d8ac1f72bd5bd74f179cf0d4873b05e7d"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_public_traffic_conflict.py",
+      "bytes": 3389,
+      "sha256": "e38858e734f8415bbf6160df9208412f11474ab05c635a28f955c104afaf1d65"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_response_diverse.py",
+      "bytes": 9791,
+      "sha256": "729ae69e5542e9bd0fbe153b5de863f7013045ea7877124e1386a8c24e3546d3"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_response_diverse_readback.py",
+      "bytes": 5750,
+      "sha256": "2e49e55001437f441c14f6476f08cf80b0c214d1adbe53e6c100d8552f813c94"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_restart.py",
+      "bytes": 6713,
+      "sha256": "8bebfe9ab97e13e421f8f2bfeed28ac91809f3d5e94363f8f00564926b3126ad"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/test_temporal_preimage.py",
+      "bytes": 10737,
+      "sha256": "5ce2027247f68488f8eab894e7abb77f32988f9afdc9abbf7046a3d770002ff5"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/frozen_source/dual_v12_v05_mechanism_restart/verify_navigation_check_preparation.py",
+      "bytes": 2298,
+      "sha256": "afa2fd0d758d0a4c8a5b4b077168b1f4130163de0f0b52d38528355f222cbf96"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/provenance/FREEZE.json",
+      "bytes": 34061,
+      "sha256": "6b659de1cd7717aeb6db9df4f599b2d0a6874723d14d17bfc69817bebc95eba4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/provenance/LINEAGE.json",
+      "bytes": 2432,
+      "sha256": "8cefb0f0f3ad7c66b811a67165dda93f55c3d5dfc12c7aea758528c095c752e4"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/provenance/PARAMETERS.json",
+      "bytes": 1186,
+      "sha256": "ddd8e098da344fc6463373d3e8ac6f22df3a9fe8eb98c81617f9f68b739ea739"
+    },
+    {
+      "path": "methods/2RACE_NATIVE_ARRIVAL_BACKUP/provenance/SOURCE_RECEIPT.json",
+      "bytes": 17868,
+      "sha256": "9c5b854a8fec29937d5fc52aacc7acc438ad8d4b7670cc3d98cfb1817788c047"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_control.py",
+      "bytes": 10570,
+      "sha256": "9490351d5f797d8e6854280e6dd93d4beb8399f601c19418b4eb7a39f7ba8dc0"
+    },
+    {
+      "path": "tests/test_plan_export.py",
+      "bytes": 6574,
+      "sha256": "ec1a02c13ae5cd546168ab94ec10e6f7dae3a415941b477abe0d3e086a5097f2"
+    },
+    {
+      "path": "tests/test_runtime.py",
+      "bytes": 9348,
+      "sha256": "e52f8f505b7670266423f25d69f804415a00bd072e50ee6c401dd8470df15017"
+    },
+    {
+      "path": "tests/test_variants.py",
+      "bytes": 10235,
+      "sha256": "efe7ea92672b4726451f863b53e6af04319b04a5d08ff23d5309bb9fdf743e49"
+    }
+  ]
+}

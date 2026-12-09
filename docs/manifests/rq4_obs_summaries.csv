@@ -1,0 +1,5 @@
+﻿environment,variant,algorithm,actual_bin,mean,std,n_seeds,expected_seeds,seed_ids,n_episodes,n_episodes_in_mean,source_file,metric,direction,best
+PP-O,FULL,2RACE,0.5,26.375906345463818,0.9229716765652834,5,5,"[0, 1, 2, 3, 4]",384,384,PERFORMANCE_B050.csv,Full-episode team return,min,True
+PP-O,SINGLE20,Single-path PGD (20 steps),0.5,31.295246529970665,0.703034584161972,5,5,"[0, 1, 2, 3, 4]",417,417,PERFORMANCE_B050.csv,Full-episode team return,min,False
+TJ-S,FULL,2RACE,0.5,-13.078186435786435,1.999299084552671,5,5,"[0, 1, 2, 3, 4]",126,126,PERFORMANCE_B050.csv,Full-episode team return,min,True
+TJ-S,SINGLE20,Single-path PGD (20 steps),0.5,-9.167313614163614,2.1119226734097607,5,5,"[0, 1, 2, 3, 4]",134,134,PERFORMANCE_B050.csv,Full-episode team return,min,False

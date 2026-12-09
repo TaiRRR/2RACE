@@ -1,0 +1,1 @@
+{"env": {"n_predators": 3, "n_prey": 1, "prey_move": false, "stop_at_prey": true, "max_pos": 5, "obs_dist": 1}, "msg": {"enumerate_actions": false, "discrete_msgs": false, "message_space": 27}}

@@ -1,0 +1,6 @@
+# Server dependency contract. Linux wheels/native behavior are NOT tested locally.
+torch==2.5.1
+numpy==2.2.6
+networkx==3.4.2
+requests==2.32.5
+openpyxl==3.1.5

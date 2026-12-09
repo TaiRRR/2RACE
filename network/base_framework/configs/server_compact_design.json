@@ -1,0 +1,371 @@
+{
+  "status": "DESIGN_ONLY_NOT_RUN",
+  "execution_enabled": false,
+  "local_run_authorized": false,
+  "topology_policy": "Preserve existing topology to avoid adding coverage/model-transfer changes while closing local PILOT.",
+  "edge": {
+    "workers": 19,
+    "controllers": 14,
+    "sources": 12,
+    "horizon": 400,
+    "deadline": 100,
+    "cohort_window": [
+      0,
+      300
+    ],
+    "report_period": 1,
+    "report_cycles": 400,
+    "loads": [
+      0.1,
+      0.17,
+      0.25
+    ],
+    "load_parameter": "lambda",
+    "attack_budget_fraction": 0.5,
+    "attack_attempt_cap": 200,
+    "epsilon": 0.1,
+    "pgd_steps": 20,
+    "pgd_step_size": 0.01
+  },
+  "leo": {
+    "constellation": "Kepler",
+    "satellites": 140,
+    "planes": 7,
+    "satellites_per_plane": 20,
+    "ground_terminals": 4,
+    "horizon_seconds": 8,
+    "deadline_seconds": 1,
+    "cohort_window_seconds": [
+      0,
+      7
+    ],
+    "report_period_seconds": 0.1,
+    "report_cycles": 80,
+    "movementTime": 2,
+    "ndeltas": 1,
+    "loads": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "load_parameter": "Fraction",
+    "block_bits_proposed": 518400,
+    "upstream_block_bits_reference": 64800,
+    "workload_change_warning": "New application-block workload; not trajectory-equivalent to the original small-block simulation. Verify local source value and all generation/service/encoding units. Keep offered bit rate and physical bit-rate definitions. No new local simulation.",
+    "attack_budget_fraction": 0.5,
+    "attack_attempt_cap": 40,
+    "epsilon": 0.1,
+    "pgd_steps": 20,
+    "pgd_step_size": 0.01,
+    "verified_current_block_bits": 64800,
+    "proposed_block_bytes": 64800,
+    "block_size_factor": 8.0
+  },
+  "evaluation": {
+    "victim_seeds": 5,
+    "test_episodes_per_seed_per_load": 10,
+    "load_settings_per_environment": 3,
+    "main_methods": [
+      "CLEAN",
+      "JM",
+      "JW",
+      "CBTS",
+      "MMR",
+      "ML",
+      "NS",
+      "VL",
+      "ST",
+      "PAAD_Report",
+      "FINAL_OURS_UNSPECIFIED"
+    ],
+    "main_evaluations_per_environment": 1650,
+    "main_evaluations_two_environments": 3300,
+    "extra_medium_load_R04_R31_max": 200,
+    "total_evaluation_max": 3500,
+    "training_and_calibration_excluded_from_evaluation_count": true,
+    "old_plan_evaluations_two_environments": 26500,
+    "report_statistics": "Compute episode mean within each victim seed; report mean and sample SD across the five seed means; keep episode data.",
+    "auxiliary_identity_deduplication": "Only if frozen implementation/source/checkpoint/parameters/seed identity is exactly the same as final Ours; names alone never establish equality",
+    "old_plan_reduction_percent": 87.54716981132076,
+    "no_pseudoreplication": "5 seed means are the reported units; retain 10-episode raw distributions. Blocks are not independent episodes. Shared pretraining means adaptation seeds."
+  },
+  "training_initial_resource_draft": {
+    "edge_victim_complete_episodes_per_seed": 120,
+    "leo_victim_complete_episodes_per_seed": 30,
+    "paad_complete_episodes_per_seed_per_environment": 64,
+    "convergence_claim": false,
+    "independent_clean_validation_required": true,
+    "reuse_local_TEST_ONLY_as_formal": false,
+    "mixed_load_training_proposed": true,
+    "execution_authorized": false,
+    "planned_totals_at_five_seeds": {
+      "edge_victim_episodes_max": 600,
+      "edge_victim_native_cycles_max": 240000,
+      "leo_victim_episodes_max": 150,
+      "leo_victim_seconds_max": 1200,
+      "paad_episodes_per_environment_max": 320,
+      "paad_edge_native_cycles_max": 128000,
+      "paad_leo_seconds_max": 2560
+    }
+  },
+  "server": {
+    "physical_gpu_allowed": [
+      1
+    ],
+    "ssh_this_round": false,
+    "parallel_workers": "UNRESOLVED_UNTIL_SERVER_MEASUREMENT",
+    "single_leo_eval_planning_target_seconds": [
+      60,
+      120
+    ],
+    "timing_target_is_measured": false
+  },
+  "local_closeout_separate_plan": {
+    "base_missing_regression_requirements": 20,
+    "optional_current_zero_budget_controls": 2,
+    "conditional_long_clean_controls": 2,
+    "technical_retry_allowance": 4,
+    "new_attempt_cap": 28,
+    "new_training_updates": 0,
+    "old_budget_consumption_retained": {
+      "historical": 96,
+      "fix_R1": 10
+    },
+    "do_not_stack_old_remaining_two": true,
+    "new_native_wall_clock_seconds_cap": 21600,
+    "all_68_current_verification_claimed": false
+  },
+  "DESIGN_ONLY": true,
+  "design_revision": "PILOT_CLOSEOUT_20261016_R1",
+  "implementation_status": "NOT_IMPLEMENTED_FOR_COMPACT_PROFILE",
+  "default_local_profile_modified": false,
+  "production_block_size_modified": false,
+  "source_parameter_mapping": [
+    {
+      "environment": "edge",
+      "field": "topology",
+      "proposed": "19 workers / 14 controllers / 12 sources",
+      "unit": "nodes",
+      "source": "src/tmc_net/edge_runtime.py::_topology; vendor/upstream/peersim_agents/EetherTopologies/network_2_clusters.json",
+      "implementation": "EXISTING_FIXED_TOPOLOGY",
+      "limits": "Adjacency, resource-derived capacities and powers preserved"
+    },
+    {
+      "environment": "edge",
+      "field": "horizon",
+      "proposed": 400,
+      "unit": "native time units / report cycles",
+      "source": "edge_runtime.write_config: CYCLE=1, CYCLES=horizon+1, protocol.mng.cycle=1",
+      "implementation": "EVAL_PARAMETER_EXISTS_NOT_COMPACT_RUN",
+      "limits": "Compact dispatcher and formal training not connected; no 400-cycle instance launched"
+    },
+    {
+      "environment": "edge",
+      "field": "lambda",
+      "proposed": [
+        0.1,
+        0.17,
+        0.25
+      ],
+      "unit": "Poisson tasks per source per native time unit",
+      "source": "edge_runtime.write_config: protocol.clt.taskArrivalRate=.17 and schedules; patched native AbstractClient",
+      "implementation": "NOT_IMPLEMENTED",
+      "limits": "Currently fixed .17 across parsing/reward identity; grid needs consistent explicit wiring"
+    },
+    {
+      "environment": "edge",
+      "field": "deadline_and_cohort",
+      "proposed": {
+        "D": 100,
+        "generated_window": [
+          0,
+          300
+        ],
+        "background_until": 400
+      },
+      "unit": "native time units",
+      "source": "protocol.clt.minDeadline=100; ledger registered measure_end",
+      "implementation": "DESIGN_ONLY",
+      "limits": "Inclusive cohort includes rejected, dropped and unfinished actual IDs"
+    },
+    {
+      "environment": "leo",
+      "field": "constellation",
+      "proposed": {
+        "name": "Kepler",
+        "planes": 7,
+        "per_plane": 20,
+        "satellites": 140,
+        "GT": 4
+      },
+      "unit": "nodes",
+      "source": "SimulationRL.py:create_Constellation Kepler branch; NativeLeo names/inputRL/140 assertion",
+      "implementation": "EXISTING_FIXED_TOPOLOGY",
+      "limits": "600000m altitude / 98.6deg inclination; original RF/ISL graph and action availability"
+    },
+    {
+      "environment": "leo",
+      "field": "horizon_and_reports",
+      "proposed": {
+        "seconds": 8,
+        "report_period": 0.1,
+        "H": 80,
+        "D": 1,
+        "cohort": [
+          0,
+          7
+        ]
+      },
+      "unit": "seconds",
+      "source": "NativeLeo.__init__/advance/finish: current allowed horizons (4,20), H=round(horizon/.1)",
+      "implementation": "NOT_IMPLEMENTED",
+      "limits": "Current constructor rejects 8s; JSON does not bypass guard or instantiate a new environment"
+    },
+    {
+      "environment": "leo",
+      "field": "Fraction",
+      "proposed": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "unit": "dimensionless offered-bit-flow cap fraction",
+      "source": "inputRL.Fraction -> initialize -> Gateway.getTotalFlow; min(population-demand, capacity*fraction) for unbalanced traffic",
+      "implementation": "NOT_IMPLEMENTED",
+      "limits": "NativeLeo inputRL is .5; resolve_release requires .5. Not guaranteed a linear multiplier when demand caps bind"
+    },
+    {
+      "environment": "leo",
+      "field": "block_bits",
+      "proposed": 518400,
+      "current": 64800,
+      "unit": "bits; proposed 64800 bytes",
+      "source": "SimulationRL.py:BLOCK_SIZE; DataBlock.size; BlocksForPickle.size",
+      "implementation": "NOT_IMPLEMENTED",
+      "limits": "New workload identity; current production constant and pilot checkpoints remain unchanged"
+    },
+    {
+      "environment": "leo",
+      "field": "generation",
+      "proposed": "mean=block_bits/(GT.totalAvgFlow/(GT_count-1))",
+      "unit": "seconds; flow is bit/s",
+      "source": "Gateway.timeToFullBlock; NativeLeo independent registered per-GT/destination exponential streams",
+      "implementation": "EXISTING_FORMULA_NEW_SIZE_NOT_WIRED",
+      "limits": "No arbitrary event thinning or reading future arrival plans"
+    },
+    {
+      "environment": "leo",
+      "field": "transmission",
+      "proposed": "uplink=BLOCK_SIZE/dataRate; ISL=block.size/link_rate; downlink=block.size/downRate",
+      "unit": "seconds; link rates bit/s",
+      "source": "Gateway.sendBlock and Satellite.sendBlock; physical-flight patch preserves original service timers",
+      "implementation": "EXISTING_FORMULAS_NEW_SIZE_NOT_WIRED",
+      "limits": "All constructors, service paths, serialization metadata and reconstruction must share new block size"
+    },
+    {
+      "environment": "leo",
+      "field": "movement",
+      "proposed": {
+        "movementTime": 2,
+        "ndeltas": 1,
+        "interior_updates_seconds": [
+          2,
+          4,
+          6
+        ]
+      },
+      "unit": "seconds / dimensionless rotation factor",
+      "source": "NativeLeo module.movementTime/module.ndeltas; native constellation rotate and graph rebuild",
+      "implementation": "EXISTING_2S_RULE_8S_NOT_RUN",
+      "limits": "Verify actual interior updates after authorization; no forced artificial link handover"
+    },
+    {
+      "environment": "leo",
+      "field": "queue_encoding",
+      "proposed": "unchanged infQueue=5000, queueVals=10",
+      "unit": "queued blocks / encoded score",
+      "source": "SimulationRL.py:getDeepSatScore; report normalization score/10 -> victim reinsertion score=10*z",
+      "implementation": "EXISTING_UNCHANGED",
+      "limits": "Encoding threshold is not physical finite buffer; no rescaling to manufacture attack effects"
+    },
+    {
+      "environment": "both",
+      "field": "attacks",
+      "proposed": {
+        "receiver": 1,
+        "external_report": 1,
+        "epsilon": 0.1,
+        "PGD": 20,
+        "step": 0.01,
+        "b": 0.5,
+        "B_edge": 200,
+        "B_leo": 40
+      },
+      "unit": "normalized L2 / cycles",
+      "source": "attacks.py, protocol caches; B=floor(b*H)",
+      "implementation": "CURRENT_PILOT_CHAIN_ONLY",
+      "limits": "Compact scene thresholds and formal training require separate authorized calibration"
+    },
+    {
+      "environment": "both",
+      "field": "training",
+      "proposed": "5 victim seeds; complete mixed-load TRAIN/VAL; frozen test seeds",
+      "unit": "complete episodes",
+      "source": "edge_runtime.train_victim/train_attacker_fix; leo_runtime.train_victim/train_attacker_fix; NativeLeo fixed caps",
+      "implementation": "NOT_IMPLEMENTED",
+      "limits": "Current Edge 2200 steps and LEO2000 decisions/20updates; PAAD2updates are TEST_ONLY, not formal full-horizon training"
+    },
+    {
+      "environment": "both",
+      "field": "device_and_dispatch",
+      "proposed": "physical GPU1 only; measured concurrency",
+      "unit": "device / workers",
+      "source": "leo_runtime._environment CUDA_VISIBLE_DEVICES=-1, CPU/BLAS1; scripts/start_formal.sh blocks execution",
+      "implementation": "NOT_IMPLEMENTED",
+      "limits": "Formal scheduler/profile budgets/GPU1 binding/Linux validation absent; Java/SimPy remain CPU event work"
+    }
+  ],
+  "original_large_plan_preserved": true,
+  "source_lock": "provenance/UPSTREAM_LOCK.json",
+  "final_ours": "UNSPECIFIED",
+  "resources": {
+    "formula": "sum(n_method * measured_seconds_method) + training + calibration + loading + failures",
+    "timing_target_measured": false,
+    "wall_clock_speedup_claim": false,
+    "server_probed": false,
+    "cohort_scenarios": [
+      {
+        "reference": "20s seed3000 actual cohort",
+        "N": 867378,
+        "formula": "N*(7/19)/8",
+        "expected": 39945.03947368421
+      },
+      {
+        "reference": "4s seed2000 actual cohort",
+        "N": 177012,
+        "formula": "N*(7/3)/8",
+        "expected": 51628.5
+      },
+      {
+        "reference": "4s seed2001 actual cohort",
+        "N": 185807,
+        "formula": "N*(7/3)/8",
+        "expected": 54193.708333333336
+      }
+    ],
+    "whole_episode_object_ratio_assumption": "(8/20)/8 = 1/20 at the SAME offered bit/s; not an execution result",
+    "existing_windows_native_peak_examples": [
+      {
+        "shape": "old20s Clean V2",
+        "bytes": 2951090176
+      },
+      {
+        "shape": "current4s Clean2001 V2",
+        "bytes": 1271021568
+      }
+    ],
+    "peak_scope": "Own native child lifetime only, excludes parent/other processes; not a compact or server memory prediction",
+    "startup_model_loading_fixed_overhead_separate": true,
+    "event_log_model_query_geometry_costs_separate": true
+  }
+}

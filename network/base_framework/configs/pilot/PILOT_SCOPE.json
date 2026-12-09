@@ -1,0 +1,12 @@
+{
+  "profile": "LOCAL_PILOT",
+  "source": "configs/experiment_plan.json",
+  "base_short_evals": 64,
+  "formal_shape_smokes": 4,
+  "all_eval_starts_cap": 96,
+  "concurrent_network_workers": 1,
+  "device": "cpu",
+  "threads": 1,
+  "trained_victims": "TEST_ONLY",
+  "formal_execution_enabled": false
+}

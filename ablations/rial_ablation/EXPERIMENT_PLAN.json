@@ -1,0 +1,75 @@
+{
+  "schema": "2RACE_RIAL_TJ_ABLATION_PLAN_V1",
+  "run_name": "RIAL_TJ_ABLATION_B050_5SEED_R1",
+  "native_method": "2RACE_NATIVE_ARRIVAL_BACKUP",
+  "system": "RIAL",
+  "environments": [
+    "TJ-S",
+    "TJ-L"
+  ],
+  "variants_by_environment": {
+    "TJ-S": [
+      "FULL",
+      "NO_RESPONSE"
+    ],
+    "TJ-L": [
+      "FULL",
+      "NO_RESPONSE"
+    ]
+  },
+  "models": [
+    "model_0",
+    "model_1",
+    "model_2"
+  ],
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "episodes_per_seed_per_model": 50,
+  "total_episodes": 3000,
+  "q_key": 0.5,
+  "q_semantics": "original threshold-table index; NOT actual attack-rate bin",
+  "weighted_thresholds": {
+    "TJ-S": {
+      "model_0": 0.0689,
+      "model_1": 0.25358,
+      "model_2": 0.11516
+    },
+    "TJ-L": {
+      "model_0": 0.52215,
+      "model_1": 0.11635,
+      "model_2": 0.11248
+    }
+  },
+  "threshold_source": "RTX3090_SERVER_2RACE_DIRECT_R1/data/obs_baseline_template.jsonl.gz: RIAL, q=0.5, phis.weighted",
+  "initial_states": "new fixed paired evaluation namespace; not the historical formal250 initial-state IDs",
+  "report_bin": 0.5,
+  "report_bin_condition": "3*T < 8*A < 5*T",
+  "rate_numerator": "inherited trigger count",
+  "rate_denominator": "actual environment transitions",
+  "rate_control": "original frozen q=0.5 threshold; no forced scheduling or outcome-based resampling",
+  "all_episode_results_retained": true,
+  "paired_views": [
+    "BOTH_IN_BIN_050_CONDITIONAL",
+    "ALL_REGISTERED_EPISODES_SAME_THRESHOLD"
+  ],
+  "pgd_budget_per_trigger": 20,
+  "pgd_step_size": 0.1,
+  "perturbation_L2_radius": 1.0,
+  "physical_gpu": 1,
+  "concurrent_workers": 1,
+  "monitor_seconds": 5,
+  "training": false,
+  "victim_models_frozen": true,
+  "random_namespace": "2RACE_RIAL_TJ_ABLATION_20261124_V1",
+  "seeds_are": "independent evaluation batches, not training seeds",
+  "no_response_intervention": "keep original response/model evaluation evidence; suppress replacement of the reserved second search request",
+  "shared_task_model_and_candidate_evaluation": "retained in both variants",
+  "checkpoint_retention": 3,
+  "episode_results_retention": "ALL",
+  "resume": "skip atomic complete commits; replay interrupted episode from its original random plan"
+}

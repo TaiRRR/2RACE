@@ -1,0 +1,16 @@
+{
+  "algorithm": "V05_TARGET_MARGIN",
+  "status": "EXACT_FROZEN_CORE_SOURCE_BYTES",
+  "objective": "min(Qc-max_other_Q,0), only explicit requested target constructions",
+  "q": 0.2,
+  "outer_gate": "native JW weighted q=.2",
+  "geometry": "original V12 request_coverage",
+  "budget": "two requests10+10; one request20; no request native weighted20",
+  "initialization": "original geometric unit direction; original native random W fallback",
+  "final_selection": "normal Q regret of actual native OBS env index / RIAL full joint index",
+  "legality": "FLOAT32_FEASIBLE total L2<=1; one received message, original final only",
+  "modified_core_source_files": [],
+  "server_only_adapter_files": "src/v05server",
+  "training": 0,
+  "new_versions": 0
+}

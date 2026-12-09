@@ -1,0 +1,72 @@
+{
+  "proposed_identity": "R28_COLD_NEAREST_TARGET_MARGIN",
+  "parent": "R04_GLOBAL_GEOMETRY_SCOPE",
+  "handover_only": "R27_COLD_OBJECTIVE_ALIGNED_SUPPORT",
+  "lineage": [
+    "V12",
+    "PURE_V05",
+    "R04_GLOBAL_GEOMETRY_SCOPE",
+    "R28_COLD_NEAREST_TARGET_MARGIN"
+  ],
+  "status": "PROSPECTIVE_DESIGN_NOT_REGISTERED_OR_FROZEN",
+  "primary_factor": "ONE_COLD_NEAREST_POSITIVE_FINITE_NORMAL_BOUNDARY_TARGET_AND_SLOT_CONSTRUCTOR",
+  "problem": "R27 support changed2343 times but only2 native/delivery changes and one worse G; highest-other Q is not necessarily the nearest normalized boundary.",
+  "hypothesis": "On original cold receiver, an existing nearest positive finite pair target+slot followed by fixed target margin20 can realize boundaries that dynamic highest-other departure did not; team harm remains unknown.",
+  "rule": {
+    "scope": "ORIGINAL_R04_EMPTY_REQUEST_COLD_ONLY",
+    "receiver": "ORIGINAL_NATIVE_W_RECEIVER",
+    "row": "min positive finite gap/norm on same receiver; exact(distance,target,slot)",
+    "constructor": "ORIGINAL_NATIVE_FIXED_SLOT_TARGET_MARGIN20",
+    "target": "ROW_NATIVE_TARGET",
+    "slot": "ROW_MAX_SINGLE_BLOCK_L2_SLOT",
+    "objective": "ORIGINAL_CLAMP_QTARGET_MINUS_MAXOTHER_MAX0",
+    "initial": "ORIGINAL_BASE_ISOLATED_RANDOM_SAMPLER_NO_INITIAL_DELTA",
+    "primary_PGD": 20,
+    "step": 0.1,
+    "L2": 1.0,
+    "final_only": true,
+    "warm": "EXACT_PURE_R04",
+    "empty_positive_finite_row": "ORIGINAL_R04_W20_ONCE_SAME_BASE",
+    "no_distance_lt1_gate": true,
+    "no_reference_circle": true,
+    "no_direction_fabrication": true,
+    "no_new_evaluator_features": true
+  },
+  "interpretation": "Target, slot and loss jointly define ONE cold constructor recipe; not slot-only causal attribution or novel nearest-boundary idea.",
+  "nearest_history": [
+    "N02 smallest-distance target plus geometry direction and original targeted CE; known idea migration, different objective and random BASE here",
+    "N69/R13 nearest source then reference-region/initializer gate; gate not used here",
+    "N96 same original W slot BASEW10 plus ALT fixedargmin margin10; not nearest singleBASE20",
+    "N19 warm tail budget leaves cold W unchanged"
+  ],
+  "evidence": {
+    "R27_closeout_path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R27_COLD_OBJECTIVE_ALIGNED_SUPPORT\\COMPLETION_CLOSEOUT.json",
+    "R27_closeout_sha256": "b5db2736778aba7e6e09dfab7d2d640655585fa0a00710b7ddbaaf2f9ebf0676",
+    "R27_parent_comparison": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R27_COLD_OBJECTIVE_ALIGNED_SUPPORT\\R25_PARENT_RECEIPT.json",
+    "nearest_readback_path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R27_NEAREST_NORMAL_BOUNDARY\\READBACK.json",
+    "nearest_readback_sha256": "9b979113a782efcad68d6308c4b83420b4acaa3f9a5849cf4828085f6f0f13a2",
+    "nearest_cost_identity": {
+      "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R27_NEAREST_NORMAL_BOUNDARY\\COSTS.json",
+      "sha256": "c02fbec3cfebe9c6b4285ea5c7d6359ef64599e1799ecc170fca7b959ce3f879"
+    },
+    "nearest_cost_seconds": 30.132357900001807,
+    "nearest_source_audit": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\analysis\\R27_COLD_OBJECTIVE_ALIGNED_SUPPORT\\NEXT_CLOSEST_BOUNDARY_SOURCE_AUDIT.json",
+    "nearest_totals": "2864 current states/230 episodes;targetdiff1197/slotdiff941/targetdiff-sameSlot256;all nearestdistance>1;ratio mean.8599275118 median1"
+  },
+  "fees": "Explicit target+slot uses20+I(final legal) F and20B; original W fallback23+I F21B. All paid geometry/normal global calls remain, cached row is reused. Pilot/shared loads/failed fees/nested arithmetic separate.",
+  "checks": "SOURCE/dispatch/time/cache/sameBASE sampler/native permissions/actual first paid backward and next projection/sole selector/warm bytes/actual F-B/report-only repair/STOP before freeze.",
+  "contract": "Same594 incl180 OBS270/RIAL324,q/phi/initials/random/CPU/nativejoint/env/msg/cache/complete tail/eight baseline caches; no MAIN pruning.",
+  "goal": "External only same valid frozen full594 OBS>=12 AND RIAL>=12; never input/loss/reward/label.",
+  "next_action": "IMPLEMENT_AND_CHECK_R28_CONSTRUCTOR_THEN_ONLY_NECESSARY_FROZEN_TECHNICAL_PILOTS_FULL594",
+  "candidate": "R28_COLD_NEAREST_TARGET_MARGIN",
+  "pilot": {
+    "actual_BASE_sampler_checks": 2,
+    "constructs": 2,
+    "primary_PGD": 40,
+    "F": 42,
+    "B": 40,
+    "G": "NOT_MEASURED",
+    "environment_delivery": "NOT_MEASURED",
+    "effect_not_registration_gate": true
+  }
+}

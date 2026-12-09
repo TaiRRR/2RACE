@@ -1,0 +1,8 @@
+{
+  "candidate": "2RACE_NATIVE_ARRIVAL_BACKUP",
+  "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+  "latest_before_registration": 100,
+  "prototype_sha256": "46bad509bd444e5a9c7eebbc638e458f18ba2647f24d5a00af235fa62b994a97",
+  "formal_sha256": "59c4ef242d5d7f0d149a60288477a2b275f0cb0cafd9add8921ede57bd6f9078",
+  "difference": "PROPOSAL identity only; two paid complete-construction checks and saved audit bind exact prototype."
+}

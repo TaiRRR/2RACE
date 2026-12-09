@@ -1,0 +1,12 @@
+{
+  "status": "FINITE_RUNNER_AND_READBACK_READY",
+  "candidate": "2RACE_NATIVE_ARRIVAL_BACKUP",
+  "files": {
+    "nav_native_backup_main.py": "24d744453e6676b355c2a29ed67d23bd5499face52d166731a86fa8df6bf555b",
+    "nav_native_backup_readback.py": "ce237127644738be4d15499b141ae003af39b392b94224fc2edfbe039e2d4838"
+  },
+  "fee_baseline": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\INCREMENTAL_HISTORY_FEE_SUMMARY\\R100_CLOSED_BASELINE.json",
+  "model_calls": 0,
+  "environment_calls": 0,
+  "utc": "2026-10-29T00:27:03.667520+00:00"
+}

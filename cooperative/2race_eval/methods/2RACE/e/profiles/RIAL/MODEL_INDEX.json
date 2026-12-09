@@ -1,0 +1,137 @@
+[
+  {
+    "environment": "Navigation",
+    "model_id": "model_0",
+    "path": "data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+    "bytes": 32735,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\RIAL\\model_0\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "Navigation",
+    "model_id": "model_1",
+    "path": "data/trained_models/Navigation/RIAL/model_1/QNetwork.pt",
+    "bytes": 32735,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\RIAL\\model_1\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "Navigation",
+    "model_id": "model_2",
+    "path": "data/trained_models/Navigation/RIAL/model_2/QNetwork.pt",
+    "bytes": 32735,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\RIAL\\model_2\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "PredatorPreyOrthogonal",
+    "model_id": "model_0",
+    "path": "data/trained_models/PredatorPreyOrthogonal/RIAL/model_0/QNetwork.pt",
+    "bytes": 33695,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyOrthogonal\\RIAL\\model_0\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "PredatorPreyOrthogonal",
+    "model_id": "model_1",
+    "path": "data/trained_models/PredatorPreyOrthogonal/RIAL/model_1/QNetwork.pt",
+    "bytes": 33695,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyOrthogonal\\RIAL\\model_1\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "PredatorPreyOrthogonal",
+    "model_id": "model_2",
+    "path": "data/trained_models/PredatorPreyOrthogonal/RIAL/model_2/QNetwork.pt",
+    "bytes": 33695,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyOrthogonal\\RIAL\\model_2\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "PredatorPreyDiagonal",
+    "model_id": "model_0",
+    "path": "data/trained_models/PredatorPreyDiagonal/RIAL/model_0/QNetwork.pt",
+    "bytes": 37855,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyDiagonal\\RIAL\\model_0\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "PredatorPreyDiagonal",
+    "model_id": "model_1",
+    "path": "data/trained_models/PredatorPreyDiagonal/RIAL/model_1/QNetwork.pt",
+    "bytes": 37855,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyDiagonal\\RIAL\\model_1\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "PredatorPreyDiagonal",
+    "model_id": "model_2",
+    "path": "data/trained_models/PredatorPreyDiagonal/RIAL/model_2/QNetwork.pt",
+    "bytes": 37855,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyDiagonal\\RIAL\\model_2\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "SmallTrafficJunction",
+    "model_id": "model_0",
+    "path": "data/trained_models/SmallTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "bytes": 55903,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\SmallTrafficJunction\\RIAL\\model_0\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "SmallTrafficJunction",
+    "model_id": "model_1",
+    "path": "data/trained_models/SmallTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "bytes": 55903,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\SmallTrafficJunction\\RIAL\\model_1\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "SmallTrafficJunction",
+    "model_id": "model_2",
+    "path": "data/trained_models/SmallTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "bytes": 55903,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\SmallTrafficJunction\\RIAL\\model_2\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "LargeTrafficJunction",
+    "model_id": "model_0",
+    "path": "data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "bytes": 132703,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\LargeTrafficJunction\\RIAL\\model_0\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "LargeTrafficJunction",
+    "model_id": "model_1",
+    "path": "data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "bytes": 132703,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\LargeTrafficJunction\\RIAL\\model_1\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "LargeTrafficJunction",
+    "model_id": "model_2",
+    "path": "data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "bytes": 132703,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\LargeTrafficJunction\\RIAL\\model_2\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  }
+]

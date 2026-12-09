@@ -1,0 +1,27 @@
+{
+  "revision": "PILOT_FIX_20261016_R1",
+  "mode": "pilot_fix",
+  "decode_version": "EXACT_REPORT_DECODE_V3",
+  "physical_revision": "PHYSICAL_FLIGHT_V2",
+  "edge_java_jar": "runtime/edge_fix/PILOT_FIX_20261016_R1/tmc-peersim.jar",
+  "edge_response_snapshot": true,
+  "edge_reward_trace": true,
+  "edge_arrival_lambda": 0.17,
+  "fraction": 0.5,
+  "device": "cpu",
+  "threads": 1,
+  "objective": {
+    "name": "COHORT_CLIPPED_COST_TRACE_V1",
+    "gamma": 1,
+    "cohort_rule": "[0,horizon-D] inclusive; actual generated IDs, including failed objects",
+    "normalization": "completed actual cohort N*D, applied to the complete collected reward trace only before PPO",
+    "online_labels": "Only actual delivered delay<=D or deadline reached. No future reads at choose.",
+    "terminal": "Real horizon must cover all registered deadlines; empty or unsettled cohort fails",
+    "victim_native_reward": "Unchanged; logged separately from attacker objective",
+    "future_ours": "Same registered task objective required; Ours implementation/release not selected"
+  },
+  "formal_execution_authorized": false,
+  "formal_executable": false,
+  "linux_smoke": "NOT_RUN",
+  "RTX 3090 server": "NOT_RUN"
+}

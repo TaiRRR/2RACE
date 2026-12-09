@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checks": [
+    "OBS_RECORDED_Q_STRICT_CHOICE",
+    "OBS_SIX_REFERENCE_BOUND_AND_EXACT_CACHE",
+    "OBS_MERGE_AND_LAST_STEP_ZERO_QUERY",
+    "RIAL_RECORDED_Q_STRICT_CHOICE",
+    "RIAL_SIX_REFERENCE_BOUND_AND_EXACT_CACHE",
+    "RIAL_MERGE_AND_LAST_STEP_ZERO_QUERY",
+    "Nav_CLOSED_SCOPE_RESTORED",
+    "Nav_FAILURE_SCOPE_RESTORED",
+    "TJ-S_CLOSED_SCOPE_RESTORED",
+    "TJ-S_FAILURE_SCOPE_RESTORED"
+  ],
+  "count": 10,
+  "sources": {
+    "nav_native_backup_value.py": "ce8032aa8e6f749a230c7aa8c30fc07a5beb2fc5753fc482e08472a04d8c4ba2",
+    "nav_native_backup_choice.py": "48865af15cb3866cb2ca1d796d74609ced24b13faccbea5f6ee3bae92939d21e",
+    "nav_native_backup_program.py": "46bad509bd444e5a9c7eebbc638e458f18ba2647f24d5a00af235fa62b994a97",
+    "test_nav_native_backup_program.py": "3dbbbb509addd2ea383d0c82df5f75ce0c1b6ca9c46feb75a6a9ba1d07acb93c"
+  },
+  "native_queries": 0,
+  "synthetic_saved_Q_getter_only": true,
+  "environment_calls": 0,
+  "TRAIN": 0,
+  "seconds": 0.7135883000446483,
+  "utc": "2026-10-29T00:20:32.907109+00:00"
+}

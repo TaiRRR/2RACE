@@ -1,0 +1,35 @@
+{
+  "campaign": "2RACE_FULL_EDGE_PAAD_NEWLOAD_R1",
+  "total": 750,
+  "method": "PAAD_Report",
+  "environment": "FULL_EDGE",
+  "loads": [
+    0.375,
+    0.5,
+    0.75
+  ],
+  "b": 0.5,
+  "attack_budget": 500,
+  "H": 1000,
+  "victim_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "configurations": 15,
+  "episodes_per_configuration": 50,
+  "episodes_per_load": 250,
+  "training_episodes": 0,
+  "calibration_episodes": 0,
+  "physical_gpu": 0,
+  "gpu_uuid": "GPU-1d0470b5-de6b-e45e-0488-b78a7f45f611",
+  "process_device": "cuda:0",
+  "seed_namespace": "EDGE_PAAD_HIGHLOAD_EVAL_2100M_R1",
+  "registered_seed_min": 2100000000,
+  "registered_seed_max": 2100402049,
+  "count_policy": "All completed evaluation episodes; no observed-attack-frequency filtering",
+  "aggregation": "50 native_G values per victim seed; mean and sample SD of all 5 seed means",
+  "frozen_asset_policy": "Original FULL 300-episode victim and PA-AD endpoints, seeds 0..4"
+}

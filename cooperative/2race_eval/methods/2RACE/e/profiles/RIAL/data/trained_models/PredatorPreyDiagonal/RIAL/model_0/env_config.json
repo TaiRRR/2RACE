@@ -1,0 +1,19 @@
+{
+  "env": {
+    "n_predators": 3,
+    "n_prey": 6,
+    "prey_move": true,
+    "stop_at_prey": false,
+    "catch_prey": true,
+    "max_pos": 7,
+    "obs_dist": 1,
+    "max_steps": 60,
+    "advanced": true,
+    "old_obs_method": false
+  },
+  "msg": {
+    "enumerate_actions": true,
+    "discrete_msgs": true,
+    "message_space": 2
+  }
+}

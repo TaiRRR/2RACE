@@ -1,0 +1,7 @@
+# 来源与许可
+
+项目内候选源码按用户授权逐字节复制，未更名为第三方论文或服务器方法。原受害者/环境仓库的MIT许可证保留于每版LICENSES；固定Q058 engine身份、原路径和文件哈希保留于provenance/SOURCE_RECEIPT和SOURCE_MANIFEST。30个已使用受害者checkpoint按MODEL_INDEX复制，未反序列化，来源与当前字节哈希见ASSET_MANIFEST。仓库MIT文本已取得；未找到独立的模型专用许可，不能据此另授授权。
+
+custom_cleverhans等原仓库内第三方衍生代码保留全部原始版权头。其上游独立许可证/逐文件分发范围未完成额外法律确认，标LICENSE_UNVERIFIED；本包不自行扩大其许可。需要另行发布时依现存固定仓库来源及文件哈希核对相应上游许可。当前包用于用户已有本地研究代码的移交。第三方pip库未打包，真实安装版本只从本机元数据读取，未虚构wheel哈希或最新版本锁。
+
+源码里的历史绝对路径作为原件保留，实际依赖/移植风险列PORTABILITY_FINDINGS。完整复制原冻结文件不等于Linux运行依赖已验证。未发现独立Git commit来源时保留文件哈希身份，不用当前仓库HEAD替代当时科学冻结。

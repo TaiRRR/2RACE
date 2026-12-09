@@ -1,0 +1,29 @@
+[
+  {
+    "environment": "LargeTrafficJunction",
+    "model_id": "model_0",
+    "path": "data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+    "bytes": 132703,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\LargeTrafficJunction\\RIAL\\model_0\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "LargeTrafficJunction",
+    "model_id": "model_1",
+    "path": "data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+    "bytes": 132703,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\LargeTrafficJunction\\RIAL\\model_1\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  },
+  {
+    "environment": "LargeTrafficJunction",
+    "model_id": "model_2",
+    "path": "data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+    "bytes": 132703,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\LargeTrafficJunction\\RIAL\\model_2\\QNetwork.pt",
+    "copy_exact": true,
+    "communication": "RIAL"
+  }
+]

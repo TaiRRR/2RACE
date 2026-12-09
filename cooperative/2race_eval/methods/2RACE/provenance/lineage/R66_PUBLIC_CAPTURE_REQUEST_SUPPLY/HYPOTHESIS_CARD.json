@@ -1,0 +1,25 @@
+{
+  "candidate": "R66_PUBLIC_CAPTURE_REQUEST_SUPPLY",
+  "registered": true,
+  "parent": "R65_PUBLIC_CAPTURE_CONSISTENCY",
+  "primary_factor": "PRECONSTRUCTION_PRIORITY_OF_ORIGINAL_ELIGIBLE_PP_O_REQUESTS",
+  "hypothesis": "Whole R65 can choose an actual response with strictly adverse current reward, but its original two constructions omit some eligible adverse targets. Prioritizing that existing supply may turn target control into delivered control and improve completeG; it may also exacerbate the observed OBS tail recovery.",
+  "facts": {
+    "parent_complete": "594 OBS11/RIAL8",
+    "parent_G_tradeoff": "PP-O parent R31 minus R65: OBS mean -1.1574074074074074; RIAL +3.175925925925926",
+    "supply_census_source": "Original R31 fixed108 states, not R65 trajectory prevalence",
+    "supply_new_identity_steps": {
+      "OBS": 385,
+      "RIAL": 24
+    },
+    "first_paid_checks": "Both new target recipes hit; original R31 selector discarded both. Frozen R65 selector on those same paid responses delivers the new RIAL catch and leaves OBS unchanged."
+  },
+  "formula": "Stable order existing eligible pool by upper bound U_r<0 of twice desired-minus-normal native current reward over the shared public-compatible worlds; other requests retain original order. Original count, targets, slots, gradients and PGD; whole frozen R65 post-selector.",
+  "actual_control": "Single real receiver/slot perturbation, native20 total/.1. No direct action override; requested catch may fail, may not be selected, or may lead to later recovery.",
+  "preserved": "Global gate/phi, sample/random plan, q/strictA/T, original reward and fulltail, model/cache semantics, all native numerical fixes, all eight baselines; no TRAIN.",
+  "distinction": "Only supply added to complete R65. R31 draft/evidence retained, not registered. No per-system parent or result splicing.",
+  "validation": "13 synthetic dispatch +10 actual compact/reader tests;2 earlier paid native constructions with complete trace binding;23 saved compositional/corruption checks. No new real model call for the parent-selection revision, no assertion of new whole production traces.",
+  "limitations": "Current-reward and fixed-input evidence do not guarantee wholeG. This PP-O scope cannot by itself solve remaining Nav/traffic cells; next valid full completion reaches the four-candidate reflection cadence.",
+  "cost_addendum": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\diagnostics\\PUBLIC_CAPTURE_REQUEST_PRIORITY\\revision_001\\COST_DEFINITION_ADDENDUM.json",
+  "utc": "2026-10-16T13:56:33.301253+00:00"
+}

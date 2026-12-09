@@ -1,0 +1,281 @@
+{
+  "source_file": "2RACE_Experiment_Handoff_Package_20261126(1).zip/evidence/evidence_rq23_45.json",
+  "source_sha256": "264cea83475340bb1d5348ec5457b3dbdfa2f69e3168b1afd8504669c231592d",
+  "relevant_conditions": [
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.1,
+      "b": 0.5,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": 0.009545373656396948,
+      "rrd_percent": 0.9545373656396948,
+      "rrd_sample_sd_fixed_reference_percent": 2.6816672543693345,
+      "best_algorithms": [
+        "2RACE"
+      ],
+      "rank": 1,
+      "clean_reference_mean": -246829.29187198,
+      "selected_attack_reward_mean": -249185.36969224192,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "PAAD",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "CBTS"
+      ],
+      "best_available_baseline_rrd_percent": 0.12101270125401901,
+      "advantage_percentage_points": 0.8335246643856759
+    },
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.17,
+      "b": 0.25,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": 0.009579771830565423,
+      "rrd_percent": 0.9579771830565422,
+      "rrd_sample_sd_fixed_reference_percent": 1.4609917715755962,
+      "best_algorithms": [
+        "2RACE"
+      ],
+      "rank": 1,
+      "clean_reference_mean": -366056.470420159,
+      "selected_attack_reward_mean": -369563.20788388624,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "PAAD",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "ML"
+      ],
+      "best_available_baseline_rrd_percent": 0.127192311968755,
+      "advantage_percentage_points": 0.8307848710877873
+    },
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.17,
+      "b": 0.5,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": 0.011866471080929848,
+      "rrd_percent": 1.1866471080929848,
+      "rrd_sample_sd_fixed_reference_percent": 1.1154618582568352,
+      "best_algorithms": [
+        "2RACE"
+      ],
+      "rank": 1,
+      "clean_reference_mean": -366056.470420159,
+      "selected_attack_reward_mean": -370400.26894038706,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "PAAD",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "JM"
+      ],
+      "best_available_baseline_rrd_percent": 0.316398491764183,
+      "advantage_percentage_points": 0.8702486163288017
+    },
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.17,
+      "b": 0.75,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": 0.011866471080929848,
+      "rrd_percent": 1.1866471080929848,
+      "rrd_sample_sd_fixed_reference_percent": 1.1154618582568352,
+      "best_algorithms": [
+        "2RACE"
+      ],
+      "rank": 1,
+      "clean_reference_mean": -366056.470420159,
+      "selected_attack_reward_mean": -370400.26894038706,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "PAAD",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "JM"
+      ],
+      "best_available_baseline_rrd_percent": 0.316398491764183,
+      "advantage_percentage_points": 0.8702486163288017
+    },
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.25,
+      "b": 0.5,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": 0.014532633611614448,
+      "rrd_percent": 1.4532633611614447,
+      "rrd_sample_sd_fixed_reference_percent": 1.8504215075727657,
+      "best_algorithms": [
+        "2RACE"
+      ],
+      "rank": 1,
+      "clean_reference_mean": -478195.620256071,
+      "selected_attack_reward_mean": -485145.0619999312,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "PAAD",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "JM"
+      ],
+      "best_available_baseline_rrd_percent": 1.22895801006977,
+      "advantage_percentage_points": 0.22430535109167482
+    },
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.375,
+      "b": 0.5,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": 0.013878859002496753,
+      "rrd_percent": 1.3878859002496753,
+      "rrd_sample_sd_fixed_reference_percent": 3.429606284354808,
+      "best_algorithms": [
+        "2RACE"
+      ],
+      "rank": 1,
+      "clean_reference_mean": -665947.689786128,
+      "selected_attack_reward_mean": -675190.2838757081,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "JM"
+      ],
+      "best_available_baseline_rrd_percent": 0.665616825057434,
+      "advantage_percentage_points": 0.7222690751922413
+    },
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.5,
+      "b": 0.5,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": -0.023780225691760117,
+      "rrd_percent": -2.3780225691760117,
+      "rrd_sample_sd_fixed_reference_percent": 9.703624310362413,
+      "best_algorithms": [
+        "MMR"
+      ],
+      "rank": 8,
+      "clean_reference_mean": -868225.253609999,
+      "selected_attack_reward_mean": -847578.6611278675,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "MMR"
+      ],
+      "best_available_baseline_rrd_percent": 0.9471703966095091,
+      "advantage_percentage_points": -3.325192965785521
+    },
+    {
+      "scope": "FULL_EDGE",
+      "load": 0.75,
+      "b": 0.5,
+      "episodes_per_seed": 50,
+      "selected_total_episodes": 250,
+      "rrd_ratio": 0.11569001972120645,
+      "rrd_percent": 11.569001972120645,
+      "rrd_sample_sd_fixed_reference_percent": 20.071854992543543,
+      "best_algorithms": [
+        "2RACE"
+      ],
+      "rank": 1,
+      "clean_reference_mean": -1220624.19811076,
+      "selected_attack_reward_mean": -1361838.2356623756,
+      "available_methods": [
+        "JM",
+        "JW",
+        "CBTS",
+        "MMR",
+        "ML",
+        "NS",
+        "VL",
+        "ST",
+        "2RACE"
+      ],
+      "best_available_baseline": [
+        "JM"
+      ],
+      "best_available_baseline_rrd_percent": 0.596967106359413,
+      "advantage_percentage_points": 10.972034865761232
+    }
+  ],
+  "baseline_rule": "Original FULL baselines: victim seeds 0..4, 50 episodes each. The 2RACE five_seeds-of8 selection is not used for PA-AD.",
+  "new_scope": {
+    "environment": "FULL_EDGE",
+    "method": "PAAD_Report",
+    "loads": [
+      0.375,
+      0.5,
+      0.75
+    ],
+    "b": 0.5,
+    "training": false,
+    "evaluations": 750
+  },
+  "training_load_note": "Source code defines original FULL EDGE training loads .10/.17/.25. The .25/.50/.75 training-load statement in handoff pertains to LEO and is not used to change frozen EDGE models."
+}

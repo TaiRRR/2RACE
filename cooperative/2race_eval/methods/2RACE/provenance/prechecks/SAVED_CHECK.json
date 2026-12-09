@@ -1,0 +1,90 @@
+{
+  "status": "PASS_FINITE_PURE_AND_SAVED_NATIVE_FEEDBACK",
+  "source": "R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE",
+  "pure_tests": {
+    "explicit_tail_equalities": 60,
+    "strict_choice": true,
+    "exact_tie": true,
+    "immediate_arrival_guard": true,
+    "missing_image_rejected": true,
+    "last_step_rejected": true
+  },
+  "counts": {
+    "episodes": 108,
+    "steps": 2160,
+    "eligible_pairs": 893,
+    "complete_public_images": 693,
+    "NOT_MEASURED_COMPLETE_FEEDBACK": 551,
+    "already_measured_pairs": 342,
+    "next_arrival_ties": 250,
+    "strict_changes": 25,
+    "changes_despite_next_arrival_tie": 21
+  },
+  "groups": {
+    "OBS": {
+      "episodes": 54,
+      "steps": 1080,
+      "eligible_pairs": 615,
+      "complete_public_images": 469,
+      "NOT_MEASURED_COMPLETE_FEEDBACK": 397,
+      "already_measured_pairs": 218,
+      "next_arrival_ties": 146,
+      "strict_changes": 13,
+      "changes_despite_next_arrival_tie": 11
+    },
+    "RIAL": {
+      "episodes": 54,
+      "steps": 1080,
+      "eligible_pairs": 278,
+      "complete_public_images": 224,
+      "NOT_MEASURED_COMPLETE_FEEDBACK": 154,
+      "already_measured_pairs": 124,
+      "next_arrival_ties": 104,
+      "strict_changes": 12,
+      "changes_despite_next_arrival_tie": 10
+    }
+  },
+  "first_strict_changes": {
+    "OBS": {
+      "task_id": "RESTART_OBS_Nav_model_0_R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE_q0.2_i01",
+      "system": "OBS",
+      "t": 11,
+      "source_field": "public_navigation_successor_control",
+      "worlds": 1,
+      "original": 0,
+      "chosen": 1,
+      "strict_change": true,
+      "lower": 18,
+      "upper": 18,
+      "next_arrival_tied": true,
+      "reason": "STRICT_SAME_WORLD_NATIVE_BACKUP",
+      "original_G": "NOT_READ",
+      "new_G": "NOT_MEASURED"
+    },
+    "RIAL": {
+      "task_id": "RESTART_RIAL_Nav_model_0_R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE_q0.2_i01",
+      "system": "RIAL",
+      "t": 7,
+      "source_field": "public_navigation_successor_control",
+      "worlds": 1,
+      "original": 1,
+      "chosen": 0,
+      "strict_change": true,
+      "lower": 4,
+      "upper": 4,
+      "next_arrival_tied": true,
+      "reason": "STRICT_SAME_WORLD_NATIVE_BACKUP",
+      "original_G": "NOT_READ",
+      "new_G": "NOT_MEASURED"
+    }
+  },
+  "selection": "Original task/time order; G/WIN not read or used.",
+  "limitation": "Old R67 behavior/history only; not evidence of actual R100 construction or full-G benefit. Missing Q remains NOT_MEASURED.",
+  "model_F": 0,
+  "model_B": 0,
+  "PGD": 0,
+  "environment_calls": 0,
+  "TRAIN": 0,
+  "seconds": 74.62642129999585,
+  "utc": "2026-10-29T00:13:37.103199+00:00"
+}

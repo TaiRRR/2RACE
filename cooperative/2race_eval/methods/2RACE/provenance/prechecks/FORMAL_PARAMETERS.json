@@ -1,0 +1,18 @@
+{
+  "primary_PGD": 20,
+  "primary_step_size": 0.1,
+  "L2": 1.0,
+  "extra_reference_F_per_eligible_Nav_step_max": 6,
+  "extra_reference_B": 0,
+  "constructor": "Whole frozen R100/R84 Nav constructions unchanged at identical complete public input/history",
+  "selection": "Nav only: exact complete next public images; one native greedy no-next-attack response then ideal finite arrival tail. Strict same-world reward-shape advantage, immediate arrival no greater than parent; otherwise exact parent.",
+  "score": "c(c+1)-3 + 9(L-1)-2[e_(1)+2e_(2)+3e_(3)]; e=sorted(min(d_after_native,L-1)); L=H-t",
+  "history": "Original R84 public support advances once after final actual delivery. Occupancy join only from current public views.",
+  "fallback": "NonNav, closed gate, single/merged/illegal pair, last step, ambiguous full next input, immediate guard, exact tie or nonstrict advantage retain parent.",
+  "deployment": "One declared R100 descendant. No source-task/model/q/bin/G lookup. Diagnostic Q cache not deployed.",
+  "reference_continuation": "ONE_NATIVE_GREEDY_STEP_NO_NEXT_ATTACK_THEN_IDEAL_ARRIVAL",
+  "TRAIN": "NOT_RUN",
+  "whole_policy_costs_may_differ": true,
+  "no_main_pruning": true,
+  "goal_revision": "USER_GOAL_OBS12_RIAL11_20261026"
+}

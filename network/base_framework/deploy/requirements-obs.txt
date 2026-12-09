@@ -1,0 +1,9 @@
+# Original Q network runtime in its own environment; no global install.
+torch==2.5.1
+numpy==1.26.4
+scipy==1.13.1
+gymnasium==1.3.0
+pettingzoo==1.27.0
+pygame==2.6.1
+cleverhans==4.0.0
+openpyxl==3.1.5

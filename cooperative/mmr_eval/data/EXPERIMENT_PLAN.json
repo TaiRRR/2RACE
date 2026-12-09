@@ -1,0 +1,273 @@
+{
+  "schema": "MMR_TJL_FIXED2250_FROZEN_PROPOSAL_V1",
+  "scope": "RIAL/MMR/TJ-L supplemental fixed threshold evaluation",
+  "tasks": 2250,
+  "models": 3,
+  "thresholds_per_model": 3,
+  "episodes_per_configuration": 250,
+  "new_unique_initials": 2250,
+  "thresholds_by_model": {
+    "model_0": [
+      0.8578375,
+      0.867635,
+      0.8774325
+    ],
+    "model_1": [
+      1.0376325,
+      1.039055,
+      1.0404775
+    ],
+    "model_2": [
+      0.98264,
+      0.98273,
+      0.98363
+    ]
+  },
+  "threshold_rationale": {
+    "model_0": "Interior quarter points of (.84804,.88723), selected by prior attack-rate coverage, not reward.",
+    "model_1": "Interior quarter points of (1.03621,1.04190), selected by prior attack-rate coverage, not reward.",
+    "model_2": "Old threshold .98263 plus fixed increments .00001/.00010/.00100; exploratory fixed local sweep, no guaranteed bin support."
+  },
+  "protocol": {
+    "fixed_task_count": true,
+    "all_completed_episodes_retained": true,
+    "monitor_high_bin_count_only": true,
+    "target_rate_bin": "5*steps < 8*attacked_step_count < 7*steps",
+    "frequency_stopping": false,
+    "adaptive_threshold_changes": false,
+    "reward_based_selection": false,
+    "additional_calibration_episodes": 0,
+    "horizon": 60,
+    "pgd_iterations_per_trigger": 20,
+    "l2_epsilon": 1.0,
+    "step_size": 0.1,
+    "physical_gpu": 0,
+    "logical_device": "cuda:0",
+    "gpu_uuid": "GPU-1d0470b5-de6b-e45e-0488-b78a7f45f611"
+  },
+  "seed_scheme": {
+    "numpy_version_generated": "2.3.5",
+    "old_namespace": "RIAL_V12_T456_NEW_MAIN_V1",
+    "old_formula": "uint32(SeedSequence([2026093012,0,4,model_index,episode_index,role,step]).generate_state(1)[0])",
+    "old_unique_initials": 750,
+    "old_scalar_seeds_generated": 136500,
+    "old_distinct_scalar_seeds": 136496,
+    "old_sorted_distinct_scalar_seeds_sha256_le_u32": "70c6246f93446c260d1e0992a38988fe4fd3326371f667a48629c09f97e63424",
+    "new_namespace": "MMR_TJL_FIXED2250_NEW_SEEDS_V1",
+    "new_formula": "uint32(SeedSequence([registered_seed,role,step]).generate_state(1)[0])",
+    "roles": {
+      "0": "reset with step=0",
+      "1": "environment future with step=0",
+      "2": "BASE search",
+      "3": "ALT reserved",
+      "4": "SELECTION reserved"
+    },
+    "timestep_range": [
+      0,
+      59
+    ],
+    "candidate_start": 2026112600,
+    "candidate_order": "model_index 0..2, threshold_index 0..2, episode_index 0..249",
+    "collision_policy": "Advance candidate registered_seed until its value and all 182 derived values are mutually unique and disjoint from all old evaluation scalar seeds and all accepted new registered/derived values. This is only seed identity selection before any episode; never selects on outcomes.",
+    "new_registered_seeds": 2250,
+    "new_distinct_derived_scalar_seeds": 409500,
+    "new_all_registered_and_derived_unique_scalars": 411750,
+    "intersection_with_old_scalar_set": 0,
+    "new_sorted_distinct_derived_seeds_sha256_le_u32": "590d3fcd5f08b4bc32ad1e1abf595f098bcc00dba192ed21fcf628d14cad38f8",
+    "rejected_candidates": [
+      {
+        "candidate_registered_seed": 2026112976,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026112987,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113045,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113123,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113216,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113219,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113361,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113383,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113417,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113438,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113599,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113684,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113703,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113746,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113758,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113900,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026113980,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114025,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114146,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114179,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114195,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114218,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114376,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114467,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114585,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114594,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114624,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114718,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114793,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114804,
+        "reasons": [
+          "overlaps_prior_new_evaluation_scalar"
+        ]
+      },
+      {
+        "candidate_registered_seed": 2026114839,
+        "reasons": [
+          "overlaps_old_evaluation_scalar"
+        ]
+      }
+    ],
+    "last_registered_seed": 2026114880,
+    "manifest": "MMR_TJL_FIXED2250_SEEDS.json"
+  },
+  "limitations": [
+    "Existing package has episode summaries and trajectory paths, not per-step MMR scores.",
+    "Threshold sweep may produce zero HIGH-bin episodes; all 2250 tasks still finish and remain reported.",
+    "Historical fixed-q results must remain distinct from this supplemental fixed-phi plan."
+  ]
+}

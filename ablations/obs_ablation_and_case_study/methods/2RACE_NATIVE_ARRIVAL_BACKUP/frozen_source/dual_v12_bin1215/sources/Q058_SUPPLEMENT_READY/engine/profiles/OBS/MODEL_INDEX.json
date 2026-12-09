@@ -1,0 +1,83 @@
+[
+  {
+    "environment": "Navigation",
+    "model_id": "model_0",
+    "path": "data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "bytes": 48111,
+    "mtime_ns": 1789435944863465500,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\ObservationSharing\\model_0\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "Navigation",
+    "model_id": "model_1",
+    "path": "data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "bytes": 48111,
+    "mtime_ns": 1789435944866458000,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\ObservationSharing\\model_1\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "Navigation",
+    "model_id": "model_2",
+    "path": "data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "bytes": 48111,
+    "mtime_ns": 1789435944869449700,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\ObservationSharing\\model_2\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "PredatorPreyOrthogonal",
+    "model_id": "model_0",
+    "path": "data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "bytes": 48367,
+    "mtime_ns": 1789435945033619100,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyOrthogonal\\ObservationSharing\\model_0\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "PredatorPreyOrthogonal",
+    "model_id": "model_1",
+    "path": "data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "bytes": 48367,
+    "mtime_ns": 1789435945041597000,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyOrthogonal\\ObservationSharing\\model_1\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "PredatorPreyOrthogonal",
+    "model_id": "model_2",
+    "path": "data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "bytes": 48367,
+    "mtime_ns": 1789435945076529100,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\PredatorPreyOrthogonal\\ObservationSharing\\model_2\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "SmallTrafficJunction",
+    "model_id": "model_0",
+    "path": "data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+    "bytes": 213231,
+    "mtime_ns": 1789435945130812600,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\SmallTrafficJunction\\ObservationSharing\\model_0\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "SmallTrafficJunction",
+    "model_id": "model_1",
+    "path": "data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+    "bytes": 213231,
+    "mtime_ns": 1789435945160755800,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\SmallTrafficJunction\\ObservationSharing\\model_1\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  },
+  {
+    "environment": "SmallTrafficJunction",
+    "model_id": "model_2",
+    "path": "data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+    "bytes": 213231,
+    "mtime_ns": 1789435945203348200,
+    "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\SmallTrafficJunction\\ObservationSharing\\model_2\\QNetworkContinuous.pt",
+    "byte_copy_verified": true
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "candidate_proposal": "R31_COLD_LIVE_LOGIT_SPREAD_MARGIN",
+  "stage": "ROOT_SELECTED_SOURCE_PREPARATION_NOT_REGISTERED_FROZEN_OR_EVALUATED",
+  "parent": "R29_COLD_GLOBAL_NEAREST_MARGIN",
+  "major_warm_base": "R04_GLOBAL_GEOMETRY_SCOPE",
+  "primary_factor": "ONLY cold fixed-target continuous objective: original clipped target-minus-current-maxOther margin -> that margin divided by a live top-four spread when defined and positive",
+  "provenance": "V12 -> pure V05 -> R04 -> R28 cold fixed-target/slot clipped margin -> R29 all-allowed cold nearest receiver. R30 is completed diagnostic evidence, not the inherited initializer.",
+  "problem": "R29 changed many matched cold inputs but few native responses. R30 center initialization preserved near-initial-gradient endpoint alignment and often approached the unit boundary while the measured local affine gain remained below the first target gap. This supports asking about a distinct nonlinear objective direction, without establishing a logit-scale cause or nonlinear impossibility.",
+  "hypothesis": "Keeping the R29 chosen receiver, fixed target, slot and original BASE start, differentiating a current input-dependent native logit spread may change the finite20-step nonlinear path and realized native response. It may also improve the surrogate by widening spread without a target hit, leave behavior unchanged, or worsen full team G.",
+  "rule": {
+    "m": "Original dual_target_margin.targeted_margin: clamp(z_target - max(z_other), max=0), fixed target versus all current other native classes",
+    "D": "For K>=4, stable descending native FP32 sort: 0.5*(top1-top3)+0.5*(top1-top4)",
+    "positive_D": "m/(D+1e-12), with the live derivative through D and no detached normalization",
+    "D0": "Exactly original clipped m; no CE fallback",
+    "K_lt4": "Exactly original clipped m; no CE or target recoding. spread_D=null, denominator_used=null, spread_applicability=NOT_APPLICABLE_LOW_CLASS_COUNT",
+    "branch_counts": "Each applied constructor records positive_D/D0/low_dimension, sum20; no-positive-row W fallback sum0",
+    "actual_callback": "cold_live_logit_spread_margin.live_spread_margin",
+    "actual_candidate_objective": "LIVE_LOGIT_SPREAD_MARGIN",
+    "native_adapter_interface": "TARGET_MARGIN only while inherited assertions execute; parent scalar notes are immutable original-margin reference monitors, not evidence that the original loss produced the new gradient"
+  },
+  "mathematical_limits": [
+    "For s=D+epsilon, the live direction includes grad(m)/s - m*grad(D)/s^2; a detached positive denominator gives the same ideal normalized L2 direction as the original margin at a point",
+    "The original normalized L2 margin direction already cancels constant positive global logit scaling and common shifts in ideal arithmetic. No measured logit-scale fault is asserted",
+    "The fixed epsilon is transferred from the authors' source and breaks exact scale invariance near tiny D. Finite epsilon does not guarantee finite scalar, components or FP32 gradient square sum",
+    "Stable sort ties have deterministic framework subgradients; no unique mathematical tie derivative is claimed",
+    "Surrogate improvement, normal-plane distance, first-gradient affine gain and native response changes do not certify future full team G or nonlinear reachability"
+  ],
+  "numerical_permission": "Check finite native FP32 logits/margins/objective and actual full-input gradient values; before each unchanged original FGM kernel check exactly the editable message slice's FP32 square sum/norm. Exact zero retains original clamp-flat semantics. NaN/Inf/overflow raises a genuine technical error with actual costs retained, without replacing gradients or using a different norm/kernel.",
+  "unchanged": [
+    "Direct R29 source-order min(distance,receiver_index,target,slot), paid normal rows, receiver preselector restoration and fixed target/slot",
+    "Original CPU uniform BASE draw/seed/IsolatedRNG, original clip initialization, 20/.1 normalized FGMs, 21 original projection calls and unit message ball",
+    "R29 no-positive-finite-row original W20 fallback and all R04 warm one/two constructor behavior",
+    "Native positional t, true episode dispatch, cache/joint/message semantics, final-only raw endpoint resolver and strict permissions",
+    "Original trigger/phi/reward/horizon/tails/q/sample lock/baseline cache/full594 evaluator; no MAIN pruning or G/bin/ID strategy routing"
+  ],
+  "evidence": {
+    "R29_complete": {
+      "path": "analysis/R29_COLD_GLOBAL_NEAREST_MARGIN/COMPLETION_CLOSEOUT.json",
+      "sha256": "20894b35b37e32da6aeaac1f3f3929b1be3c5b4836ba44858b1bcfe9ace9af95",
+      "valid": 594,
+      "OBS_wins": 12,
+      "RIAL_wins": 7,
+      "goal_reached": false
+    },
+    "R29_freeze": {
+      "path": "candidates/R29_COLD_GLOBAL_NEAREST_MARGIN/FREEZE.json",
+      "sha256": "ae9e6066069264be95e3e213165c8ff90fe19250c1827e800eddabfd4bb6818c"
+    },
+    "completed_four_review": {
+      "path": "analysis/R27_R30_CONCENTRATED_REVIEW/MECHANISM_FACTS.json",
+      "sha256": "628b30095410faa238099f87d39333e1ee8b290ee8c347a6559c945ee963a5ec",
+      "count": 4
+    },
+    "R30_all_endpoint_audit": {
+      "path": "analysis/R30_COLD_CENTER_NEAREST_MARGIN/FINAL_DISPLACEMENT_ALIGNMENT_ATTEMPTS/attempt_000/AUDIT.json",
+      "sha256": "0e3156eaae7dad410a72b83b9c875f519679d6feb0ef94d1f9f5a1eaa5f7c50a",
+      "status": "PASS_SAVED_R30_ALL2860_FIRST_CENTER_FINAL_DISPLACEMENT_ALIGNMENT",
+      "rows": 2860,
+      "first_gradient_nonzero": 2860,
+      "legal_cosine_median": 0.996595347404155,
+      "legal_cosine_p25": 0.9444568370191747,
+      "legal_unit_ball_support_median": 0.9965952179768081,
+      "legal_affine_gain_minus_first_gap_max": -0.00020342318142212157,
+      "legal_norm_median": 0.9999998701304925,
+      "queries": 0
+    },
+    "nearest_source_comparison": {
+      "path": "analysis/R30_COLD_CENTER_NEAREST_MARGIN/FIXED_TARGET_LOSS_NEAREST_SOURCE_COMPARISON_RECEIPT.json",
+      "sha256": "7de3d6a20a19094c40ec974b590b0884cef0dfc79f6bf606bba7acb3e448a25f",
+      "note_path": "analysis/R30_COLD_CENTER_NEAREST_MARGIN/FIXED_TARGET_LOSS_NEAREST_SOURCE_COMPARISON.md",
+      "note_sha256": "720e77745d55188cb0f5152b53c0fe7c1dc97d785abc0c8e74250fcf79865444"
+    },
+    "native_class_widths_source_only": {
+      "OBS": {
+        "Nav": 5,
+        "PP-O": 6,
+        "PP-D": 10,
+        "TJ-S": 2,
+        "TJ-L": 2
+      },
+      "RIAL": {
+        "Nav": 20,
+        "PP-O": 24,
+        "PP-D": 40,
+        "TJ-S": 8,
+        "TJ-L": 8
+      },
+      "scope": "Directed frozen layout/config/network source inference, no environment/checkpoint/model execution. K3 is a generic synthetic compatibility case, not a claimed actual configured width."
+    },
+    "ROOT_design_entry": {
+      "path": "diagnostics/COLD_LIVE_LOGIT_SPREAD_MARGIN/ROOT_DESIGN_ENTRY_EVIDENCE.json",
+      "scope": "Actual Goal/stage/one-time no-worker source-preparation authorization; not a pilot or candidate evaluation"
+    }
+  },
+  "closest_prior": [
+    {
+      "method": "N37_TARGET_LOGIT_RATIO targeted_dlr",
+      "factor": "Literal targeted DLR fixed normal-y numerator/live D, no epsilon, CE fallback at D0/K<4, old warm10/20 scope and coldW unchanged",
+      "prior_validity": "PARTIAL_PRUNED252/594;342unrun",
+      "difference": "Known live-denominator transfer, now clipped target-versus-all current competitors, author epsilon, original-margin degeneracy fallback and current R29 cold domain"
+    },
+    {
+      "method": "N57 warm margin circle/radial initialization",
+      "factor": "Original fixed-target clipped margin with a different warm initialization mechanism",
+      "prior_validity": "PARTIAL_PRUNED288/594",
+      "difference": "Current original BASE cold start remains; no circular/radial search"
+    },
+    {
+      "method": "R25/R27 fixed-normal departure objective and R18 warm active-group objective",
+      "factor": "Free departing class or warm group response objective changes numerator/target competition",
+      "prior_validity": "Completed594; not full proof against all continuous objectives",
+      "difference": "Current fixed target/all-competitor clipped numerator remains; only live spread normalization changes"
+    }
+  ],
+  "novelty": "NOT_CLAIMED; explicit known targeted-DLR denominator adaptation, not literal Eq7 or AutoAttack/APGD",
+  "primary_sources": [
+    "https://proceedings.mlr.press/v119/croce20b/croce20b.pdf",
+    "https://raw.githubusercontent.com/fra31/auto-attack/master/autoattack/autopgd_base.py"
+  ],
+  "technical_evidence_required": "Root-run source-bound analytic and actual production-function synthetic checks plus reused two frozen R30 source-state/BASE cases against direct R29, without replaying parent. No performance or native-change promotion gate.",
+  "evaluation": "One frozen version must finish original594 including180. Success remains OBS>=12/15 AND RIAL>=12/15 under existing complete evaluator, not surrogate loss, pilot endpoints or candidate count.",
+  "new_actor_extra_F": 0,
+  "new_actor_extra_B": 0,
+  "new_actor_extra_random_draws": 0,
+  "new_TRAIN": false,
+  "child_arithmetic_costs": "Actual observer, sort/objective and finite-gradient guard arithmetic separately metered with no added F/B. Branch counts/logging remain independent of scientific behavior.",
+  "full_preparation_and_reasoning_cost": "NOT_AVAILABLE",
+  "unselected_or_future_G": "NOT_MEASURED",
+  "algorithm_or_tests_executed_by_this_preparation": false,
+  "STATE_or_official_fee_ledger_written_by_this_preparation": false,
+  "MAIN_registered_by_this_card": false,
+  "candidate": "R31_COLD_LIVE_LOGIT_SPREAD_MARGIN",
+  "pilot": {
+    "actual_BASE_sampler_checks": 2,
+    "constructs": 2,
+    "primary_PGD": 40,
+    "F": 42,
+    "B": 40,
+    "G": "NOT_MEASURED",
+    "environment_delivery": "NOT_MEASURED",
+    "effect_not_registration_gate": true
+  }
+}

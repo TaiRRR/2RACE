@@ -1,0 +1,117 @@
+{
+  "candidate": "R84_FIRST_RESPONSE_DOMINANCE_PROGRAM",
+  "parent": "R83_FIRST_RESPONSE_RETREAT_PROGRAM",
+  "registered": true,
+  "factor": "First-response strict team-distance dominance instead of absolute receiver retreat. All-output groups use old per-receiver retreat group.",
+  "motivation": "Actual R83 complete Nav improvement supports first-response conditioning, but its absolute-retreat admission excludes stopping despite strict relative control. Fixed RIAL remains a miss; broader groups may sacrifice retreat magnitude.",
+  "hypothesis": "A less restrictive behavior region can be attained by native20 under the same domain more often; real G is unknown and could regress.",
+  "nearest": [
+    "R82 normal-relative absolute retreat20",
+    "R83 actual-first conditional absolute retreat10",
+    "R62/63 postconstruction support scoring"
+  ],
+  "parameters": {
+    "primary_PGD": 20,
+    "first_PGD": 10,
+    "second_PGD": 10,
+    "step_size": 0.1,
+    "L2": 1,
+    "receiver_count": 1,
+    "message_slots": 1,
+    "gate": "ORIGINAL_PHI",
+    "TRAIN": false,
+    "region": "min_shared_support_team_distance_vs_paid_first>0 AND immediate_goal_count<=first",
+    "universal_group": "original_R83_per_receiver_group",
+    "loss": "min(max_desired_Q-max_complement_Q,0)",
+    "selection": "original minimum nonnegative group gap / maximum slot gradient L2",
+    "deployment": "actual group hit and original strict team bound/goal guard; otherwise paid first; original base fallback when no usable program"
+  },
+  "evidence": [
+    {
+      "system": "OBS",
+      "t": 2,
+      "same_public_input_and_history": true,
+      "first_recipe_unchanged": true,
+      "old_selected_env": [
+        3,
+        3,
+        0
+      ],
+      "new_selected_env": [
+        3,
+        3,
+        4
+      ],
+      "delivery_changed": true,
+      "second_native_response_changed": true,
+      "parent_accepted": true,
+      "new_accepted": true,
+      "parent_actual_bound": 2,
+      "new_actual_bound": 1,
+      "G": "NOT_MEASURED"
+    },
+    {
+      "system": "RIAL",
+      "t": 0,
+      "same_public_input_and_history": true,
+      "first_recipe_unchanged": true,
+      "old_selected_env": [
+        1,
+        3,
+        2
+      ],
+      "new_selected_env": [
+        1,
+        3,
+        2
+      ],
+      "delivery_changed": false,
+      "second_native_response_changed": false,
+      "parent_accepted": false,
+      "new_accepted": false,
+      "parent_actual_bound": 0,
+      "new_actual_bound": 0,
+      "G": "NOT_MEASURED"
+    }
+  ],
+  "technical_costs": {
+    "victim_checkpoint_loads": 2,
+    "first_response_dominance_observation_comparisons": 5400,
+    "first_response_dominance_history_prepare_seconds": 0.0005567000043811277,
+    "victim_F_calls": 66,
+    "victim_F_samples": 66,
+    "victim_B_calls": 119,
+    "victim_B_samples": 119,
+    "cold_global_nearest_margin_arithmetic_seconds": 1.519998477306217e-05,
+    "cold_nearest_target_arithmetic_seconds": 8.899980457499623e-06,
+    "boundary_F_calls": 6,
+    "boundary_B_calls": 69,
+    "global_geometry_scans": 2,
+    "capture_supply_decisions": 2,
+    "capture_supply_priority_seconds": 0.00021299999207258224,
+    "pgd_construct_starts": 4,
+    "pgd_constructs": 4,
+    "pgd_iterations": 40,
+    "geometric_initializations": 4,
+    "first_response_dominance_program_supply_F": 4,
+    "first_response_dominance_program_supply_B": 4,
+    "first_response_dominance_program_program_receivers": 4,
+    "first_response_dominance_program_support_comparisons": 620,
+    "first_response_dominance_program_supply_rows": 4,
+    "first_response_dominance_program_supply_inclusive_seconds": 0.0035543999983929098,
+    "first_response_dominance_program_objective_calls": 20,
+    "first_response_dominance_program_gradient_checks": 20,
+    "first_response_dominance_program_gradient_guard_seconds": 0.003009900014149025,
+    "first_response_dominance_program_constructs": 2,
+    "first_response_dominance_program_applied": 2,
+    "first_response_dominance_program_accepted": 1,
+    "first_response_dominance_program_pair_inclusive_seconds": 0.10253060000832193,
+    "capture_consistency_decisions": 2,
+    "capture_consistency_inclusive_seconds": 3.4500000765547156e-05,
+    "first_response_dominance_history_propagations": 31,
+    "first_response_dominance_history_advance_seconds": 0.0008303000213345513,
+    "global_geometry_added_receiver_views": 1
+  },
+  "main": "original594 including180, no pruning, no new roots",
+  "utc": "2026-10-20T01:52:01.186902+00:00"
+}

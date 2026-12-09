@@ -1,0 +1,12 @@
+{
+  "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+  "episodes": 108,
+  "rule": "Two finite reads of existing Nav108. Reuse normal Q only at byte-identical full FP32 input, same member and exact result.source model record. Never infer missing Q. No G or WIN used; first strict change per system in original task/time order.",
+  "deployment": "Offline lookup is not imported by the online selector, which makes its declared bounded native calls on public derived inputs.",
+  "model_F": 0,
+  "model_B": 0,
+  "PGD": 0,
+  "environment_calls": 0,
+  "TRAIN": 0,
+  "utc": "2026-10-29T00:18:56.949333+00:00"
+}

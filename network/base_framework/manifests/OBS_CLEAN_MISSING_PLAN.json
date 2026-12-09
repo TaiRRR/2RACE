@@ -1,0 +1,14 @@
+{
+  "schema": "OBS_RIAL_PAIRING_MISSING_CLEAN_PLAN_V1",
+  "enabled": false,
+  "explicit_user_enable_required": true,
+  "included_in_45000": false,
+  "historical_clean": "Q058 workbooks contain original CLEAN statistics per environment/model; no exact historical reset/future RNG plan obtained",
+  "historical_pairing": "HISTORICAL_UNPAIRED",
+  "new_paired_clean_completed": 0,
+  "missing_new_paired_initials": 7500,
+  "missing_identity_rule": "Unique system/environment/model_id/episode_index/initial_id from registered OBS initial plan; method and q are excluded; subtract only exact already committed compatible CLEAN identities",
+  "unpaired_historical_clean_is_not_missing_descriptive_data": true,
+  "run_by_default": false,
+  "generator": "launcher may generate missing identities only after explicit separate authorization; this file is not an executable task manifest"
+}

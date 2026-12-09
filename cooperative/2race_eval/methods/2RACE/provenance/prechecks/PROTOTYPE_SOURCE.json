@@ -1,0 +1,13 @@
+{
+  "status": "UNREGISTERED_PROTOTYPE",
+  "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+  "hook_source": "arrival_value_program.py: pre-history-advance actual pair wrapper only",
+  "estimator_sources": [
+    "nav_native_backup_value.py",
+    "nav_native_backup_choice.py"
+  ],
+  "sha256": "46bad509bd444e5a9c7eebbc638e458f18ba2647f24d5a00af235fa62b994a97",
+  "model_calls": 0,
+  "environment_calls": 0,
+  "utc": "2026-10-29T00:17:08.584783+00:00"
+}

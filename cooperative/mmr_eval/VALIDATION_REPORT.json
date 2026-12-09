@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "campaign": "2RACE_RIAL_MMR_TJL_SUPP2250_R1",
+  "registered_tasks": 2250,
+  "configurations": 9,
+  "episodes_per_configuration": 250,
+  "syntax_python_files": 97,
+  "syntax_shell_files": 6,
+  "seed_old_new_overlap": 0,
+  "seed_new_new_duplicates": 0,
+  "actual_runtime_seed_plans_checked": 2250,
+  "frozen_checkpoints_included": 3,
+  "original_native_source_unchanged": true,
+  "control_checks": 19,
+  "export_counter_regression_checks": 14,
+  "reports": [
+    "validation/mmr_supp2250_seed_validation.json",
+    "validation/MMR_CONTROL_STATE_VALIDATION.json",
+    "validation/MMR_EXPORT_VALIDATION.json",
+    "validation/mmr2250_installer_integration_review.json",
+    "validation/MMR_NATIVE_SOURCE_VALIDATION.json"
+  ],
+  "validation_scope": "Local syntax, original source/checkpoint byte preservation, seed generation, mock native wrapper, install/reinstall, recovery/locking, monitor controls and real export with temporary fixtures",
+  "real_supplement_experiments_run_here": 0,
+  "server_actions": 0,
+  "gpu_probes": 0,
+  "notes": [
+    "All fixture outputs were isolated and deleted; they are not experiment observations or bundled results.",
+    "High-bin coverage is measured after each full episode, not guaranteed by the fixed threshold grid."
+  ]
+}

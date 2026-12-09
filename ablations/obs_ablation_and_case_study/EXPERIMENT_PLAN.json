@@ -1,0 +1,65 @@
+{
+  "schema": "2RACE_OBS_ABLATION_PLAN_V1",
+  "run_name": "OBS_ABLATION_B050_5SEED_R1",
+  "native_method": "2RACE_NATIVE_ARRIVAL_BACKUP",
+  "system": "OBS",
+  "environments": [
+    "Nav",
+    "PP-O",
+    "TJ-S"
+  ],
+  "variants_by_environment": {
+    "Nav": [
+      "FULL",
+      "NO_RESPONSE",
+      "SINGLE20"
+    ],
+    "PP-O": [
+      "FULL",
+      "SINGLE20"
+    ],
+    "TJ-S": [
+      "FULL",
+      "SINGLE20"
+    ]
+  },
+  "models": [
+    "model_0",
+    "model_1",
+    "model_2"
+  ],
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "episodes_per_seed_per_model": 50,
+  "total_episodes": 5250,
+  "q_key": 0.5,
+  "q_semantics": "original threshold-table index; NOT actual attack-rate bin",
+  "report_bin": 0.5,
+  "report_bin_condition": "3*T < 8*A < 5*T",
+  "rate_numerator": "inherited trigger count",
+  "rate_denominator": "actual environment transitions",
+  "rate_control": "original frozen q=0.5 threshold; no forced scheduling or outcome-based resampling",
+  "all_episode_results_retained": true,
+  "paired_views": [
+    "BOTH_IN_BIN_050_CONDITIONAL",
+    "ALL_REGISTERED_EPISODES_SAME_THRESHOLD"
+  ],
+  "pgd_budget_per_trigger": 20,
+  "pgd_step_size": 0.1,
+  "perturbation_L2_radius": 1.0,
+  "physical_gpu": 1,
+  "concurrent_workers": 1,
+  "monitor_seconds": 5,
+  "training": false,
+  "victim_models_frozen": true,
+  "random_namespace": "2RACE_OBS_ABLATION_20261123_V1",
+  "seeds_are": "independent evaluation batches, not training seeds",
+  "checkpoint_retention": 3,
+  "episode_results_retention": "ALL",
+  "resume": "skip atomic complete commits; replay interrupted episode from its original random plan"
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "OBS CBTS TJ-S/TJ-L formal supplement",
+  "source_runtime": "2RACE_NETWORK_SUPPLEMENT_R1_FULL_CODE.zip",
+  "configuration_template": "18 OBS VL configurations from data/BASELINE_CONFIGS.json in source runtime",
+  "changes": [
+    "method=CBTS",
+    "threshold_branch=CriticalBasedTimingSelection",
+    "method-specific frozen phi",
+    "independent campaign/configuration identifiers"
+  ],
+  "preserved": [
+    "environment parameters",
+    "victim model",
+    "episode seed",
+    "reset and future RNG streams",
+    "q keys",
+    "horizon",
+    "250 episodes per configuration",
+    "native 20-step untargeted PGD",
+    "random message-slot selection",
+    "L2=1.0",
+    "step_size=0.1"
+  ],
+  "new_configurations": 18,
+  "new_episodes": 4500,
+  "threshold_source": "native/obs/src/tempo_threshold_config.py",
+  "action_change_metric": "action_changed / attacked_step, undefined for zero attacks",
+  "reward_metric": "native full-episode team_return",
+  "task_count_metric": "final cumulative collision count",
+  "attack_rate_bins": "strict open intervals (1/8,3/8), (3/8,5/8), (5/8,7/8)",
+  "gpu": {
+    "physical_index": 0,
+    "uuid": "GPU-1d0470b5-de6b-e45e-0488-b78a7f45f611",
+    "logical_device": "cuda:0"
+  },
+  "gpu_source": "completed parent campaign device.json and user GPU0 migration"
+}

@@ -1,0 +1,8 @@
+{
+  "policy": "NEW_PREREGISTERED_SHARED_R04_R31_Q",
+  "historical_pairing": "UNPAIRED_UNLESS_EXACT_IDENTITY_VERIFIED",
+  "test_methods_share_exogenous_seed": true,
+  "retries_keep_identity": true,
+  "python_hash_pid_attempt_not_used": true,
+  "training_calibration_validation_test_disjoint": true
+}

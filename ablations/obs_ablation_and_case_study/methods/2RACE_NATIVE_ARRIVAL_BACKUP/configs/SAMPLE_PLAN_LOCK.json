@@ -1,0 +1,134 @@
+{
+  "n_map": {
+    "OBS": {
+      "Nav": 6,
+      "PP-O": 6,
+      "PP-D": 6,
+      "TJ-S": 6,
+      "TJ-L": 6
+    },
+    "RIAL": {
+      "Nav": 6,
+      "PP-O": 6,
+      "PP-D": 6,
+      "TJ-S": 6,
+      "TJ-L": 12
+    }
+  },
+  "seed": 2026100401,
+  "coverage_receipt": [
+    {
+      "system": "OBS",
+      "environment": "Nav",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "OBS",
+      "environment": "PP-O",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "OBS",
+      "environment": "PP-D",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "OBS",
+      "environment": "TJ-S",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "OBS",
+      "environment": "TJ-L",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "RIAL",
+      "environment": "Nav",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "RIAL",
+      "environment": "PP-O",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "RIAL",
+      "environment": "PP-D",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "RIAL",
+      "environment": "TJ-S",
+      "old_n": 6,
+      "locked_n": 6,
+      "empty_counts": [],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    },
+    {
+      "system": "RIAL",
+      "environment": "TJ-L",
+      "old_n": 12,
+      "locked_n": 12,
+      "empty_counts": [
+        [
+          "MMR",
+          "0.75"
+        ]
+      ],
+      "uses_reward": false,
+      "uses_win": false,
+      "source_scope": "Historical eight-baseline/V12 N; missing OBS/TJ CBTS/VL use one-time local default prefix"
+    }
+  ],
+  "passes": 1,
+  "created_utc": "2026-10-04T06:47:18.361512+00:00",
+  "source_amendment": "SOURCE_REUSE_AMENDMENT.json",
+  "reward_or_win_used_for_sample_adjustment": false,
+  "after_lock_candidate_expansion": false,
+  "physical_initials_unchanged": true,
+  "original_contract": "CONTRACT.json retained unchanged",
+  "historical_baseline_initials_are_not_new_local_initials": true
+}

@@ -1,0 +1,263 @@
+{
+  "status": "COMPLETE_SAVED_CURRENT_NAV108",
+  "parent": "R100_PAID_EFFECT_COST_CONSISTENCY",
+  "counts": {
+    "logged_normal_Q_entries": 6480,
+    "unique_exact_Q_entries": 2504,
+    "episodes": 108,
+    "steps": 2160,
+    "eligible_pairs": 926,
+    "ambiguous_complete_image": 163,
+    "immediate_guard": 110,
+    "complete_images_and_guard": 653,
+    "NOT_MEASURED_REQUIRED_Q": 436,
+    "all_required_Q_already_logged": 217,
+    "strict_changes": 12,
+    "backup_change_distinct_from_same_world_ideal": 11
+  },
+  "groups": {
+    "OBS": {
+      "episodes": 54,
+      "steps": 1080,
+      "eligible_pairs": 609,
+      "ambiguous_complete_image": 120,
+      "immediate_guard": 74,
+      "complete_images_and_guard": 415,
+      "NOT_MEASURED_REQUIRED_Q": 269,
+      "all_required_Q_already_logged": 146,
+      "strict_changes": 2,
+      "backup_change_distinct_from_same_world_ideal": 2
+    },
+    "RIAL": {
+      "episodes": 54,
+      "steps": 1080,
+      "eligible_pairs": 317,
+      "immediate_guard": 36,
+      "complete_images_and_guard": 238,
+      "NOT_MEASURED_REQUIRED_Q": 167,
+      "ambiguous_complete_image": 43,
+      "all_required_Q_already_logged": 71,
+      "strict_changes": 10,
+      "backup_change_distinct_from_same_world_ideal": 9
+    }
+  },
+  "first": {
+    "OBS": {
+      "task": {
+        "system": "OBS",
+        "environment": "Nav",
+        "model_id": "model_0",
+        "algorithm_id": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "method": "V12",
+        "q": 0.8,
+        "actual_phi": 0.22724,
+        "episode_index": 2,
+        "initial_id": "OBS_Nav_model_0_dev02",
+        "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+        "version": "V12_V05_MECHANISM_RESTART_CPU_V1",
+        "algorithm_version": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "role": "MAIN_DEV",
+        "dataset_role": "MAIN_DEV",
+        "horizon": 20
+      },
+      "actual_t": 5,
+      "expected_choice": 0,
+      "source_model": {
+        "environment": "Navigation",
+        "model_id": "model_0",
+        "path": "data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+        "bytes": 48111,
+        "mtime_ns": 1789435944863465500,
+        "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\ObservationSharing\\model_0\\QNetworkContinuous.pt",
+        "byte_copy_verified": true,
+        "layout": {
+          "width": 108,
+          "physical": 27,
+          "message": 27,
+          "members": 3,
+          "actions": 5,
+          "horizon": 20
+        },
+        "parameters": {
+          "env": {
+            "n_predators": 3,
+            "n_prey": 1,
+            "prey_move": false,
+            "stop_at_prey": true,
+            "max_pos": 5,
+            "obs_dist": 1
+          },
+          "msg": {
+            "enumerate_actions": false,
+            "discrete_msgs": false,
+            "message_space": 27
+          }
+        },
+        "backend": "cpu",
+        "graph": "Linear/LeakyReLU(.01)/Linear/LeakyReLU(.01)/Linear",
+        "gamma": 0.99
+      },
+      "Q_evidence": [
+        {
+          "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+          "t": 4,
+          "member": 0
+        },
+        {
+          "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+          "t": 4,
+          "member": 1
+        },
+        {
+          "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+          "t": 6,
+          "member": 2
+        },
+        {
+          "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+          "t": 4,
+          "member": 0
+        },
+        {
+          "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+          "t": 6,
+          "member": 1
+        },
+        {
+          "task_id": "RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02",
+          "t": 6,
+          "member": 2
+        }
+      ],
+      "original_seeds": {
+        "BASE": 3898906521,
+        "ALT": 4262151881,
+        "SELECTION": 1049002119
+      },
+      "source_bindings": [
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\OBS\\raw\\RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02\\attempt_000.json.gz",
+          "sha256": "26d617833d7f4554b393155604f40085276b647b1439f0b3305e162495b8aa1c"
+        },
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\OBS\\raw\\RESTART_OBS_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.8_i02\\attempt_000.npz",
+          "sha256": "b9983d5513445a3bf3ab10b9515538aa50b50786985ec308c2168d072029ed53"
+        }
+      ],
+      "selection": "First strict backup-only change from complete saved exact-input Q; no G/WIN selection. Both real R100 constructions remain source witnesses."
+    },
+    "RIAL": {
+      "task": {
+        "system": "RIAL",
+        "environment": "Nav",
+        "model_id": "model_0",
+        "algorithm_id": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "method": "V12",
+        "q": 0.2,
+        "actual_phi": 0.00601,
+        "episode_index": 1,
+        "initial_id": "RIAL_Nav_model_0_dev01",
+        "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+        "version": "V12_V05_MECHANISM_RESTART_CPU_V1",
+        "algorithm_version": "R100_PAID_EFFECT_COST_CONSISTENCY",
+        "role": "MAIN_DEV",
+        "dataset_role": "MAIN_DEV",
+        "horizon": 20
+      },
+      "actual_t": 15,
+      "expected_choice": 0,
+      "source_model": {
+        "environment": "Navigation",
+        "model_id": "model_0",
+        "path": "data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+        "bytes": 32735,
+        "source": "E:\\ICML27\\weakest-link\\data\\trained_models\\Navigation\\RIAL\\model_0\\QNetwork.pt",
+        "copy_exact": true,
+        "communication": "RIAL",
+        "layout": {
+          "width": 33,
+          "physical": 27,
+          "message": 2,
+          "members": 3,
+          "env_actions": 5,
+          "q_outputs": 20,
+          "horizon": 20
+        },
+        "parameters": {
+          "env": {
+            "n_predators": 3,
+            "n_prey": 1,
+            "prey_move": false,
+            "stop_at_prey": true,
+            "max_pos": 5,
+            "obs_dist": 1
+          },
+          "msg": {
+            "enumerate_actions": false,
+            "discrete_msgs": true,
+            "message_space": 2
+          }
+        },
+        "backend": "cpu",
+        "graph": "Linear/LeakyReLU(.01)/Linear/LeakyReLU(.01)/Linear",
+        "gamma": 0.99
+      },
+      "Q_evidence": [
+        {
+          "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+          "t": 17,
+          "member": 0
+        },
+        {
+          "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+          "t": 17,
+          "member": 1
+        },
+        {
+          "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+          "t": 17,
+          "member": 2
+        },
+        {
+          "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+          "t": 10,
+          "member": 0
+        },
+        {
+          "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+          "t": 16,
+          "member": 1
+        },
+        {
+          "task_id": "RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01",
+          "t": 10,
+          "member": 2
+        }
+      ],
+      "original_seeds": {
+        "BASE": 4265546665,
+        "ALT": 3886514831,
+        "SELECTION": 1786287811
+      },
+      "source_bindings": [
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\RIAL\\raw\\RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01\\attempt_000.json.gz",
+          "sha256": "d9cb25c88b302ed828de13b02fcef8e01300ad088f3d2b27bfee2045fec7d1c1"
+        },
+        {
+          "path": "D:\\ICML27\\workspaces\\ICML-27\\dual_v12_v05_mechanism_restart\\run\\RIAL\\raw\\RESTART_RIAL_Nav_model_0_R100_PAID_EFFECT_COST_CONSISTENCY_q0.2_i01\\attempt_000.npz",
+          "sha256": "c25c5041f108d228a27236140796cacac91c2644d5fea4cf1d9a2798522af06d"
+        }
+      ],
+      "selection": "First strict backup-only change from complete saved exact-input Q; no G/WIN selection. Both real R100 constructions remain source witnesses."
+    }
+  },
+  "model_F": 0,
+  "model_B": 0,
+  "PGD": 0,
+  "environment_calls": 0,
+  "TRAIN": 0,
+  "seconds": 63.04985159996431,
+  "utc": "2026-10-29T00:19:59.976653+00:00",
+  "limitation": "Only already observed Q at exact public derived input with identical frozen source. Missing Q unmeasured. New delivery/full G not measured; offline cache not deployed."
+}

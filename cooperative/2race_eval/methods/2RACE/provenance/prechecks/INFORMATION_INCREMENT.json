@@ -1,0 +1,78 @@
+{
+  "status": "COMPLETE_SAVED_SAME_WORLD_INFORMATION_ABLATION",
+  "counts": {
+    "measured_pairs": 342,
+    "ideal_changes": 3,
+    "backup_changes": 25,
+    "native_changes_choice_vs_same_world_ideal": 24,
+    "backup_only_changes": 23,
+    "ideal_only_changes_removed": 1
+  },
+  "groups": {
+    "OBS": {
+      "measured_pairs": 218,
+      "ideal_changes": 3,
+      "backup_changes": 13,
+      "native_changes_choice_vs_same_world_ideal": 12,
+      "backup_only_changes": 11,
+      "ideal_only_changes_removed": 1
+    },
+    "RIAL": {
+      "measured_pairs": 124,
+      "ideal_changes": 0,
+      "backup_changes": 12,
+      "native_changes_choice_vs_same_world_ideal": 12,
+      "backup_only_changes": 12,
+      "ideal_only_changes_removed": 0
+    }
+  },
+  "first_backup_only_changes": {
+    "OBS": {
+      "task_id": "RESTART_OBS_Nav_model_0_R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE_q0.2_i01",
+      "system": "OBS",
+      "t": "11",
+      "source_field": "public_navigation_successor_control",
+      "worlds": "1",
+      "original": "0",
+      "chosen": "1",
+      "strict_change": "True",
+      "lower": "18",
+      "upper": "18",
+      "next_arrival_tied": "True",
+      "reason": "STRICT_SAME_WORLD_NATIVE_BACKUP",
+      "original_G": "NOT_READ",
+      "new_G": "NOT_MEASURED",
+      "ideal_choice": 0,
+      "ideal_lower": 0,
+      "native_changes_choice": true
+    },
+    "RIAL": {
+      "task_id": "RESTART_RIAL_Nav_model_0_R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE_q0.2_i01",
+      "system": "RIAL",
+      "t": "7",
+      "source_field": "public_navigation_successor_control",
+      "worlds": "1",
+      "original": "1",
+      "chosen": "0",
+      "strict_change": "True",
+      "lower": "4",
+      "upper": "4",
+      "next_arrival_tied": "True",
+      "reason": "STRICT_SAME_WORLD_NATIVE_BACKUP",
+      "original_G": "NOT_READ",
+      "new_G": "NOT_MEASURED",
+      "ideal_choice": 1,
+      "ideal_lower": -12,
+      "native_changes_choice": true
+    }
+  },
+  "source": "R67_PUBLIC_NAVIGATION_INFORMATION_IMAGE",
+  "model_F": 0,
+  "model_B": 0,
+  "PGD": 0,
+  "environment_calls": 0,
+  "TRAIN": 0,
+  "seconds": 4.750452099950053,
+  "utc": "2026-10-29T00:15:04.716451+00:00",
+  "scope": "Same already measured 342 pairs; same joined support and immediate-arrival guard; no complete G used. Does not establish new-parent delivery or full-G improvement."
+}

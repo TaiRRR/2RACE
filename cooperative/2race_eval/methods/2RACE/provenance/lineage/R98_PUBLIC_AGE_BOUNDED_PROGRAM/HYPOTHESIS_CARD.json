@@ -1,0 +1,30 @@
+{
+  "candidate": "R98_PUBLIC_AGE_BOUNDED_PROGRAM",
+  "registered": true,
+  "parent": "R94_PREDICTED_RESPONSE_DIVERSITY",
+  "fixed_reference": "R84_FIRST_RESPONSE_DOMINANCE_PROGRAM",
+  "question": "Does replacing an unjustified unbounded unknown-age comparison with causal public age support improve control-program selection and ultimately complete native G?",
+  "mechanism": "Public-history interval bounds on the same finite affine program costs, before unchanged legal ALT10; no new learned model or victim queries.",
+  "evidence": "SAVED_CHECK.json; CASE_00.json; HYPOTHESIS_CARD.md; REFERENCE_AND_MAPPING.md; PROMOTION_DECISION.json",
+  "falsification": "Same or worse complete G despite changed programs; actual program fails to realize; gains erased by actual arrivals/continuation/tail; box support adds overhead without new useful choices.",
+  "permissions": "Public observations/history only; single receiver/slot L2<=1; no private ages, reward labels, simulator state, future RNG or evaluator input.",
+  "parameters": {
+    "primary_PGD": 20,
+    "primary_step_size": 0.1,
+    "L2": 1.0,
+    "additional_model_queries_vs_R94": 0,
+    "additional_random_draws": 0,
+    "programs": "Original first plus at most3 original R94 modeled programs",
+    "continuation": "Original R94 at most3 native normal steps, no arrivals/future attacks, independent-gas terminal",
+    "cost": "Original affine b+sum a_i*d_i; exact interval lower bound over causal public member-age support",
+    "selection": "Largest strictly positive lower bound vs original first, original stable branch index ties; otherwise original fallback",
+    "deployment": "Single declared algorithm, RIAL traffic causal public history; R94 elsewhere, including whole R84 Nav and R66 PP behavior",
+    "history": "Reset on every actual t0; observe every actual public step, advance actual env actions only, including closed gates",
+    "original_gate": true,
+    "original_random_plan": true,
+    "no_main_pruning": true,
+    "TRAIN": "NOT_RUN",
+    "goal_revision": "USER_GOAL_OBS12_RIAL11_20261026"
+  },
+  "utc": "2026-10-28T00:27:43.650089+00:00"
+}

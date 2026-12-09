@@ -1,0 +1,1 @@
+from suites.obs_rial.frozen.dual_target_margin import targeted_margin

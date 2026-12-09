@@ -1,0 +1,1452 @@
+{
+  "obs_original_models": [
+    {
+      "system": "OBS",
+      "environment": "Navigation",
+      "alias": "Nav",
+      "model_id": "model_0",
+      "source_id": "OBS/Navigation/model_0",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/Navigation/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 48111,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 1,
+          "prey_move": false,
+          "stop_at_prey": true,
+          "max_pos": 5,
+          "obs_dist": 1
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 5,
+        "q_outputs": 5,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "Navigation",
+      "alias": "Nav",
+      "model_id": "model_1",
+      "source_id": "OBS/Navigation/model_1",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/Navigation/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 48111,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 1,
+          "prey_move": false,
+          "stop_at_prey": true,
+          "max_pos": 5,
+          "obs_dist": 1
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 5,
+        "q_outputs": 5,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "Navigation",
+      "alias": "Nav",
+      "model_id": "model_2",
+      "source_id": "OBS/Navigation/model_2",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/Navigation/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 48111,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 1,
+          "prey_move": false,
+          "stop_at_prey": true,
+          "max_pos": 5,
+          "obs_dist": 1
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 5,
+        "q_outputs": 5,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "PredatorPreyOrthogonal",
+      "alias": "PP-O",
+      "model_id": "model_0",
+      "source_id": "OBS/PredatorPreyOrthogonal/model_0",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 48367,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 6,
+        "q_outputs": 6,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "PredatorPreyOrthogonal",
+      "alias": "PP-O",
+      "model_id": "model_1",
+      "source_id": "OBS/PredatorPreyOrthogonal/model_1",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 48367,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 6,
+        "q_outputs": 6,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "PredatorPreyOrthogonal",
+      "alias": "PP-O",
+      "model_id": "model_2",
+      "source_id": "OBS/PredatorPreyOrthogonal/model_2",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/PredatorPreyOrthogonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 48367,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 6,
+        "q_outputs": 6,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "PredatorPreyDiagonal",
+      "alias": "PP-D",
+      "model_id": "model_0",
+      "source_id": "OBS/PredatorPreyDiagonal/model_0",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 49391,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60,
+          "advanced": true,
+          "old_obs_method": false
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 10,
+        "q_outputs": 10,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "PredatorPreyDiagonal",
+      "alias": "PP-D",
+      "model_id": "model_1",
+      "source_id": "OBS/PredatorPreyDiagonal/model_1",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 49391,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60,
+          "advanced": true,
+          "old_obs_method": false
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 10,
+        "q_outputs": 10,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "PredatorPreyDiagonal",
+      "alias": "PP-D",
+      "model_id": "model_2",
+      "source_id": "OBS/PredatorPreyDiagonal/model_2",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/PredatorPreyDiagonal/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 49391,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60,
+          "advanced": true,
+          "old_obs_method": false
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 27
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 108,
+        "physical": 27,
+        "message": 27,
+        "members": 3,
+        "env_actions": 10,
+        "q_outputs": 10,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "SmallTrafficJunction",
+      "alias": "TJ-S",
+      "model_id": "model_0",
+      "source_id": "OBS/SmallTrafficJunction/model_0",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/SmallTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 213231,
+      "config": {
+        "env": {
+          "n_agents": 5,
+          "grid_size": 7,
+          "obs_dist": 1,
+          "n_roads": 1,
+          "one_way": true,
+          "arrive_p": 0.3
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 126
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 756,
+        "physical": 126,
+        "message": 126,
+        "members": 5,
+        "env_actions": 2,
+        "q_outputs": 2,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "SmallTrafficJunction",
+      "alias": "TJ-S",
+      "model_id": "model_1",
+      "source_id": "OBS/SmallTrafficJunction/model_1",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/SmallTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 213231,
+      "config": {
+        "env": {
+          "n_agents": 5,
+          "grid_size": 7,
+          "obs_dist": 1,
+          "n_roads": 1,
+          "one_way": true,
+          "arrive_p": 0.3
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 126
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 756,
+        "physical": 126,
+        "message": 126,
+        "members": 5,
+        "env_actions": 2,
+        "q_outputs": 2,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "SmallTrafficJunction",
+      "alias": "TJ-S",
+      "model_id": "model_2",
+      "source_id": "OBS/SmallTrafficJunction/model_2",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/SmallTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 213231,
+      "config": {
+        "env": {
+          "n_agents": 5,
+          "grid_size": 7,
+          "obs_dist": 1,
+          "n_roads": 1,
+          "one_way": true,
+          "arrive_p": 0.3
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 126
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 756,
+        "physical": 126,
+        "message": 126,
+        "members": 5,
+        "env_actions": 2,
+        "q_outputs": 2,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "LargeTrafficJunction",
+      "alias": "TJ-L",
+      "model_id": "model_0",
+      "source_id": "OBS/LargeTrafficJunction/model_0",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/LargeTrafficJunction/ObservationSharing/model_0/QNetworkContinuous.pt",
+      "bytes": 2240751,
+      "config": {
+        "env": {
+          "n_agents": 20,
+          "grid_size": 18,
+          "obs_dist": 1,
+          "n_roads": 2,
+          "one_way": false,
+          "arrive_p": 0.3,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 414
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 8676,
+        "physical": 396,
+        "message": 414,
+        "members": 20,
+        "env_actions": 2,
+        "q_outputs": 2,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "LargeTrafficJunction",
+      "alias": "TJ-L",
+      "model_id": "model_1",
+      "source_id": "OBS/LargeTrafficJunction/model_1",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/LargeTrafficJunction/ObservationSharing/model_1/QNetworkContinuous.pt",
+      "bytes": 2240751,
+      "config": {
+        "env": {
+          "n_agents": 20,
+          "grid_size": 18,
+          "obs_dist": 1,
+          "n_roads": 2,
+          "one_way": false,
+          "arrive_p": 0.3,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 414
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 8676,
+        "physical": 396,
+        "message": 414,
+        "members": 20,
+        "env_actions": 2,
+        "q_outputs": 2,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "OBS",
+      "environment": "LargeTrafficJunction",
+      "alias": "TJ-L",
+      "model_id": "model_2",
+      "source_id": "OBS/LargeTrafficJunction/model_2",
+      "path": "resources/obs_rial/models/OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "import_relative": "OBS/data/trained_models/LargeTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "author_relative": "data/trained_models/LargeTrafficJunction/ObservationSharing/model_2/QNetworkContinuous.pt",
+      "bytes": 2240751,
+      "config": {
+        "env": {
+          "n_agents": 20,
+          "grid_size": 18,
+          "obs_dist": 1,
+          "n_roads": 2,
+          "one_way": false,
+          "arrive_p": 0.3,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": false,
+          "discrete_msgs": false,
+          "message_space": 414
+        }
+      },
+      "class_name": "QNetworkContinuous",
+      "hidden": 64,
+      "layout": {
+        "width": 8676,
+        "physical": 396,
+        "message": 414,
+        "members": 20,
+        "env_actions": 2,
+        "q_outputs": 2,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "Navigation",
+      "alias": "Nav",
+      "model_id": "model_0",
+      "source_id": "RIAL/Navigation/model_0",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+      "author_relative": "data/trained_models/Navigation/RIAL/model_0/QNetwork.pt",
+      "bytes": 32735,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 1,
+          "prey_move": false,
+          "stop_at_prey": true,
+          "max_pos": 5,
+          "obs_dist": 1
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 5,
+        "q_outputs": 20,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "Navigation",
+      "alias": "Nav",
+      "model_id": "model_1",
+      "source_id": "RIAL/Navigation/model_1",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_1/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/Navigation/RIAL/model_1/QNetwork.pt",
+      "author_relative": "data/trained_models/Navigation/RIAL/model_1/QNetwork.pt",
+      "bytes": 32735,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 1,
+          "prey_move": false,
+          "stop_at_prey": true,
+          "max_pos": 5,
+          "obs_dist": 1
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 5,
+        "q_outputs": 20,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "Navigation",
+      "alias": "Nav",
+      "model_id": "model_2",
+      "source_id": "RIAL/Navigation/model_2",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/Navigation/RIAL/model_2/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/Navigation/RIAL/model_2/QNetwork.pt",
+      "author_relative": "data/trained_models/Navigation/RIAL/model_2/QNetwork.pt",
+      "bytes": 32735,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 1,
+          "prey_move": false,
+          "stop_at_prey": true,
+          "max_pos": 5,
+          "obs_dist": 1
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 5,
+        "q_outputs": 20,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "PredatorPreyOrthogonal",
+      "alias": "PP-O",
+      "model_id": "model_0",
+      "source_id": "RIAL/PredatorPreyOrthogonal/model_0",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_0/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_0/QNetwork.pt",
+      "author_relative": "data/trained_models/PredatorPreyOrthogonal/RIAL/model_0/QNetwork.pt",
+      "bytes": 33695,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 6,
+        "q_outputs": 24,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "PredatorPreyOrthogonal",
+      "alias": "PP-O",
+      "model_id": "model_1",
+      "source_id": "RIAL/PredatorPreyOrthogonal/model_1",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_1/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_1/QNetwork.pt",
+      "author_relative": "data/trained_models/PredatorPreyOrthogonal/RIAL/model_1/QNetwork.pt",
+      "bytes": 33695,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 6,
+        "q_outputs": 24,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "PredatorPreyOrthogonal",
+      "alias": "PP-O",
+      "model_id": "model_2",
+      "source_id": "RIAL/PredatorPreyOrthogonal/model_2",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_2/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/PredatorPreyOrthogonal/RIAL/model_2/QNetwork.pt",
+      "author_relative": "data/trained_models/PredatorPreyOrthogonal/RIAL/model_2/QNetwork.pt",
+      "bytes": 33695,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 6,
+        "q_outputs": 24,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "PredatorPreyDiagonal",
+      "alias": "PP-D",
+      "model_id": "model_0",
+      "source_id": "RIAL/PredatorPreyDiagonal/model_0",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_0/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_0/QNetwork.pt",
+      "author_relative": "data/trained_models/PredatorPreyDiagonal/RIAL/model_0/QNetwork.pt",
+      "bytes": 37855,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60,
+          "advanced": true,
+          "old_obs_method": false
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 10,
+        "q_outputs": 40,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "PredatorPreyDiagonal",
+      "alias": "PP-D",
+      "model_id": "model_1",
+      "source_id": "RIAL/PredatorPreyDiagonal/model_1",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_1/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_1/QNetwork.pt",
+      "author_relative": "data/trained_models/PredatorPreyDiagonal/RIAL/model_1/QNetwork.pt",
+      "bytes": 37855,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60,
+          "advanced": true,
+          "old_obs_method": false
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 10,
+        "q_outputs": 40,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "PredatorPreyDiagonal",
+      "alias": "PP-D",
+      "model_id": "model_2",
+      "source_id": "RIAL/PredatorPreyDiagonal/model_2",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_2/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/PredatorPreyDiagonal/RIAL/model_2/QNetwork.pt",
+      "author_relative": "data/trained_models/PredatorPreyDiagonal/RIAL/model_2/QNetwork.pt",
+      "bytes": 37855,
+      "config": {
+        "env": {
+          "n_predators": 3,
+          "n_prey": 6,
+          "prey_move": true,
+          "stop_at_prey": false,
+          "catch_prey": true,
+          "max_pos": 7,
+          "obs_dist": 1,
+          "max_steps": 60,
+          "advanced": true,
+          "old_obs_method": false
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 33,
+        "physical": 27,
+        "message": 2,
+        "members": 3,
+        "env_actions": 10,
+        "q_outputs": 40,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "SmallTrafficJunction",
+      "alias": "TJ-S",
+      "model_id": "model_0",
+      "source_id": "RIAL/SmallTrafficJunction/model_0",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_0/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_0/QNetwork.pt",
+      "author_relative": "data/trained_models/SmallTrafficJunction/RIAL/model_0/QNetwork.pt",
+      "bytes": 55903,
+      "config": {
+        "env": {
+          "n_agents": 5,
+          "grid_size": 7,
+          "obs_dist": 1,
+          "n_roads": 1,
+          "one_way": true,
+          "arrive_p": 0.3
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 136,
+        "physical": 126,
+        "message": 2,
+        "members": 5,
+        "env_actions": 2,
+        "q_outputs": 8,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "SmallTrafficJunction",
+      "alias": "TJ-S",
+      "model_id": "model_1",
+      "source_id": "RIAL/SmallTrafficJunction/model_1",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_1/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_1/QNetwork.pt",
+      "author_relative": "data/trained_models/SmallTrafficJunction/RIAL/model_1/QNetwork.pt",
+      "bytes": 55903,
+      "config": {
+        "env": {
+          "n_agents": 5,
+          "grid_size": 7,
+          "obs_dist": 1,
+          "n_roads": 1,
+          "one_way": true,
+          "arrive_p": 0.3
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 136,
+        "physical": 126,
+        "message": 2,
+        "members": 5,
+        "env_actions": 2,
+        "q_outputs": 8,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "SmallTrafficJunction",
+      "alias": "TJ-S",
+      "model_id": "model_2",
+      "source_id": "RIAL/SmallTrafficJunction/model_2",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_2/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/SmallTrafficJunction/RIAL/model_2/QNetwork.pt",
+      "author_relative": "data/trained_models/SmallTrafficJunction/RIAL/model_2/QNetwork.pt",
+      "bytes": 55903,
+      "config": {
+        "env": {
+          "n_agents": 5,
+          "grid_size": 7,
+          "obs_dist": 1,
+          "n_roads": 1,
+          "one_way": true,
+          "arrive_p": 0.3
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 136,
+        "physical": 126,
+        "message": 2,
+        "members": 5,
+        "env_actions": 2,
+        "q_outputs": 8,
+        "horizon": 20
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "LargeTrafficJunction",
+      "alias": "TJ-L",
+      "model_id": "model_0",
+      "source_id": "RIAL/LargeTrafficJunction/model_0",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+      "author_relative": "data/trained_models/LargeTrafficJunction/RIAL/model_0/QNetwork.pt",
+      "bytes": 132703,
+      "config": {
+        "env": {
+          "n_agents": 20,
+          "grid_size": 18,
+          "obs_dist": 1,
+          "n_roads": 2,
+          "one_way": false,
+          "arrive_p": 0.3,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 436,
+        "physical": 396,
+        "message": 2,
+        "members": 20,
+        "env_actions": 2,
+        "q_outputs": 8,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "LargeTrafficJunction",
+      "alias": "TJ-L",
+      "model_id": "model_1",
+      "source_id": "RIAL/LargeTrafficJunction/model_1",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+      "author_relative": "data/trained_models/LargeTrafficJunction/RIAL/model_1/QNetwork.pt",
+      "bytes": 132703,
+      "config": {
+        "env": {
+          "n_agents": 20,
+          "grid_size": 18,
+          "obs_dist": 1,
+          "n_roads": 2,
+          "one_way": false,
+          "arrive_p": 0.3,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 436,
+        "physical": 396,
+        "message": 2,
+        "members": 20,
+        "env_actions": 2,
+        "q_outputs": 8,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    },
+    {
+      "system": "RIAL",
+      "environment": "LargeTrafficJunction",
+      "alias": "TJ-L",
+      "model_id": "model_2",
+      "source_id": "RIAL/LargeTrafficJunction/model_2",
+      "path": "resources/obs_rial/models/RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+      "import_relative": "RIAL/data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+      "author_relative": "data/trained_models/LargeTrafficJunction/RIAL/model_2/QNetwork.pt",
+      "bytes": 132703,
+      "config": {
+        "env": {
+          "n_agents": 20,
+          "grid_size": 18,
+          "obs_dist": 1,
+          "n_roads": 2,
+          "one_way": false,
+          "arrive_p": 0.3,
+          "max_steps": 60
+        },
+        "msg": {
+          "enumerate_actions": true,
+          "discrete_msgs": true,
+          "message_space": 2
+        }
+      },
+      "class_name": "QNetwork",
+      "hidden": 64,
+      "layout": {
+        "width": 436,
+        "physical": 396,
+        "message": 2,
+        "members": 20,
+        "env_actions": 2,
+        "q_outputs": 8,
+        "horizon": 60
+      },
+      "source_commit": "b74430b2bba3a7d87097eb15eb71664af2355e66",
+      "license": "REDISTRIBUTION_UNRESOLVED_USE_OFFICIAL_OR_EXPLICIT_MODEL_ROOT",
+      "local_available": true,
+      "bundled": false,
+      "model_training": false
+    }
+  ],
+  "obs_retrain": false,
+  "tmc_victims": [
+    {
+      "environment": "edge",
+      "victim_seed": 0,
+      "training_episodes": 120,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_0/victim.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 1,
+      "training_episodes": 120,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_1/victim.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 2,
+      "training_episodes": 120,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_2/victim.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 3,
+      "training_episodes": 120,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_3/victim.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 4,
+      "training_episodes": 120,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_4/victim.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 0,
+      "training_episodes": 30,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_0/victim.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 1,
+      "training_episodes": 30,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_1/victim.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 2,
+      "training_episodes": 30,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_2/victim.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 3,
+      "training_episodes": 30,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_3/victim.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 4,
+      "training_episodes": 30,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_4/victim.json"
+    }
+  ],
+  "tmc_attackers": [
+    {
+      "environment": "edge",
+      "victim_seed": 0,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_0/attacker.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 1,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_1/attacker.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 2,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_2/attacker.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 3,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_3/attacker.json"
+    },
+    {
+      "environment": "edge",
+      "victim_seed": 4,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/edge/seed_4/attacker.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 0,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_0/attacker.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 1,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_1/attacker.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 2,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_2/attacker.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 3,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_3/attacker.json"
+    },
+    {
+      "environment": "leo",
+      "victim_seed": 4,
+      "training_episodes": 64,
+      "status": "NOT_TRAINED_FORMALLY",
+      "endpoint": "runs/<run_id>/checkpoints/tmc/leo/seed_4/attacker.json"
+    }
+  ],
+  "old_test_only": "resources/test_only; technical tasks only; never substituted for formal training"
+}

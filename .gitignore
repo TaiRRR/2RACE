@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venvs/
+runs/
+*/runs/
+*/*/runs/
+results_work/
+final_tables/
+exports/
+*.log
+.DS_Store
+.idea/
+.vscode/

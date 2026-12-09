@@ -1,0 +1,11 @@
+{
+  "campaign": "2RACE_RIAL_MMR_TJL_SUPP2250_R1",
+  "registered_total": 2250,
+  "task_sha256": "ea423b5766109611eea486ca4d668ad698e398bd184b885c89d3853ba5a7e925",
+  "source_zip_sha256": "95b053cab08826e9effdd87add2e872cfabcb4a0f4120cf05f2b6bb3750bb48b",
+  "scientific_data_sha256": {
+    "data/SEEDS.json": "1646a29a3a8bd190bb1832f7a4482ad07c1b568f059562869f095352b55670bb",
+    "data/EXPERIMENT_PLAN.json": "dd60423160ec50baeba2f69408274916e06df545bd81732f6168e4603c4041a6",
+    "data/BASELINE_CONFIGS.json": "e9d8dd440b9547282602cf9cf8c9e7e24569d1c258251c38c52a98cde5afc2ad"
+  }
+}

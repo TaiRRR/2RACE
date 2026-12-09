@@ -1,0 +1,174 @@
+{
+  "document_type": "Configuration reference; not an executable runner input",
+  "native_method": "2RACE_NATIVE_ARRIVAL_BACKUP",
+  "scientific_source_sha256": "6b659de1cd7717aeb6db9df4f599b2d0a6874723d14d17bfc69817bebc95eba4",
+  "checkpoints": [
+    "model_0",
+    "model_1",
+    "model_2"
+  ],
+  "evaluation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "episode_indices": {
+    "first": 0,
+    "last_inclusive": 49
+  },
+  "registered_episodes_per_benchmark_variant": 750,
+  "perturbation": {
+    "norm": "L2",
+    "radius": 1.0,
+    "pgd_step_size": 0.1,
+    "primary_updates": 20,
+    "two_search_updates": [
+      10,
+      10
+    ],
+    "single_search_updates": [
+      20
+    ]
+  },
+  "threshold_table_key_q": 0.5,
+  "observed_rate_bin": {
+    "center_b": 0.5,
+    "lower_open": 0.375,
+    "upper_open": 0.625,
+    "predicate": "3*T < 8*A < 5*T",
+    "A": "triggered steps",
+    "T": "completed native environment transitions"
+  },
+  "weighted_thresholds": {
+    "OBS": {
+      "Nav": {
+        "model_0": 0.10337,
+        "model_1": 0.11569,
+        "model_2": 0.16156
+      },
+      "PP-O": {
+        "model_0": 5.73724,
+        "model_1": 4.13663,
+        "model_2": 5.94128
+      },
+      "TJ-S": {
+        "model_0": 5.94111,
+        "model_1": 12.49655,
+        "model_2": 17.69023
+      }
+    },
+    "RIAL": {
+      "TJ-S": {
+        "model_0": 0.0689,
+        "model_1": 0.25358,
+        "model_2": 0.11516
+      },
+      "TJ-L": {
+        "model_0": 0.52215,
+        "model_1": 0.11635,
+        "model_2": 0.11248
+      }
+    }
+  },
+  "rq4": {
+    "response_adaptation": {
+      "scheme": "RIAL",
+      "benchmarks": [
+        "TJ-S",
+        "TJ-L"
+      ],
+      "variants": [
+        "FULL",
+        "NO_RESPONSE"
+      ],
+      "completed_result_export_in_documentation_sources": false
+    },
+    "single_path": {
+      "scheme": "OBS",
+      "benchmarks": [
+        "PP-O",
+        "TJ-S"
+      ],
+      "variants": [
+        "FULL",
+        "SINGLE20"
+      ],
+      "completed_result_export_in_documentation_sources": true
+    },
+    "registered_total_episodes": 6000,
+    "statistical_unit": "evaluation-seed summary equally averaging 3 checkpoint in-bin episode means",
+    "reporting": {
+      "seed_summary_count": 5,
+      "std_ddof": 1,
+      "bin_scope": "PER_METHOD_ACTUAL_BIN"
+    }
+  },
+  "rq5": {
+    "scheme": "OBS",
+    "benchmarks": [
+      "Nav",
+      "PP-O",
+      "TJ-S"
+    ],
+    "variant": "FULL",
+    "reuse_of_rq4_full_traces": [
+      "PP-O",
+      "TJ-S"
+    ],
+    "aggregation": "pooled event numerators divided by pooled event denominators",
+    "denominators": {
+      "diag_two_executed": "diag_triggered",
+      "diag_adapt_used": "diag_two_executed",
+      "diag_second_strictly_better": "diag_two_executed",
+      "diag_second_final_selected": "diag_two_executed"
+    },
+    "reconstruction_applicable": {
+      "Nav": true,
+      "PP-O": false,
+      "TJ-S": false
+    }
+  },
+  "random_plan": {
+    "namespaces": {
+      "OBS": "2RACE_OBS_ABLATION_20261123_V1",
+      "RIAL": "2RACE_RIAL_TJ_ABLATION_20261124_V1"
+    },
+    "key": [
+      "namespace",
+      "alias",
+      "model_id",
+      "evaluation_seed_int",
+      "episode_index_int",
+      "stream_suffix..."
+    ],
+    "serialization": "ASCII JSON; separators=(comma,colon); ensure_ascii=True",
+    "digest": "first 4 bytes of SHA256, interpreted unsigned little-endian",
+    "stream_suffixes": [
+      [
+        "reset"
+      ],
+      [
+        "future"
+      ],
+      [
+        "search",
+        "t_int",
+        "role"
+      ]
+    ],
+    "roles": [
+      "BASE",
+      "ALT",
+      "SELECTION"
+    ],
+    "excludes": [
+      "variant",
+      "q",
+      "retry",
+      "PID",
+      "worker_order"
+    ]
+  }
+}

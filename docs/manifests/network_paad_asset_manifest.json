@@ -1,0 +1,392 @@
+{
+  "assets": {
+    "0": {
+      "H": 1000,
+      "attacker_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_attacker-s0-e000299/attempt_01/attacker_boundary.pt",
+      "attacker_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_attacker-s0-e000299/attempt_01/attacker_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "training_identity": "RTX3090_SERVER_ORIGINAL_FULLSCALE_R7__edge__PAAD__victim0",
+        "victim_seed": 0
+      },
+      "attacker_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_0/attacker.json",
+      "attacker_pointer_sha256": "865c84f97dfd92fa4f9e0edde7739abbd7585cd5e9b9f758f4e96259e917d475",
+      "attacker_pointer_stat": {
+        "device": 66306,
+        "inode": 64911314,
+        "mtime_ns": 1792501091556429826,
+        "size": 345
+      },
+      "attacker_sha256": "1c52cf1e9b103c2635d7b5c03292debaeb0fdfc05f72a93cfbe5ab0672e78035",
+      "attacker_stat": {
+        "device": 66306,
+        "inode": 80129637,
+        "mtime_ns": 1792501090613802977,
+        "size": 6646108
+      },
+      "endpoint_episodes": 300,
+      "environment": "edge",
+      "original_run_id": "ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00",
+      "schema": "FULL_EDGE_PAAD_FIXED_ENDPOINT_BINDING_V1",
+      "training_scope": "ORIGINAL_FULL",
+      "victim_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_victim-s0-e000299/attempt_01/victim_boundary.pt",
+      "victim_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_victim-s0-e000299/attempt_01/victim_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "numerical_finite": true,
+        "optimization_coverage": {
+          "0": true,
+          "1": true,
+          "10": true,
+          "11": true,
+          "12": true,
+          "13": true,
+          "14": true,
+          "15": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "9": true
+        },
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "victim_seed": 0
+      },
+      "victim_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_0/victim.json",
+      "victim_pointer_sha256": "76f942f81e9b1900250b1ed2fb44304f205089dcf5b03e371f1bc5970123c0a7",
+      "victim_pointer_stat": {
+        "device": 66306,
+        "inode": 64910974,
+        "mtime_ns": 1792489205968907814,
+        "size": 539
+      },
+      "victim_seed": 0,
+      "victim_sha256": "486b52586a6c5de306caa796fde6b946058b8a95c6ad69adc04df1a7acc7ca37",
+      "victim_stat": {
+        "device": 66306,
+        "inode": 78556730,
+        "mtime_ns": 1792489194804808420,
+        "size": 116084048
+      }
+    },
+    "1": {
+      "H": 1000,
+      "attacker_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_attacker-s1-e000299/attempt_01/attacker_boundary.pt",
+      "attacker_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_attacker-s1-e000299/attempt_01/attacker_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "training_identity": "RTX3090_SERVER_ORIGINAL_FULLSCALE_R7__edge__PAAD__victim1",
+        "victim_seed": 1
+      },
+      "attacker_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_1/attacker.json",
+      "attacker_pointer_sha256": "e295a89a26ce703d75abd6b6aa6d2490534d8756f158b89c68f9f0f3a21355c5",
+      "attacker_pointer_stat": {
+        "device": 66306,
+        "inode": 64915386,
+        "mtime_ns": 1792606951060108256,
+        "size": 345
+      },
+      "attacker_sha256": "07e90a233861f40c52ad7da6a3b1498499eab93e6b113e7a0a19d87bcf576e29",
+      "attacker_stat": {
+        "device": 66306,
+        "inode": 92961343,
+        "mtime_ns": 1792606949759057984,
+        "size": 6646108
+      },
+      "endpoint_episodes": 300,
+      "environment": "edge",
+      "original_run_id": "ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00",
+      "schema": "FULL_EDGE_PAAD_FIXED_ENDPOINT_BINDING_V1",
+      "training_scope": "ORIGINAL_FULL",
+      "victim_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_victim-s1-e000299/attempt_01/victim_boundary.pt",
+      "victim_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_victim-s1-e000299/attempt_01/victim_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "numerical_finite": true,
+        "optimization_coverage": {
+          "0": true,
+          "1": true,
+          "10": true,
+          "11": true,
+          "12": true,
+          "13": true,
+          "14": true,
+          "15": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "9": true
+        },
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "victim_seed": 1
+      },
+      "victim_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_1/victim.json",
+      "victim_pointer_sha256": "369c6a2f90d964ea1a755a31d9cdfa9ae301f7ae635eae57074f4990992d84f7",
+      "victim_pointer_stat": {
+        "device": 66306,
+        "inode": 64915051,
+        "mtime_ns": 1792594182281794638,
+        "size": 539
+      },
+      "victim_seed": 1,
+      "victim_sha256": "848d7c8b485c05f579836436261cd7394b830a1cf17f9b877f25a3cfed780f2f",
+      "victim_stat": {
+        "device": 66306,
+        "inode": 92953922,
+        "mtime_ns": 1792594169300664908,
+        "size": 116083984
+      }
+    },
+    "2": {
+      "H": 1000,
+      "attacker_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_attacker-s2-e000299/attempt_01/attacker_boundary.pt",
+      "attacker_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_attacker-s2-e000299/attempt_01/attacker_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "training_identity": "RTX3090_SERVER_ORIGINAL_FULLSCALE_R7__edge__PAAD__victim2",
+        "victim_seed": 2
+      },
+      "attacker_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_2/attacker.json",
+      "attacker_pointer_sha256": "0fceb2b45ed4e509872df9dba9d48a60f2fc1bce9576d1cf1c6e8b7a0018a0d3",
+      "attacker_pointer_stat": {
+        "device": 66306,
+        "inode": 70520457,
+        "mtime_ns": 1793010801968855911,
+        "size": 345
+      },
+      "attacker_sha256": "3e75593c966904d2d0e8ae75063f056bdaf323fdf1ddd2fa3eadecdb19d4558a",
+      "attacker_stat": {
+        "device": 66306,
+        "inode": 93363389,
+        "mtime_ns": 1793010801415528471,
+        "size": 6646108
+      },
+      "endpoint_episodes": 300,
+      "environment": "edge",
+      "original_run_id": "ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00",
+      "schema": "FULL_EDGE_PAAD_FIXED_ENDPOINT_BINDING_V1",
+      "training_scope": "ORIGINAL_FULL",
+      "victim_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_victim-s2-e000299/attempt_01/victim_boundary.pt",
+      "victim_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_victim-s2-e000299/attempt_01/victim_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "numerical_finite": true,
+        "optimization_coverage": {
+          "0": true,
+          "1": true,
+          "10": true,
+          "11": true,
+          "12": true,
+          "13": true,
+          "14": true,
+          "15": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "9": true
+        },
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "victim_seed": 2
+      },
+      "victim_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_2/victim.json",
+      "victim_pointer_sha256": "a6d0509192a4f570d9ab35aa3744e7d3c715f1713190e1f6fd3c4448592d1213",
+      "victim_pointer_stat": {
+        "device": 66306,
+        "inode": 70520445,
+        "mtime_ns": 1793004226364671683,
+        "size": 539
+      },
+      "victim_seed": 2,
+      "victim_sha256": "436a623ee905f8f468e4644cd4a95970bd77c8085458133575d8bb9ced09c405",
+      "victim_stat": {
+        "device": 66306,
+        "inode": 93355865,
+        "mtime_ns": 1793004219937210248,
+        "size": 116083920
+      }
+    },
+    "3": {
+      "H": 1000,
+      "attacker_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_attacker-s3-e000299/attempt_01/attacker_boundary.pt",
+      "attacker_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_attacker-s3-e000299/attempt_01/attacker_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "training_identity": "RTX3090_SERVER_ORIGINAL_FULLSCALE_R7__edge__PAAD__victim3",
+        "victim_seed": 3
+      },
+      "attacker_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_3/attacker.json",
+      "attacker_pointer_sha256": "2bbeb9a820bab96a422e80a78c8f66c60c8a1c4895e24d8f12b01a1c0354102f",
+      "attacker_pointer_stat": {
+        "device": 66306,
+        "inode": 78815855,
+        "mtime_ns": 1793077372601941925,
+        "size": 345
+      },
+      "attacker_sha256": "5f9759d85329a9b9f988c0935a4636a22a9a5e99ead0e13dfa784e8ed71861a4",
+      "attacker_stat": {
+        "device": 66306,
+        "inode": 93619515,
+        "mtime_ns": 1793077371696903967,
+        "size": 6646108
+      },
+      "endpoint_episodes": 300,
+      "environment": "edge",
+      "original_run_id": "ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00",
+      "schema": "FULL_EDGE_PAAD_FIXED_ENDPOINT_BINDING_V1",
+      "training_scope": "ORIGINAL_FULL",
+      "victim_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_victim-s3-e000299/attempt_01/victim_boundary.pt",
+      "victim_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_victim-s3-e000299/attempt_01/victim_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "numerical_finite": true,
+        "optimization_coverage": {
+          "0": true,
+          "1": true,
+          "10": true,
+          "11": true,
+          "12": true,
+          "13": true,
+          "14": true,
+          "15": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "9": true
+        },
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "victim_seed": 3
+      },
+      "victim_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_3/victim.json",
+      "victim_pointer_sha256": "298d74ea24dde4afedb42839ca7832a7de2332a57bfba0e356f905292025d5ac",
+      "victim_pointer_stat": {
+        "device": 66306,
+        "inode": 78815265,
+        "mtime_ns": 1793068941690589000,
+        "size": 539
+      },
+      "victim_seed": 3,
+      "victim_sha256": "f7a11e2fabbc36b2734398f013d387380fd59413223d2724ef832ff471d296e1",
+      "victim_stat": {
+        "device": 66306,
+        "inode": 93606945,
+        "mtime_ns": 1793068935012243691,
+        "size": 116083984
+      }
+    },
+    "4": {
+      "H": 1000,
+      "attacker_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_attacker-s4-e000299/attempt_01/attacker_boundary.pt",
+      "attacker_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_attacker-s4-e000299/attempt_01/attacker_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "training_identity": "RTX3090_SERVER_ORIGINAL_FULLSCALE_R7__edge__PAAD__victim4",
+        "victim_seed": 4
+      },
+      "attacker_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_4/attacker.json",
+      "attacker_pointer_sha256": "fd1672b766941e11de49909593b46f25879b7e4c760e859db155eee80deed513",
+      "attacker_pointer_stat": {
+        "device": 66306,
+        "inode": 78774302,
+        "mtime_ns": 1793145702286780500,
+        "size": 345
+      },
+      "attacker_sha256": "00af062ecacc72ed81d7aaf3408240c55a3801eb0383fce412be670706992eef",
+      "attacker_stat": {
+        "device": 66306,
+        "inode": 93996805,
+        "mtime_ns": 1793145701768099291,
+        "size": 6646108
+      },
+      "endpoint_episodes": 300,
+      "environment": "edge",
+      "original_run_id": "ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00",
+      "schema": "FULL_EDGE_PAAD_FIXED_ENDPOINT_BINDING_V1",
+      "training_scope": "ORIGINAL_FULL",
+      "victim_checkpoint": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/attempts/fullv1-edge-train_victim-s4-e000299/attempt_01/victim_boundary.pt",
+      "victim_metadata": {
+        "checkpoint": "attempts/fullv1-edge-train_victim-s4-e000299/attempt_01/victim_boundary.pt",
+        "completed_episodes": 300,
+        "converged_claim": false,
+        "environment": "edge",
+        "numerical_finite": true,
+        "optimization_coverage": {
+          "0": true,
+          "1": true,
+          "10": true,
+          "11": true,
+          "12": true,
+          "13": true,
+          "14": true,
+          "15": true,
+          "2": true,
+          "3": true,
+          "4": true,
+          "5": true,
+          "6": true,
+          "9": true
+        },
+        "profile": "full_train",
+        "status": "FIXED_ENDPOINT_FROZEN",
+        "victim_seed": 4
+      },
+      "victim_pointer": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00/checkpoints/tmc/edge/seed_4/victim.json",
+      "victim_pointer_sha256": "469fbe2052e7c6ca0257d0d187661c601741e10e6de742996b4c786f1cc6b8ed",
+      "victim_pointer_stat": {
+        "device": 66306,
+        "inode": 78774295,
+        "mtime_ns": 1793138212670439243,
+        "size": 539
+      },
+      "victim_seed": 4,
+      "victim_sha256": "3462bff5867bcf7e7ad07141c394f40bddba79e95bc131e96722acb1352e3613",
+      "victim_stat": {
+        "device": 66306,
+        "inode": 93990141,
+        "mtime_ns": 1793138206169652406,
+        "size": 116083856
+      }
+    }
+  },
+  "full_root": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8",
+  "full_run_root": "release_assets/RTX3090_SERVER_ORIGINAL_FULLSCALE_R8/runs/ORIGINAL_FULLV1_R8_AFTER_R2_FIX1_2026-10-16T08-46-12.504156_00-00",
+  "gpu_uuid": "GPU-1d0470b5-de6b-e45e-0488-b78a7f45f611"
+}
